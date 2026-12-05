@@ -8,20 +8,31 @@ import 'home_page.dart';
 import 'settings_page.dart';
 
 class AppShell extends StatefulWidget {
-  const AppShell({super.key, required this.model});
+  const AppShell({
+    super.key,
+    required this.model,
+    this.clock,
+    this.initialPage = 0,
+  });
   final AppModel model;
+
+  /// When set, screens use this clock instead of [DateTime.now].
+  final DateTime Function()? clock;
+
+  /// 0 home, 1 history, 2 settings. Used by the store-listing capture.
+  final int initialPage;
 
   @override
   State<AppShell> createState() => _AppShellState();
 }
 
 class _AppShellState extends State<AppShell> {
-  int _page = 0;
+  late int _page = widget.initialPage;
 
   @override
   Widget build(BuildContext context) {
     final model = widget.model;
-    final now = DateTime.now();
+    final now = widget.clock?.call() ?? DateTime.now();
     return ListenableBuilder(
       listenable: model,
       builder: (context, _) {

@@ -33,8 +33,15 @@ class HomePage extends StatelessWidget {
       children: [
         Row(
           children: [
-            Text('Smart Bottle', style: Theme.of(context).textTheme.headlineMedium),
-            const Spacer(),
+            Expanded(
+              child: Text(
+                'Smart Bottle',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: Theme.of(context).textTheme.headlineMedium,
+              ),
+            ),
+            const SizedBox(width: 8),
             _ConnectionPill(label: status.connection, connected: status.connected),
           ],
         ),
