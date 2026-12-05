@@ -1,0 +1,99 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../app_model.dart';
+import '../theme/hydrate_theme.dart';
+import 'connect_sheet.dart';
+import 'history_page.dart';
+import 'home_page.dart';
+import 'settings_page.dart';
+
+class AppShell extends StatefulWidget {
+  const AppShell({super.key, required this.model});
+  final AppModel model;
+
+  @override
+  State<AppShell> createState() => _AppShellState();
+}
+
+class _AppShellState extends State<AppShell> {
+  int _page = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    final model = widget.model;
+    final now = DateTime.now();
+    return ListenableBuilder(
+      listenable: model,
+      builder: (context, _) {
+        return Scaffold(
+          body: SafeArea(
+            child: Column(
+              children: [
+                if (model.bottle.bannerError != null)
+                  MaterialBanner(
+                    backgroundColor: const Color(0xFFFFF1F2),
+                    content: Text(model.bottle.bannerError!),
+                    actions: [
+                      TextButton(
+                        onPressed: model.bottle.clearBanner,
+                        child: const Text('Dismiss'),
+                      ),
+                    ],
+                  ),
+                if (model.bottle.notice != null)
+                  MaterialBanner(
+                    backgroundColor: const Color(0xFFECFDF5),
+                    content: Text(model.bottle.notice!),
+                    actions: [
+                      TextButton(
+                        onPressed: model.bottle.dismissNotice,
+                        child: const Text('OK'),
+                      ),
+                    ],
+                  ),
+                if (model.bottle.busy)
+                  const LinearProgressIndicator(minHeight: 3, color: HydrateColors.primary),
+                Expanded(
+                  child: IndexedStack(
+                    index: _page,
+                    children: [
+                      HomePage(
+                        model: model,
+                        now: now,
+                        onFind: () => showConnectSheet(context, model),
+                        onSetup: () => setState(() => _page = 2),
+                      ),
+                      HistoryPage(model: model, now: now),
+                      SettingsPage(model: model),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+          bottomNavigationBar: NavigationBar(
+            selectedIndex: _page,
+            onDestinationSelected: (value) => setState(() => _page = value),
+            destinations: const [
+              NavigationDestination(
+                icon: Icon(Icons.water_drop_outlined),
+                selectedIcon: Icon(Icons.water_drop),
+                label: 'Home',
+              ),
+              NavigationDestination(
+                icon: Icon(Icons.calendar_today_outlined),
+                selectedIcon: Icon(Icons.calendar_today),
+                label: 'History',
+              ),
+              NavigationDestination(
+                icon: Icon(Icons.tune),
+                selectedIcon: Icon(Icons.tune),
+                label: 'Settings',
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+}
