@@ -42,7 +42,7 @@ flutter test
 flutter build apk --debug
 ```
 
-The debug APK is written to `build/app/outputs/flutter-apk/app-debug.apk`.
+The debug APK is written to `build/app/outputs/flutter-apk/app-debug.apk`. The Android app compiles against SDK 37 because the notification and permission plugins require it. The first build may download that platform and the NDK.
 
 iOS, once Xcode is selected:
 
