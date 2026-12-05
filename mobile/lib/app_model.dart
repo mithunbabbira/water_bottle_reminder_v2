@@ -56,7 +56,7 @@ class AppModel extends ChangeNotifier {
       ].request();
       final allowed = statuses.values.every((status) => status.isGranted);
       if (!allowed) {
-        bottle.reportError('Allow Bluetooth so Hydrate can find your bottle.');
+        bottle.reportError('Allow Bluetooth so Smart Bottle can find your bottle.');
       }
       return allowed;
     } catch (_) {

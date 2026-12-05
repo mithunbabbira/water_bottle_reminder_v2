@@ -29,7 +29,7 @@ class HydrateApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Hydrate',
+      title: 'Smart Bottle',
       debugShowCheckedModeBanner: false,
       theme: hydrateTheme(),
       home: AppShell(model: model),

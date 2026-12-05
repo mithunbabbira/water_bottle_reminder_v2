@@ -33,7 +33,7 @@ class HomePage extends StatelessWidget {
       children: [
         Row(
           children: [
-            Text('Hydrate', style: Theme.of(context).textTheme.headlineMedium),
+            Text('Smart Bottle', style: Theme.of(context).textTheme.headlineMedium),
             const Spacer(),
             _ConnectionPill(label: status.connection, connected: status.connected),
           ],

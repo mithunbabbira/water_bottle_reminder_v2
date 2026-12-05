@@ -9,7 +9,7 @@
     <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <application
-        android:label="Hydrate"
+        android:label="Smart Bottle"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
