@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../app_model.dart';
@@ -28,6 +30,23 @@ class AppShell extends StatefulWidget {
 
 class _AppShellState extends State<AppShell> {
   late int _page = widget.initialPage;
+  Timer? _tick;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.clock == null) {
+      _tick = Timer.periodic(const Duration(seconds: 1), (_) {
+        if (mounted) setState(() {});
+      });
+    }
+  }
+
+  @override
+  void dispose() {
+    _tick?.cancel();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -75,7 +94,7 @@ class _AppShellState extends State<AppShell> {
                         onSetup: () => setState(() => _page = 2),
                       ),
                       HistoryPage(model: model, now: now),
-                      SettingsPage(model: model),
+                      SettingsPage(model: model, now: now),
                     ],
                   ),
                 ),

@@ -6,7 +6,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:hydrate/app_model.dart';
 import 'package:hydrate/ble/bottle_controller.dart';
-import 'package:hydrate/ble/bottle_transport.dart';
 import 'package:hydrate/data/local_store.dart';
 import 'package:hydrate/logic/hydration.dart';
 import 'package:hydrate/theme/hydrate_theme.dart';

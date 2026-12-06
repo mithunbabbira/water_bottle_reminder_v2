@@ -72,6 +72,14 @@ class HomePage extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 16),
+        _WeightCard(
+          reading: describeScale(
+            connected: model.bottle.isConnected,
+            stale: model.bottle.stale,
+            status: snapshot,
+          ),
+        ),
+        const SizedBox(height: 16),
         if (!status.connected)
           FilledButton.icon(
             onPressed: model.bottle.connecting || model.bottle.scanning ? null : onFind,
@@ -159,6 +167,50 @@ _LastDrink _lastDrink(AppModel model, num? bottleMl) {
     'They will show up here after you drink.',
     null,
   );
+}
+
+class _WeightCard extends StatelessWidget {
+  const _WeightCard({required this.reading});
+  final ScaleReading reading;
+
+  @override
+  Widget build(BuildContext context) {
+    return SoftCard(
+      child: Row(
+        children: [
+          const CircleAvatar(
+            backgroundColor: Color(0xFFE0F2FE),
+            child: Icon(Icons.scale_outlined, color: HydrateColors.primary),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'On the scale',
+                  style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                    color: HydrateColors.textMuted,
+                  ),
+                ),
+                Text(
+                  reading.value,
+                  style: Theme.of(context).textTheme.headlineMedium,
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  reading.caption,
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: HydrateColors.textMuted,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }
 
 class _ConnectionPill extends StatelessWidget {

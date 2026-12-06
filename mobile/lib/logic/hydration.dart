@@ -474,7 +474,7 @@ BottleClockView describeBottleClock({
       zoneLabel: zone,
     );
   }
-  var utc = DateTime.fromMillisecondsSinceEpoch(epoch!.toInt() * 1000, isUtc: true);
+  var utc = DateTime.fromMillisecondsSinceEpoch(epoch.toInt() * 1000, isUtc: true);
   if (reportedAt != null) {
     final elapsed = now.difference(reportedAt);
     if (!elapsed.isNegative && elapsed < const Duration(minutes: 10)) {

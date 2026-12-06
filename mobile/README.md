@@ -7,7 +7,9 @@ Flutter is the right fit here: the Mac app is already Flutter with `flutter_blue
 ## What you can do
 
 - See today’s water in a ring against a daily goal (default 2,200 ml, kept on the phone).
+- See the live weight on the base while connected. When the bottle is away, Home says to connect before a weight is shown.
 - See whether the bottle is connected, and its current mode in plain words. Outside the reminder hours this is **Night mode — reminders paused**.
+- See the bottle’s clock, set it from this phone, change its fixed time zone, or ask Wi-Fi to fetch internet time. Each setting has an info button with a short explanation.
 - Reconnect to the last bottle on its own, and retry a few times if the link drops.
 - Set the daily goal, reminder spacing, quiet hours, bottle light, beep, and mute.
 - Set the empty base, then save a known weight, with a short confirmation.

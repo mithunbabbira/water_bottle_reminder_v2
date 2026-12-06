@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 
 import '../app_model.dart';
+import '../ble/bottle_controller.dart';
 import '../logic/hydration.dart';
 import '../protocol/bottle_protocol.dart';
 import '../theme/hydrate_theme.dart';
@@ -10,8 +11,9 @@ import 'advanced_page.dart';
 import 'widgets.dart';
 
 class SettingsPage extends StatefulWidget {
-  const SettingsPage({super.key, required this.model});
+  const SettingsPage({super.key, required this.model, required this.now});
   final AppModel model;
+  final DateTime now;
 
   @override
   State<SettingsPage> createState() => _SettingsPageState();
@@ -71,7 +73,11 @@ class _SettingsPageState extends State<SettingsPage> {
           ),
         ),
         const SizedBox(height: 16),
-        const SectionTitle('Daily goal'),
+        const SectionTitle(
+          'Daily goal',
+          help:
+              'This is how much water you want to finish today. Only this phone remembers it. The bottle still counts what you actually drink.',
+        ),
         SoftCard(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -117,17 +123,44 @@ class _SettingsPageState extends State<SettingsPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SwitchListTile(
-                contentPadding: EdgeInsets.zero,
-                title: const Text('Remind me on this phone'),
-                subtitle: const Text(
-                  'A notification during the hours below. The bottle’s own beep still needs this app nearby.',
-                ),
-                value: model.prefs.notifications,
-                onChanged: (value) => unawaited(model.setNotifications(value)),
+              Row(
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text('Remind me on this phone'),
+                        Text(
+                          'A notification during the hours below. The bottle’s own beep still needs this app nearby.',
+                          style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                            color: HydrateColors.textMuted,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const InfoHint(
+                    title: 'Remind me on this phone',
+                    message:
+                        'This phone can nudge you even if you are not looking at the app. The bottle’s own beep still needs the app to be nearby.',
+                  ),
+                  Switch(
+                    value: model.prefs.notifications,
+                    onChanged: (value) => unawaited(model.setNotifications(value)),
+                  ),
+                ],
               ),
               const Divider(),
-              Text('How often · every $interval min'),
+              Row(
+                children: [
+                  Expanded(child: Text('How often · every $interval min')),
+                  const InfoHint(
+                    title: 'How often',
+                    message:
+                        'How long the bottle waits before it reminds you again. A shorter gap means more reminders through the day.',
+                  ),
+                ],
+              ),
               Slider(
                 min: 15,
                 max: 120,
@@ -150,13 +183,33 @@ class _SettingsPageState extends State<SettingsPage> {
               ListTile(
                 contentPadding: EdgeInsets.zero,
                 title: const Text('Starts'),
-                trailing: Text(formatClock(start)),
+                trailing: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(formatClock(start)),
+                    const InfoHint(
+                      title: 'Starts',
+                      message:
+                          'The bottle stays quiet before this time. Pick when your day usually begins.',
+                    ),
+                  ],
+                ),
                 onTap: connected ? () => _pickTime(start, true) : null,
               ),
               ListTile(
                 contentPadding: EdgeInsets.zero,
                 title: const Text('Ends'),
-                trailing: Text(formatClock(end)),
+                trailing: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(formatClock(end)),
+                    const InfoHint(
+                      title: 'Ends',
+                      message:
+                          'After this time the bottle goes quiet. That is night mode, and reminders pause until morning.',
+                    ),
+                  ],
+                ),
                 onTap: connected ? () => _pickTime(end, false) : null,
               ),
               Text(
@@ -171,7 +224,11 @@ class _SettingsPageState extends State<SettingsPage> {
           ),
         ),
         const SizedBox(height: 16),
-        const SectionTitle('Bottle light'),
+        const SectionTitle(
+          'Bottle light',
+          help:
+              'This is the colour the bottle glows while it is resting. Off means there is no glow. The same colour is used when it is time for a sip.',
+        ),
         SoftCard(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -198,7 +255,16 @@ class _SettingsPageState extends State<SettingsPage> {
                 ],
               ),
               const SizedBox(height: 16),
-              const Text('Bottle sound'),
+              const Row(
+                children: [
+                  Expanded(child: Text('Bottle sound')),
+                  InfoHint(
+                    title: 'Bottle sound',
+                    message:
+                        'How the bottle beeps when it is time for a sip. Off means no beep at all.',
+                  ),
+                ],
+              ),
               const SizedBox(height: 8),
               Wrap(
                 spacing: 8,
@@ -215,20 +281,39 @@ class _SettingsPageState extends State<SettingsPage> {
                     ),
                 ],
               ),
-              SwitchListTile(
-                contentPadding: EdgeInsets.zero,
-                title: const Text('Mute the beep'),
-                subtitle: const Text('The light still comes on.'),
-                value: muted,
-                onChanged: connected
-                    ? (value) => _run(() => bottle.saveSettings({'dnd': value}))
-                    : null,
+              Row(
+                children: [
+                  const Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text('Mute the beep'),
+                        Text('The light still comes on.'),
+                      ],
+                    ),
+                  ),
+                  const InfoHint(
+                    title: 'Mute the beep',
+                    message:
+                        'Stops the sound without turning the light off. Useful in a meeting or when someone is asleep nearby.',
+                  ),
+                  Switch(
+                    value: muted,
+                    onChanged: connected
+                        ? (value) => _run(() => bottle.saveSettings({'dnd': value}))
+                        : null,
+                  ),
+                ],
               ),
             ],
           ),
         ),
         const SizedBox(height: 16),
-        const SectionTitle('Set up the bottle scale'),
+        const SectionTitle(
+          'Set up the bottle scale',
+          help:
+              'The bottle weighs what is on the base. First tell it the base is empty, then save a weight you already know, such as a 500 gram packet.',
+        ),
         SoftCard(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -239,9 +324,20 @@ class _SettingsPageState extends State<SettingsPage> {
                 '1. Take the bottle and anything else off the base. The base should be empty and still.',
               ),
               const SizedBox(height: 10),
-              OutlinedButton(
-                onPressed: connected ? _tare : null,
-                child: const Text('Set empty bottle'),
+              Row(
+                children: [
+                  Expanded(
+                    child: OutlinedButton(
+                      onPressed: connected ? _tare : null,
+                      child: const Text('Set empty bottle'),
+                    ),
+                  ),
+                  const InfoHint(
+                    title: 'Set empty bottle',
+                    message:
+                        'Tell the scale that nothing is sitting on the base. Take the bottle off first, or the water count will be wrong.',
+                  ),
+                ],
               ),
               const SizedBox(height: 16),
               const Text(
@@ -269,6 +365,11 @@ class _SettingsPageState extends State<SettingsPage> {
                 decoration: const InputDecoration(
                   labelText: 'Known weight in grams',
                   helperText: 'Between 1 and 10000.',
+                  suffixIcon: InfoHint(
+                    title: 'Known weight',
+                    message:
+                        'Put something you already know the weight of on the empty base, then save that number. The bottle uses it to measure water.',
+                  ),
                 ),
                 onChanged: (value) => _reference = int.tryParse(value) ?? _reference,
               ),
@@ -281,36 +382,74 @@ class _SettingsPageState extends State<SettingsPage> {
           ),
         ),
         const SizedBox(height: 16),
-        const SectionTitle('Time'),
+        const SectionTitle(
+          'Bottle clock',
+          help:
+              'Reminders need the right time. You can see the bottle’s clock here, set it from this phone, or let Wi-Fi fetch it from the internet.',
+        ),
         SoftCard(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                bottle.snapshot == null
-                    ? 'Connect to set the bottle’s clock.'
-                    : bottle.snapshot!.flag('clock_valid')
-                    ? 'The bottle clock is set.'
-                    : 'The bottle clock needs setting before reminders work.',
-              ),
-              const SizedBox(height: 10),
-              OutlinedButton(
-                onPressed: connected
-                    ? () => _run(
-                        () => bottle.syncTime(
-                          timezoneMinutes: snapTimezone(
-                            DateTime.now().timeZoneOffset.inMinutes,
-                          ),
-                        ),
-                      )
-                    : null,
-                child: const Text('Use this phone’s time'),
-              ),
-              const SizedBox(height: 16),
-              const Text(
-                'Or let the bottle get the time from a 2.4 GHz Wi-Fi network.',
+              _ClockReadout(bottle: bottle, now: widget.now),
+              const SizedBox(height: 12),
+              Row(
+                children: [
+                  Expanded(
+                    child: FilledButton(
+                      onPressed: connected ? _setFromPhone : null,
+                      child: const Text('Set from this phone'),
+                    ),
+                  ),
+                  const InfoHint(
+                    title: 'Set from this phone',
+                    message:
+                        'Copies this phone’s time and time zone onto the bottle. The bottle will say the time came from the phone, not from the internet.',
+                  ),
+                ],
               ),
               const SizedBox(height: 8),
+              Row(
+                children: [
+                  Expanded(
+                    child: OutlinedButton(
+                      onPressed: connected ? _pickTimeZone : null,
+                      child: const Text('Change time zone'),
+                    ),
+                  ),
+                  const InfoHint(
+                    title: 'Time zone',
+                    message:
+                        'The bottle keeps a fixed difference from world time, such as India at UTC+5:30. It does not change by itself when clocks go forward or back.',
+                  ),
+                ],
+              ),
+              const SizedBox(height: 16),
+              Row(
+                children: [
+                  const Expanded(
+                    child: Text('Get the time from Wi-Fi'),
+                  ),
+                  InfoHint(
+                    title: 'Wi-Fi time',
+                    message:
+                        'The bottle can set its clock from a saved home network. It only uses 2.4 GHz Wi-Fi, the older band most routers still share.',
+                  ),
+                ],
+              ),
+              const SizedBox(height: 4),
+              Text(
+                wifiTimeWords(bottle.snapshot?.text('wifi_state', 'idle') ?? 'idle'),
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                  color: HydrateColors.textMuted,
+                ),
+              ),
+              const SizedBox(height: 8),
+              OutlinedButton(
+                onPressed: connected ? () => _run(bottle.syncWifi) : null,
+                child: const Text('Update time from Wi-Fi'),
+              ),
+              const SizedBox(height: 12),
               for (final network in bottle.snapshot?.networks ?? const [])
                 ListTile(
                   contentPadding: EdgeInsets.zero,
@@ -363,7 +502,11 @@ class _SettingsPageState extends State<SettingsPage> {
           ),
         ),
         const SizedBox(height: 16),
-        const SectionTitle('Nearby phone'),
+        const SectionTitle(
+          'Nearby phone',
+          help:
+              'The bottle looks for this phone before it beeps, so it stays quiet when you are away from home.',
+        ),
         SoftCard(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -410,17 +553,35 @@ class _SettingsPageState extends State<SettingsPage> {
               ),
               const SizedBox(height: 8),
               if (bottle.isConnected)
-                TextButton(
-                  onPressed: () => _run(bottle.disconnect),
-                  child: const Text(
-                    'Disconnect',
-                    style: TextStyle(color: HydrateColors.error),
-                  ),
+                Row(
+                  children: [
+                    TextButton(
+                      onPressed: () => _run(bottle.disconnect),
+                      child: const Text(
+                        'Disconnect',
+                        style: TextStyle(color: HydrateColors.error),
+                      ),
+                    ),
+                    const InfoHint(
+                      title: 'Disconnect',
+                      message:
+                          'Stops talking to the bottle for now. This phone can connect again the next time you open the app.',
+                    ),
+                  ],
                 ),
               if (bottle.remembered != null)
-                TextButton(
-                  onPressed: _forget,
-                  child: const Text('Forget saved bottle'),
+                Row(
+                  children: [
+                    TextButton(
+                      onPressed: _forget,
+                      child: const Text('Forget saved bottle'),
+                    ),
+                    const InfoHint(
+                      title: 'Forget saved bottle',
+                      message:
+                          'This phone will stop reconnecting on its own until you choose the bottle again.',
+                    ),
+                  ],
                 ),
               TextButton(
                 onPressed: () => Navigator.of(context).push(
@@ -449,6 +610,66 @@ class _SettingsPageState extends State<SettingsPage> {
         ],
       ),
     );
+  }
+
+  Future<void> _setFromPhone() {
+    return _run(
+      () => model.bottle.syncTime(
+        timezoneMinutes: snapTimezone(DateTime.now().timeZoneOffset.inMinutes),
+      ),
+    );
+  }
+
+  Future<void> _pickTimeZone() async {
+    final current = model.bottle.snapshot?.number('tz_min')?.toInt() ??
+        snapTimezone(DateTime.now().timeZoneOffset.inMinutes);
+    var selected = snapTimezone(current);
+    final saved = await showModalBottomSheet<int>(
+      context: context,
+      showDragHandle: true,
+      isScrollControlled: true,
+      builder: (context) {
+        return StatefulBuilder(
+          builder: (context, setSheetState) {
+            return SafeArea(
+              child: SizedBox(
+                height: 420,
+                child: Column(
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(20, 0, 12, 8),
+                      child: Row(
+                        children: [
+                          const Expanded(child: Text('Time zone')),
+                          TextButton(
+                            onPressed: () => Navigator.pop(context, selected),
+                            child: const Text('Save'),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Expanded(
+                      child: ListView(
+                        children: [
+                          for (var offset = -720; offset <= 840; offset += 15)
+                            ListTile(
+                              selected: selected == offset,
+                              title: Text(timezoneWords(offset)),
+                              onTap: () => setSheetState(() => selected = offset),
+                            ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            );
+          },
+        );
+      },
+    );
+    if (saved == null) return;
+    await _run(() => model.bottle.saveSettings({'tz_min': saved}));
   }
 
   Future<void> _pickTime(int current, bool start) async {
@@ -510,6 +731,42 @@ class _SettingsPageState extends State<SettingsPage> {
       confirmLabel: 'Forget',
     );
     if (ok) await _run(model.bottle.forget);
+  }
+}
+
+class _ClockReadout extends StatelessWidget {
+  const _ClockReadout({required this.bottle, required this.now});
+
+  final BottleController bottle;
+  final DateTime now;
+
+  @override
+  Widget build(BuildContext context) {
+    final clock = describeBottleClock(
+      connected: bottle.isConnected,
+      status: bottle.snapshot,
+      now: now,
+      reportedAt: bottle.lastStatusAt,
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          clock.timeLabel,
+          style: Theme.of(context).textTheme.headlineMedium,
+        ),
+        if (clock.dateLabel != null) Text(clock.dateLabel!),
+        const SizedBox(height: 4),
+        Text(
+          clock.zoneLabel == null
+              ? clock.sourceLabel
+              : '${clock.sourceLabel} ${clock.zoneLabel}',
+          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+            color: HydrateColors.textMuted,
+          ),
+        ),
+      ],
+    );
   }
 }
 
