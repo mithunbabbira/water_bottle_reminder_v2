@@ -415,6 +415,163 @@ int snapTimezone(int minutes) {
   return snapped.clamp(-720, 840);
 }
 
+String formatGrouped(int value) {
+  final text = value.abs().toString();
+  final buffer = StringBuffer();
+  for (var i = 0; i < text.length; i++) {
+    if (i > 0 && (text.length - i) % 3 == 0) buffer.write(',');
+    buffer.write(text[i]);
+  }
+  return value < 0 ? '-$buffer' : buffer.toString();
+}
+
+/// What the bottle reports for its clock, moved forward to [now] when we know
+/// when that report arrived.
+class BottleClockView {
+  const BottleClockView({
+    required this.ready,
+    required this.timeLabel,
+    required this.dateLabel,
+    required this.sourceLabel,
+    required this.zoneLabel,
+  });
+
+  final bool ready;
+  final String timeLabel;
+  final String? dateLabel;
+  final String sourceLabel;
+  final String? zoneLabel;
+}
+
+BottleClockView describeBottleClock({
+  required bool connected,
+  BottleStatus? status,
+  required DateTime now,
+  DateTime? reportedAt,
+}) {
+  if (!connected || status == null) {
+    return const BottleClockView(
+      ready: false,
+      timeLabel: '—',
+      dateLabel: null,
+      sourceLabel: 'Connect the bottle to see its clock.',
+      zoneLabel: null,
+    );
+  }
+  final tzRaw = status.number('tz_min') ?? status.settings['tz_min'];
+  final tz = tzRaw is num ? snapTimezone(tzRaw.toInt()) : null;
+  final zone = tz == null ? null : timezoneWords(tz);
+  final epoch = status.number('epoch');
+  final valid =
+      status.flag('clock_valid') && epoch != null && epoch >= 1700000000;
+  if (!valid) {
+    return BottleClockView(
+      ready: false,
+      timeLabel: 'Not set',
+      dateLabel: null,
+      sourceLabel:
+          'The bottle does not have the time yet, so reminders stay paused.',
+      zoneLabel: zone,
+    );
+  }
+  var utc = DateTime.fromMillisecondsSinceEpoch(epoch!.toInt() * 1000, isUtc: true);
+  if (reportedAt != null) {
+    final elapsed = now.difference(reportedAt);
+    if (!elapsed.isNegative && elapsed < const Duration(minutes: 10)) {
+      utc = utc.add(elapsed);
+    }
+  }
+  final local = utc.add(Duration(minutes: tz ?? 0));
+  final second = local.second.toString().padLeft(2, '0');
+  final clock = formatClock(local.hour * 60 + local.minute);
+  final split = clock.split(' ');
+  return BottleClockView(
+    ready: true,
+    timeLabel: '${split.first}:$second ${split.last}',
+    dateLabel: '${local.day} ${_months[local.month - 1]} ${local.year}',
+    sourceLabel: clockSourceWords(status.text('time_source', 'unset')),
+    zoneLabel: zone,
+  );
+}
+
+String clockSourceWords(String source) => switch (source) {
+  'ntp' => 'Set from the internet.',
+  'app' => 'Set from this phone.',
+  'rtc' => 'Using the clock saved on the bottle.',
+  _ => 'The bottle has not said where this time came from.',
+};
+
+String timezoneWords(int minutes) {
+  final snapped = snapTimezone(minutes);
+  final sign = snapped < 0 ? '−' : '+';
+  final absolute = snapped.abs();
+  final hours = absolute ~/ 60;
+  final mins = (absolute % 60).toString().padLeft(2, '0');
+  final offset = 'UTC$sign$hours:$mins';
+  const places = <int, String>{
+    -600: 'Hawaii',
+    -180: 'Argentina',
+    0: 'UTC',
+    120: 'South Africa',
+    180: 'Kenya and Saudi Arabia',
+    240: 'UAE',
+    330: 'India and Sri Lanka',
+    345: 'Nepal',
+    420: 'Thailand and Vietnam',
+    480: 'Singapore and China',
+    540: 'Japan and Korea',
+    570: 'Darwin',
+  };
+  final place = places[snapped];
+  return place == null ? offset : '$place, $offset';
+}
+
+String wifiTimeWords(String state) => switch (state) {
+  'synced' => 'The bottle got the time from the internet.',
+  'syncing' || 'connecting' => 'The bottle is getting the time from Wi-Fi.',
+  'failed' => 'The bottle could not get the time from Wi-Fi.',
+  'no_networks' => 'No Wi-Fi network is saved on the bottle.',
+  'idle' => 'Wi-Fi stays off until the bottle needs the internet time.',
+  _ => 'Wi-Fi time has not been checked yet.',
+};
+
+class ScaleReading {
+  const ScaleReading({required this.value, required this.caption});
+
+  final String value;
+  final String caption;
+}
+
+ScaleReading describeScale({
+  required bool connected,
+  required bool stale,
+  BottleStatus? status,
+}) {
+  if (!connected || status == null) {
+    return const ScaleReading(
+      value: '—',
+      caption: 'Connect the bottle to see the weight.',
+    );
+  }
+  final grams = status.number('weight_g');
+  if (grams == null) {
+    final caption = switch (status.text('scale_state', '')) {
+      'need_tare' => 'Set the empty base before this weight can be trusted.',
+      'need_cal' => 'Save a known weight in Settings so this reading is useful.',
+      'fault' => 'The scale needs a check.',
+      'no_data' => 'Waiting for the scale.',
+      _ => 'Waiting for a reading.',
+    };
+    return ScaleReading(value: '—', caption: caption);
+  }
+  return ScaleReading(
+    value: '${formatGrouped(grams.round())} g',
+    caption: stale
+        ? 'Last reading. It may be a few seconds old.'
+        : 'Bottle and water on the base, updating live.',
+  );
+}
+
 String signalWords(int rssi) =>
     rssi >= -60 ? 'Strong' : rssi >= -75 ? 'Fair' : 'Weak';
 

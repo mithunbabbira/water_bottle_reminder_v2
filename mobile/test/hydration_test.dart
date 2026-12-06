@@ -149,6 +149,80 @@ void main() {
     expect(tracker.deltaFromStatus(20, at.add(const Duration(hours: 20))), isNull);
   });
 
+  test('bottle clock shows local time and moves forward from the last report', () {
+    final reported = DateTime.utc(2026, 12, 6, 10);
+    final epoch = reported.millisecondsSinceEpoch ~/ 1000;
+    final view = describeBottleClock(
+      connected: true,
+      status: BottleStatus({
+        'clock_valid': true,
+        'epoch': epoch,
+        'tz_min': 330,
+        'time_source': 'ntp',
+        'settings': const <String, dynamic>{},
+      }),
+      now: reported.add(const Duration(seconds: 12)),
+      reportedAt: reported,
+    );
+    expect(view.ready, isTrue);
+    expect(view.timeLabel, '3:30:12 PM');
+    expect(view.dateLabel, '6 Dec 2026');
+    expect(view.sourceLabel, 'Set from the internet.');
+    expect(view.zoneLabel, contains('India'));
+  });
+
+  test('a missing bottle clock is not shown as a time', () {
+    final missing = describeBottleClock(
+      connected: true,
+      status: BottleStatus({
+        'clock_valid': false,
+        'time_source': 'unset',
+        'settings': const <String, dynamic>{},
+      }),
+      now: DateTime.utc(2026, 12, 6),
+    );
+    expect(missing.ready, isFalse);
+    expect(missing.timeLabel, 'Not set');
+    expect(
+      describeBottleClock(
+        connected: false,
+        status: null,
+        now: DateTime.utc(2026, 12, 6),
+      ).sourceLabel,
+      contains('Connect'),
+    );
+  });
+
+  test('live weight uses the latest grams and a clear offline state', () {
+    final live = describeScale(
+      connected: true,
+      stale: false,
+      status: BottleStatus({
+        'weight_g': 1234.2,
+        'scale_state': 'ready',
+        'settings': const <String, dynamic>{},
+      }),
+    );
+    expect(live.value, '1,234 g');
+    expect(live.caption, contains('updating live'));
+    final old = describeScale(
+      connected: true,
+      stale: true,
+      status: BottleStatus({
+        'weight_g': 10,
+        'scale_state': 'ready',
+        'settings': const <String, dynamic>{},
+      }),
+    );
+    expect(old.caption, contains('old'));
+    expect(
+      describeScale(connected: false, stale: false, status: null).value,
+      '—',
+    );
+    expect(timezoneWords(330), contains('India'));
+    expect(wifiTimeWords('no_networks'), contains('No Wi-Fi'));
+  });
+
   test('goal and timezone helpers stay in range', () {
     expect(clampGoal(100), 500);
     expect(clampGoal(9000), 5000);
