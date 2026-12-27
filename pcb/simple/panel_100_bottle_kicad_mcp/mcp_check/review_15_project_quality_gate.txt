@@ -1,0 +1,446 @@
+### project_quality_gate {} isError=False
+{
+  "schema_version": "verdict.v1",
+  "text": "Project quality gate: FAIL\n\n- Blocking issues remain. Do not treat this design as production-ready yet.\n\nWARN: Design intent not set - placement scoring will use defaults.\n\nSchematic quality gate: PASS\n- ERC is clean.\n- ERC violations: 0\n- Symbols: 36\n- Power symbols: 0\n- Wires: 118\n- Labels: 118\n- Connectivity groups: 82\n- Unnamed single-pin groups: 36\n\nSchematic connectivity quality gate: PASS\n- Connectivity structure looks consistent across the active schematic set.\n- Pages analysed: 1\n- Top level: 36 symbol(s), 118 label(s), 118 wire(s)\n- Dangling label groups: 0\n- Zero-wire pages: 0\n- Unnamed single-pin groups: 0\n- Isolated footprint symbols: 0\n- Hierarchy contract mismatches: 0\n- Matched component contracts: 0\n- Component contract violations: 0\n\nPre-sync quality gate: PASS\n- Schematic is ready for PCB sync.\n- ERC/connectivity blockers: 0\n\nSchematic cosmetics quality gate: WARN\n- Cosmetic score 60/100 on bottle_2up.kicad_sch (worst category: readability). Advisory — does not block release.\n- bottle_2up.kicad_sch: score 60 (worst: readability)\n\nPCB quality gate: PASS\n- PCB passes DRC, unconnected, and courtyard checks.\n- DRC violations: 0\n- DRC excluded by KiCad: 0\n- Unconnected items: 0\n- Courtyard issues: 0\n- Zone fill: 2 copper zone(s) filled and current (a fresh refill reproduces the stored fill geometry and DRC result)\n- Unconnected nets: 0\n\nPlacement quality gate: FAIL\n- Footprint placement still violates hard physical or intent-aware checks.\n- Footprints analysed: 36\n- Board frame: 100.00 x 100.00 mm\n- Density: 20.75%\n- Connector checks: 12\n- Decoupling pair checks: 0\n- RF keepout checks: 0\n- Power-tree refs checked: 0\n- Analog refs checked: 0\n- Digital refs checked: 0\n- Sensor-cluster refs checked: 0\n- Critical-net Manhattan proxy: 0.00 mm\n- Critical-net proxy density: 0.00 mm per 1000 mm^2\n- Thermal hotspot refs checked: 0\n- Thermal hotspot proximity: 0.0000\n- High-speed interfaces checked: 0\n- Placement score: 65/100\n- FAIL: Connector 'J103' is 10.73 mm from the nearest edge.\n- FAIL: Connector 'J106' is 10.73 mm from the nearest edge.\n- FAIL: Connector 'J203' is 10.73 mm from the nearest edge.\n- FAIL: Connector 'J204' is 10.73 mm from the nearest edge.\n- FAIL: Connector 'J205' is 37.80 mm from the nearest edge.\n- WARN: Placement spans most of the board; clustering looks weak.\n\nPCB transfer quality gate: PASS\n- Named schematic pad nets match the PCB footprint pads.\n- Expected named pad nets: 154\n- Matched pad nets on PCB: 154\n- Transfer coverage: 100.0%\n- Missing footprint refs on PCB: 0\n- Pad-net mismatches: 0\n\nManufacturing quality gate: PASS\n- DFM checks passed.\n- Profile: JLCPCB / standard\n- WARN: Copper layer count unavailable without an active board.\n- WARN: Minimum track width unavailable without an active board.\n- WARN: Minimum via drill unavailable without an active board.\n- WARN: Manual review: annular ring, copper-to-edge, and silkscreen text size against JLCPCB standard fab notes.\n\nFootprint parity quality gate: PASS\n- PCB and schematic references are aligned.\n- Schematic files scanned: 1\n- Schematic refs with footprints: 36\n- PCB footprint refs (file): 36\n- Missing on board: 0\n- Missing in schematic: 0",
+  "summary": "Blocking issues remain. Do not treat this design as production-ready yet.",
+  "verdict": "FAIL",
+  "severity": "error",
+  "failure_mode": "design",
+  "retryable": false,
+  "evidence": [
+    {
+      "gate": "Schematic cosmetics",
+      "status": "WARN",
+      "detail": "Cosmetic score 60/100 on bottle_2up.kicad_sch (worst category: readability). Advisory — does not block release."
+    },
+    {
+      "gate": "Placement",
+      "status": "FAIL",
+      "detail": "FAIL: Connector 'J103' is 10.73 mm from the nearest edge."
+    },
+    {
+      "gate": "Placement",
+      "status": "FAIL",
+      "detail": "FAIL: Connector 'J106' is 10.73 mm from the nearest edge."
+    },
+    {
+      "gate": "Placement",
+      "status": "FAIL",
+      "detail": "FAIL: Connector 'J203' is 10.73 mm from the nearest edge."
+    },
+    {
+      "gate": "Placement",
+      "status": "FAIL",
+      "detail": "FAIL: Connector 'J204' is 10.73 mm from the nearest edge."
+    },
+    {
+      "gate": "Placement",
+      "status": "FAIL",
+      "detail": "FAIL: Connector 'J205' is 37.80 mm from the nearest edge."
+    },
+    {
+      "gate": "Placement",
+      "status": "FAIL",
+      "detail": "WARN: Placement spans most of the board; clustering looks weak."
+    },
+    {
+      "gate": "Manufacturing",
+      "status": "PASS",
+      "detail": "WARN: Copper layer count unavailable without an active board."
+    },
+    {
+      "gate": "Manufacturing",
+      "status": "PASS",
+      "detail": "WARN: Minimum track width unavailable without an active board."
+    },
+    {
+      "gate": "Manufacturing",
+      "status": "PASS",
+      "detail": "WARN: Minimum via drill unavailable without an active board."
+    },
+    {
+      "gate": "Manufacturing",
+      "status": "PASS",
+      "detail": "WARN: Manual review: annular ring, copper-to-edge, and silkscreen text size against JLCPCB standard fab notes."
+    }
+  ],
+  "remediation": "Run sch_cosmetic_score and re-run this gate.",
+  "findings": [
+    {
+      "id": "fd93978d9f65",
+      "severity": "warning",
+      "location": "Schematic cosmetics",
+      "description": "Cosmetic score 60/100 on bottle_2up.kicad_sch (worst category: readability). Advisory — does not block release.",
+      "evidence": [
+        {
+          "gate": "Schematic cosmetics",
+          "status": "WARN",
+          "detail": "Cosmetic score 60/100 on bottle_2up.kicad_sch (worst category: readability). Advisory — does not block release."
+        }
+      ],
+      "remediation": "Run sch_cosmetic_score and re-run this gate.",
+      "retryable": false,
+      "failure_mode": "design",
+      "suggested_fix": {
+        "tool": "sch_cosmetic_score",
+        "args": {}
+      },
+      "metadata": {}
+    },
+    {
+      "id": "16dd573a86e1",
+      "severity": "error",
+      "location": "Placement",
+      "description": "Connector 'J103' is 10.73 mm from the nearest edge.",
+      "evidence": [
+        {
+          "gate": "Placement",
+          "status": "FAIL",
+          "detail": "FAIL: Connector 'J103' is 10.73 mm from the nearest edge."
+        }
+      ],
+      "remediation": "Run pcb_place_decoupling_caps and re-run this gate.",
+      "retryable": false,
+      "failure_mode": "design",
+      "suggested_fix": {
+        "tool": "pcb_place_decoupling_caps",
+        "args": {}
+      },
+      "metadata": {}
+    },
+    {
+      "id": "3417f0240fd8",
+      "severity": "error",
+      "location": "Placement",
+      "description": "Connector 'J106' is 10.73 mm from the nearest edge.",
+      "evidence": [
+        {
+          "gate": "Placement",
+          "status": "FAIL",
+          "detail": "FAIL: Connector 'J106' is 10.73 mm from the nearest edge."
+        }
+      ],
+      "remediation": "Run pcb_place_decoupling_caps and re-run this gate.",
+      "retryable": false,
+      "failure_mode": "design",
+      "suggested_fix": {
+        "tool": "pcb_place_decoupling_caps",
+        "args": {}
+      },
+      "metadata": {}
+    },
+    {
+      "id": "88dfb295d1ba",
+      "severity": "error",
+      "location": "Placement",
+      "description": "Connector 'J203' is 10.73 mm from the nearest edge.",
+      "evidence": [
+        {
+          "gate": "Placement",
+          "status": "FAIL",
+          "detail": "FAIL: Connector 'J203' is 10.73 mm from the nearest edge."
+        }
+      ],
+      "remediation": "Run pcb_place_decoupling_caps and re-run this gate.",
+      "retryable": false,
+      "failure_mode": "design",
+      "suggested_fix": {
+        "tool": "pcb_place_decoupling_caps",
+        "args": {}
+      },
+      "metadata": {}
+    },
+    {
+      "id": "2799eb33f6b5",
+      "severity": "error",
+      "location": "Placement",
+      "description": "Connector 'J204' is 10.73 mm from the nearest edge.",
+      "evidence": [
+        {
+          "gate": "Placement",
+          "status": "FAIL",
+          "detail": "FAIL: Connector 'J204' is 10.73 mm from the nearest edge."
+        }
+      ],
+      "remediation": "Run pcb_place_decoupling_caps and re-run this gate.",
+      "retryable": false,
+      "failure_mode": "design",
+      "suggested_fix": {
+        "tool": "pcb_place_decoupling_caps",
+        "args": {}
+      },
+      "metadata": {}
+    },
+    {
+      "id": "3b1da68f2953",
+      "severity": "error",
+      "location": "Placement",
+      "description": "Connector 'J205' is 37.80 mm from the nearest edge.",
+      "evidence": [
+        {
+          "gate": "Placement",
+          "status": "FAIL",
+          "detail": "FAIL: Connector 'J205' is 37.80 mm from the nearest edge."
+        }
+      ],
+      "remediation": "Run pcb_place_decoupling_caps and re-run this gate.",
+      "retryable": false,
+      "failure_mode": "design",
+      "suggested_fix": {
+        "tool": "pcb_place_decoupling_caps",
+        "args": {}
+      },
+      "metadata": {}
+    },
+    {
+      "id": "7090eaa61b39",
+      "severity": "warning",
+      "location": "Placement",
+      "description": "Placement spans most of the board; clustering looks weak.",
+      "evidence": [
+        {
+          "gate": "Placement",
+          "status": "FAIL",
+          "detail": "WARN: Placement spans most of the board; clustering looks weak."
+        }
+      ],
+      "remediation": "Run pcb_place_decoupling_caps and re-run this gate.",
+      "retryable": false,
+      "failure_mode": "design",
+      "suggested_fix": {
+        "tool": "pcb_place_decoupling_caps",
+        "args": {}
+      },
+      "metadata": {}
+    },
+    {
+      "id": "0244470ae63b",
+      "severity": "warning",
+      "location": "Manufacturing",
+      "description": "Copper layer count unavailable without an active board.",
+      "evidence": [
+        {
+          "gate": "Manufacturing",
+          "status": "PASS",
+          "detail": "WARN: Copper layer count unavailable without an active board."
+        }
+      ],
+      "remediation": "Run dfm_run_manufacturer_check and re-run this gate.",
+      "retryable": false,
+      "failure_mode": "design",
+      "suggested_fix": {
+        "tool": "dfm_run_manufacturer_check",
+        "args": {}
+      },
+      "metadata": {}
+    },
+    {
+      "id": "3b4e8b95ba34",
+      "severity": "warning",
+      "location": "Manufacturing",
+      "description": "Minimum track width unavailable without an active board.",
+      "evidence": [
+        {
+          "gate": "Manufacturing",
+          "status": "PASS",
+          "detail": "WARN: Minimum track width unavailable without an active board."
+        }
+      ],
+      "remediation": "Run dfm_run_manufacturer_check and re-run this gate.",
+      "retryable": false,
+      "failure_mode": "design",
+      "suggested_fix": {
+        "tool": "dfm_run_manufacturer_check",
+        "args": {}
+      },
+      "metadata": {}
+    },
+    {
+      "id": "53beed6ff8ff",
+      "severity": "warning",
+      "location": "Manufacturing",
+      "description": "Minimum via drill unavailable without an active board.",
+      "evidence": [
+        {
+          "gate": "Manufacturing",
+          "status": "PASS",
+          "detail": "WARN: Minimum via drill unavailable without an active board."
+        }
+      ],
+      "remediation": "Run dfm_run_manufacturer_check and re-run this gate.",
+      "retryable": false,
+      "failure_mode": "design",
+      "suggested_fix": {
+        "tool": "dfm_run_manufacturer_check",
+        "args": {}
+      },
+      "metadata": {}
+    },
+    {
+      "id": "5df5795834c2",
+      "severity": "warning",
+      "location": "Manufacturing",
+      "description": "Manual review: annular ring, copper-to-edge, and silkscreen text size against JLCPCB standard fab notes.",
+      "evidence": [
+        {
+          "gate": "Manufacturing",
+          "status": "PASS",
+          "detail": "WARN: Manual review: annular ring, copper-to-edge, and silkscreen text size against JLCPCB standard fab notes."
+        }
+      ],
+      "remediation": "Run dfm_run_manufacturer_check and re-run this gate.",
+      "retryable": false,
+      "failure_mode": "design",
+      "suggested_fix": {
+        "tool": "dfm_run_manufacturer_check",
+        "args": {}
+      },
+      "metadata": {}
+    },
+    {
+      "id": "f08bf4ecf09a",
+      "severity": "warning",
+      "location": "Project design intent",
+      "description": "Design intent is not set; placement scoring will use defaults.",
+      "evidence": [],
+      "remediation": "",
+      "retryable": false,
+      "failure_mode": "design",
+      "suggested_fix": {
+        "tool": "project_set_design_intent",
+        "args": {}
+      },
+      "metadata": {}
+    }
+  ],
+  "next_action": "Call pcb_place_decoupling_caps and re-run project_quality_gate().",
+  "metadata": {
+    "status": "FAIL",
+    "outcomes": [
+      {
+        "name": "Schematic",
+        "status": "PASS",
+        "summary": "ERC is clean.",
+        "details": [
+          "ERC violations: 0",
+          "Symbols: 36",
+          "Power symbols: 0",
+          "Wires: 118",
+          "Labels: 118",
+          "Connectivity groups: 82",
+          "Unnamed single-pin groups: 36"
+        ]
+      },
+      {
+        "name": "Schematic connectivity",
+        "status": "PASS",
+        "summary": "Connectivity structure looks consistent across the active schematic set.",
+        "details": [
+          "Pages analysed: 1",
+          "Top level: 36 symbol(s), 118 label(s), 118 wire(s)",
+          "Dangling label groups: 0",
+          "Zero-wire pages: 0",
+          "Unnamed single-pin groups: 0",
+          "Isolated footprint symbols: 0",
+          "Hierarchy contract mismatches: 0",
+          "Matched component contracts: 0",
+          "Component contract violations: 0"
+        ]
+      },
+      {
+        "name": "Pre-sync",
+        "status": "PASS",
+        "summary": "Schematic is ready for PCB sync.",
+        "details": [
+          "ERC/connectivity blockers: 0"
+        ]
+      },
+      {
+        "name": "Schematic cosmetics",
+        "status": "WARN",
+        "summary": "Cosmetic score 60/100 on bottle_2up.kicad_sch (worst category: readability). Advisory — does not block release.",
+        "details": [
+          "bottle_2up.kicad_sch: score 60 (worst: readability)"
+        ]
+      },
+      {
+        "name": "PCB",
+        "status": "PASS",
+        "summary": "PCB passes DRC, unconnected, and courtyard checks.",
+        "details": [
+          "DRC violations: 0",
+          "DRC excluded by KiCad: 0",
+          "Unconnected items: 0",
+          "Courtyard issues: 0",
+          "Zone fill: 2 copper zone(s) filled and current (a fresh refill reproduces the stored fill geometry and DRC result)",
+          "Unconnected nets: 0"
+        ]
+      },
+      {
+        "name": "Placement",
+        "status": "FAIL",
+        "summary": "Footprint placement still violates hard physical or intent-aware checks.",
+        "details": [
+          "Footprints analysed: 36",
+          "Board frame: 100.00 x 100.00 mm",
+          "Density: 20.75%",
+          "Connector checks: 12",
+          "Decoupling pair checks: 0",
+          "RF keepout checks: 0",
+          "Power-tree refs checked: 0",
+          "Analog refs checked: 0",
+          "Digital refs checked: 0",
+          "Sensor-cluster refs checked: 0",
+          "Critical-net Manhattan proxy: 0.00 mm",
+          "Critical-net proxy density: 0.00 mm per 1000 mm^2",
+          "Thermal hotspot refs checked: 0",
+          "Thermal hotspot proximity: 0.0000",
+          "High-speed interfaces checked: 0",
+          "Placement score: 65/100",
+          "FAIL: Connector 'J103' is 10.73 mm from the nearest edge.",
+          "FAIL: Connector 'J106' is 10.73 mm from the nearest edge.",
+          "FAIL: Connector 'J203' is 10.73 mm from the nearest edge.",
+          "FAIL: Connector 'J204' is 10.73 mm from the nearest edge.",
+          "FAIL: Connector 'J205' is 37.80 mm from the nearest edge.",
+          "WARN: Placement spans most of the board; clustering looks weak."
+        ]
+      },
+      {
+        "name": "PCB transfer",
+        "status": "PASS",
+        "summary": "Named schematic pad nets match the PCB footprint pads.",
+        "details": [
+          "Expected named pad nets: 154",
+          "Matched pad nets on PCB: 154",
+          "Transfer coverage: 100.0%",
+          "Missing footprint refs on PCB: 0",
+          "Pad-net mismatches: 0"
+        ]
+      },
+      {
+        "name": "Manufacturing",
+        "status": "PASS",
+        "summary": "DFM checks passed.",
+        "details": [
+          "Profile: JLCPCB / standard",
+          "WARN: Copper layer count unavailable without an active board.",
+          "WARN: Minimum track width unavailable without an active board.",
+          "WARN: Minimum via drill unavailable without an active board.",
+          "WARN: Manual review: annular ring, copper-to-edge, and silkscreen text size against JLCPCB standard fab notes."
+        ]
+      },
+      {
+        "name": "Footprint parity",
+        "status": "PASS",
+        "summary": "PCB and schematic references are aligned.",
+        "details": [
+          "Schematic files scanned: 1",
+          "Schematic refs with footprints: 36",
+          "PCB footprint refs (file): 36",
+          "Missing on board: 0",
+          "Missing in schematic: 0"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,84 @@
+### sch_get_connectivity_graph {} isError=False
+Connectivity groups (82 total):
+- Group 1: 3V3_A | pins=D101:2, J102:15, J103:4, J106:3 | points=8
+- Group 2: 3V3_B | pins=D201:2, J202:15, J203:4, J206:3 | points=8
+- Group 3: 5V_A | pins=BZ101:1, D103:1, J101:15, J106:1 | points=8
+- Group 4: 5V_B | pins=BZ201:1, D203:1, J201:15, J206:1 | points=8
+- Group 5: BUZ_N_A | pins=BZ101:2, D103:2, Q101:3 | points=6
+- Group 6: BUZ_N_B | pins=BZ201:2, D203:2, Q201:3 | points=6
+- Group 7: GND_A | pins=D102:1, J101:14, J102:14, J103:1, J106:2, Q101:1, R105:2, R107:2 | points=16
+- Group 8: GND_B | pins=D202:1, J201:14, J202:14, J203:1, J206:2, Q201:1, R205:2, R207:2 | points=16
+- Group 9: IO12_RGB_B_A | pins=J101:12, R103:1, R105:1 | points=6
+- Group 10: IO12_RGB_B_B | pins=J201:12, R203:1, R205:1 | points=6
+- Group 11: IO13_SPARE_A | pins=J101:13, J106:4 | points=4
+- Group 12: IO13_SPARE_B | pins=J201:13, J206:4 | points=4
+- Group 13: IO14_RGB_G_A | pins=J101:11, R102:1 | points=4
+- Group 14: IO14_RGB_G_B | pins=J201:11, R202:1 | points=4
+- Group 15: IO16_SPARE_A | pins=J102:10, J106:6 | points=4
+- Group 16: IO16_SPARE_B | pins=J202:10, J206:6 | points=4
+- Group 17: IO25_LED_W_A | pins=J101:8, R104:1 | points=4
+- Group 18: IO25_LED_W_B | pins=J201:8, R204:1 | points=4
+- Group 19: IO26_BUZ_A | pins=J101:9, R106:1 | points=4
+- Group 20: IO26_BUZ_B | pins=J201:9, R206:1 | points=4
+- Group 21: IO27_RGB_R_A | pins=J101:10, R101:1 | points=4
+- Group 22: IO27_RGB_R_B | pins=J201:10, R201:1 | points=4
+- Group 23: IO32_HX_DT_A | pins=J101:6, J103:2 | points=4
+- Group 24: IO32_HX_DT_B | pins=J201:6, J203:2 | points=4
+- Group 25: IO33_HX_SCK_A | pins=J101:7, J103:3 | points=4
+- Group 26: IO33_HX_SCK_B | pins=J201:7, J203:3 | points=4
+- Group 27: IO4_SPARE_A | pins=J102:11, J106:5 | points=4
+- Group 28: IO4_SPARE_B | pins=J202:11, J206:5 | points=4
+- Group 29: LC_AN_A | pins=J104:3, J105:3 | points=4
+- Group 30: LC_AN_B | pins=J204:3, J205:3 | points=4
+- Group 31: LC_AP_A | pins=J104:4, J105:4 | points=4
+- Group 32: LC_AP_B | pins=J204:4, J205:4 | points=4
+- Group 33: LC_EN_A | pins=J104:2, J105:2 | points=4
+- Group 34: LC_EN_B | pins=J204:2, J205:2 | points=4
+- Group 35: LC_EP_A | pins=J104:1, J105:1 | points=4
+- Group 36: LC_EP_B | pins=J204:1, J205:1 | points=4
+- Group 37: LED_W_A_A | pins=D102:2, R104:2 | points=4
+- Group 38: LED_W_A_B | pins=D202:2, R204:2 | points=4
+- Group 39: Q_B_A | pins=Q101:2, R106:2, R107:1 | points=6
+- Group 40: Q_B_B | pins=Q201:2, R206:2, R207:1 | points=6
+- Group 41: RGB_BK_A | pins=D101:4, R103:2 | points=4
+- Group 42: RGB_BK_B | pins=D201:4, R203:2 | points=4
+- Group 43: RGB_GK_A | pins=D101:3, R102:2 | points=4
+- Group 44: RGB_GK_B | pins=D201:3, R202:2 | points=4
+- Group 45: RGB_RK_A | pins=D101:1, R101:2 | points=4
+- Group 46: RGB_RK_B | pins=D201:1, R201:2 | points=4
+- Group 47: ~no-connect | pins=J101:2 | points=1
+- Group 48: ~no-connect | pins=J104:6 | points=1
+- Group 49: ~no-connect | pins=J202:8 | points=1
+- Group 50: ~no-connect | pins=J202:9 | points=1
+- Group 51: ~no-connect | pins=J102:1 | points=1
+- Group 52: ~no-connect | pins=J102:3 | points=1
+- Group 53: ~no-connect | pins=J104:5 | points=1
+- Group 54: ~no-connect | pins=J202:5 | points=1
+- Group 55: ~no-connect | pins=J201:1 | points=1
+- Group 56: ~no-connect | pins=J201:2 | points=1
+- Group 57: ~no-connect | pins=J102:5 | points=1
+- Group 58: ~no-connect | pins=J102:7 | points=1
+- Group 59: ~no-connect | pins=J102:9 | points=1
+- Group 60: ~no-connect | pins=J202:13 | points=1
+- Group 61: ~no-connect | pins=J102:2 | points=1
+- Group 62: ~no-connect | pins=J201:3 | points=1
+- Group 63: ~no-connect | pins=J202:1 | points=1
+- Group 64: ~no-connect | pins=J202:2 | points=1
+- Group 65: ~no-connect | pins=J202:7 | points=1
+- Group 66: ~no-connect | pins=J101:4 | points=1
+- Group 67: ~no-connect | pins=J202:6 | points=1
+- Group 68: ~no-connect | pins=J202:3 | points=1
+- Group 69: ~no-connect | pins=J201:4 | points=1
+- Group 70: ~no-connect | pins=J204:5 | points=1
+- Group 71: ~no-connect | pins=J102:13 | points=1
+- Group 72: ~no-connect | pins=J102:6 | points=1
+- Group 73: ~no-connect | pins=J102:4 | points=1
+- Group 74: ~no-connect | pins=J102:8 | points=1
+- Group 75: ~no-connect | pins=J102:12 | points=1
+- Group 76: ~no-connect | pins=J202:4 | points=1
+- Group 77: ~no-connect | pins=J101:1 | points=1
+- Group 78: ~no-connect | pins=J101:3 | points=1
+- Group 79: ~no-connect | pins=J201:5 | points=1
+- Group 80: ~no-connect | pins=J101:5 | points=1
+- Group 81: ~no-connect | pins=J204:6 | points=1
+- Group 82: ~no-connect | pins=J202:12 | points=1

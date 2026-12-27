@@ -1,0 +1,11 @@
+### kicad_get_project_info {} isError=False
+Current project configuration:
+- Project directory: /tmp/mcp_new
+- Project file: /private/tmp/mcp_new/bottle_2up.kicad_pro
+- Resolved project: /private/tmp/mcp_new/bottle_2up.kicad_pro
+- PCB file: /private/tmp/mcp_new/bottle_2up.kicad_pcb
+- Schematic file: /private/tmp/mcp_new/bottle_2up.kicad_sch
+- Output directory: /tmp/mcp_new/out
+- KiCad CLI: /Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli (found)
+- Server profile: review
+- Experimental tools: False

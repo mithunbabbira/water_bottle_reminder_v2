@@ -1,0 +1,131 @@
+SERVER kicad-mcp-pro 4.26.2
+NTOOLS 129
+kicad_list_tool_categories | List all available tool categories and capabilities. This KiCad MCP Pro tool supports production EDA automatio | {}
+kicad_get_tools_in_category | Get tool names in a category, optionally filtered by maturity. | {"category": {"title": "Category", "type": "string"}, "maturity": {"default": "", "title": "Maturity", "type": "string"}}
+kicad_set_project | Set the active KiCad project directory and file paths. This KiCad MCP Pro tool supports production EDA automat | {"project_dir": {"title": "Project Dir", "type": "string"}, "pcb_file": {"default": "", "title": "Pcb File", "type": "string"}, "sch_file": {"default": "", "title": "Sch File", "type": "string"}, "out
+kicad_get_project_info | Show the currently configured KiCad project paths. This KiCad MCP Pro tool supports production EDA automation  | {}
+project_design_workflow | Return the professional PCB design workflow as a typed phase state machine. | {"completed_phases": {"anyOf": [{"items": {"type": "string"}, "type": "array"}, {"type": "null"}], "default": null, "title": "Completed Phases"}}
+project_get_design_intent | Show the persisted project design intent used by placement and release gates. | {}
+project_get_design_spec | Return the resolved project design spec with explicit and inferred fields. | {}
+project_validate_design_spec | Validate the resolved design spec against the active project PCB. | {}
+project_assess_edit_impact | Scope re-validation after an edit: semantic-diff the design intent and report | {"baseline_spec_json": {"default": "", "title": "Baseline Spec Json", "type": "string"}}
+project_get_next_action | Return the next high-priority action derived from the current project gate. | {}
+project_gate_trend | Return persisted quality-gate trend history for one gate. This KiCad MCP Pro tool supports production EDA auto | {"gate_name": {"title": "Gate Name", "type": "string"}, "last_n": {"default": 10, "title": "Last N", "type": "integer"}}
+kicad_list_recent_projects | List recently opened KiCad projects from KiCad's config files. This KiCad MCP Pro tool supports production EDA | {}
+kicad_get_version | Get KiCad version information and current connection status. This KiCad MCP Pro tool supports production EDA a | {}
+kicad_help | Show a concise startup guide and all tool categories. This KiCad MCP Pro tool supports production EDA automati | {}
+pcb_get_board_summary | Summarize the current board. This KiCad MCP Pro tool supports production EDA automation workflows for MCP clie | {}
+pcb_get_tracks | List board tracks. This KiCad MCP Pro tool supports production EDA automation workflows for MCP clients. | {"page": {"default": 1, "title": "Page", "type": "integer"}, "page_size": {"default": 100, "title": "Page Size", "type": "integer"}, "filter_layer": {"default": "", "title": "Filter Layer", "type": "s
+pcb_get_vias | List board vias. This KiCad MCP Pro tool supports production EDA automation workflows for MCP clients. | {}
+pcb_get_footprints | List board footprints. This KiCad MCP Pro tool supports production EDA automation workflows for MCP clients. | {"page": {"default": 1, "title": "Page", "type": "integer"}, "page_size": {"default": 50, "title": "Page Size", "type": "integer"}, "filter_layer": {"default": "", "title": "Filter Layer", "type": "st
+pcb_get_footprint_layers | List every layer referenced by a footprint block, including inner layers. | {"reference": {"title": "Reference", "type": "string"}}
+pcb_visual_qa | Headless PCB readability QA: off-board parts, silk and body overlap. | {}
+pcb_get_nets | List all board nets. This KiCad MCP Pro tool supports production EDA automation workflows for MCP clients. | {}
+pcb_get_layers | List enabled board layers. This KiCad MCP Pro tool supports production EDA automation workflows for MCP client | {}
+pcb_get_stackup | Show the current stackup. This KiCad MCP Pro tool supports production EDA automation workflows for MCP clients | {}
+pcb_get_impedance_for_trace | Estimate trace impedance for the supplied width on the named stackup layer. | {"width_mm": {"title": "Width Mm", "type": "number"}, "layer_name": {"title": "Layer Name", "type": "string"}}
+pcb_check_creepage_clearance | Run a heuristic creepage clearance review against pad spacing. This KiCad MCP Pro tool supports production EDA | {"voltage_v": {"title": "Voltage V", "type": "number"}, "pollution_degree": {"default": 2, "title": "Pollution Degree", "type": "integer"}, "material_group": {"default": 3, "title": "Material Group", 
+pcb_get_selection | List currently selected items in the PCB editor. This KiCad MCP Pro tool supports production EDA automation wo | {}
+pcb_get_board_as_string | Return the current board as a bounded S-expression string. | {}
+pcb_get_ratsnest | Report currently unconnected board items using the latest DRC view. | {}
+pcb_get_design_rules | Read the active board design rules file when available. This KiCad MCP Pro tool supports production EDA automa | {}
+pcb_block_list | List stored PCB design blocks created from selected footprints. This KiCad MCP Pro tool supports production ED | {}
+pcb_get_live_edit_state | Return sanitized native-live PCB transaction state as deterministic JSON. | {}
+pcb_get_groups | List board groups (KiCad 10.0.0+). | {}
+pcb_get_origin | Get the current board origin (drill origin) in millimeters. | {}
+pcb_get_net_statistics | Return statistical data about all nets in the active PCB. | {}
+pcb_net_inspector | Inspect every detail about a specific net in the PCB. | {"net_name": {"title": "Net Name", "type": "string"}}
+pcb_add_test_point | Register a test-point assignment for a net. | {"net_name": {"title": "Net Name", "type": "string"}, "x_mm": {"title": "X Mm", "type": "number"}, "y_mm": {"title": "Y Mm", "type": "number"}, "diameter_mm": {"default": 1.0, "title": "Diameter Mm", 
+pcb_list_test_points | List all registered test points for the active project. This KiCad MCP Pro tool supports production EDA automa | {}
+pcb_optimize_test_point_placement | Suggest optimal positions for test points on each registered net. | {}
+pcb_check_test_coverage | Calculate test-point coverage: how many nets have test points assigned. | {}
+sch_get_symbols | List all schematic symbols, optionally from a child sheet. This KiCad MCP Pro tool supports production EDA aut | {"sheet": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "title": "Sheet"}, "sheet_file": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "title": "Sheet File"}}
+sch_get_wires | List all wires in the schematic, optionally from a child sheet. | {"sheet": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "title": "Sheet"}, "sheet_file": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "title": "Sheet File"}}
+sch_get_labels | List all labels in the schematic, optionally from a child sheet. | {"sheet": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "title": "Sheet"}, "sheet_file": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "title": "Sheet File"}}
+sch_get_net_names | List unique net names derived from labels, optionally from a child sheet. | {"sheet": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "title": "Sheet"}, "sheet_file": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "title": "Sheet File"}}
+sch_get_population_status | Report native KiCad Populate/DNP status for schematic components. | {"reference": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "title": "Reference"}, "sheet": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "title": "Sheet"}}
+sch_get_pin_positions | Calculate absolute pin positions for a given symbol placement. This KiCad MCP Pro tool supports production EDA | {"library": {"title": "Library", "type": "string"}, "symbol_name": {"title": "Symbol Name", "type": "string"}, "x_mm": {"title": "X Mm", "type": "number"}, "y_mm": {"title": "Y Mm", "type": "number"},
+sch_check_power_flags | Report undriven power pins using cross-sheet KiCad ERC evidence. | {}
+sch_get_bounding_boxes | Return the estimated bounding box of every symbol in the active schematic. | {}
+sch_find_free_placement | Find N collision-free placement coordinates for new symbols. | {"count": {"default": 1, "title": "Count", "type": "integer"}, "cell_width_mm": {"default": 25.4, "title": "Cell Width Mm", "type": "number"}, "cell_height_mm": {"default": 17.78, "title": "Cell Heigh
+sch_list_templates | List all available reference subcircuit templates. | {}
+sch_get_template_info | Return full details for a subcircuit template. | {"template_name": {"title": "Template Name", "type": "string"}}
+sch_get_circuit_ir | Return the semantic circuit IR for the active schematic. | {}
+sch_analyze_net_compilation | Preview how netlist-aware schematic compilation will resolve endpoints and wires. | {"symbols": {"anyOf": [{"items": {"additionalProperties": true, "type": "object"}, "type": "array"}, {"type": "null"}], "default": null, "title": "Symbols"}, "wires": {"anyOf": [{"items": {"additional
+sch_list_sheets | List child sheets from the active top-level schematic. This KiCad MCP Pro tool supports production EDA automat | {}
+sch_get_sheet_info | Return metadata for a specific child sheet. This KiCad MCP Pro tool supports production EDA automation workflo | {"sheet_name": {"title": "Sheet Name", "type": "string"}}
+sch_list_sheet_pins | List the hierarchical sheet pins of one child sheet symbol. | {"sheet_name": {"title": "Sheet Name", "type": "string"}}
+sch_get_connectivity_graph | Summarize the active schematic as a textual net connectivity graph. | {}
+sch_trace_net | Trace a named net through the active schematic and matching child sheets. | {"net_name": {"title": "Net Name", "type": "string"}}
+sch_list_swappable_pins | List candidate pins and units that can participate in a swap workflow. | {"component_ref": {"title": "Component Ref", "type": "string"}}
+variant_list | List available design variants and basic component counts. This KiCad MCP Pro tool supports production EDA aut | {}
+variant_export_bom | Export a variant-specific BOM into the project output directory. | {"variant": {"title": "Variant", "type": "string"}, "format": {"default": "csv", "title": "Format", "type": "string"}}
+variant_get_component_status | Get the effective status of a single component in a variant. | {"variant": {"title": "Variant", "type": "string"}, "reference": {"title": "Reference", "type": "string"}}
+variant_export_schematic | Export a variant-specific schematic PDF with overrides applied. | {"variant": {"title": "Variant", "type": "string"}, "output_name": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "title": "Output Name"}}
+sch_visual_qa | Run headless visual/readability QA on the active schematic sheet(s). | {}
+sch_cosmetic_score | Score the active schematic's cosmetic quality on a 0-100 scale. | {}
+lib_list_libraries | List configured symbol and footprint libraries. This KiCad MCP Pro tool supports production EDA automation wor | {}
+lib_search_symbols | Search symbol libraries by name, description, or keywords. | {"query": {"title": "Query", "type": "string"}, "library_filter": {"default": "", "title": "Library Filter", "type": "string"}, "page": {"default": 1, "title": "Page", "type": "integer"}, "page_size":
+lib_get_symbol_info | Return details for a single symbol. This KiCad MCP Pro tool supports production EDA automation workflows for M | {"library": {"title": "Library", "type": "string"}, "symbol_name": {"title": "Symbol Name", "type": "string"}}
+lib_search_footprints | Search footprint libraries by footprint name. | {"query": {"title": "Query", "type": "string"}, "library_filter": {"default": "", "title": "Library Filter", "type": "string"}, "page": {"default": 1, "title": "Page", "type": "integer"}, "page_size":
+lib_list_footprints | List footprints in a specific library. This KiCad MCP Pro tool supports production EDA automation workflows fo | {"library": {"title": "Library", "type": "string"}}
+lib_get_footprint_info | Return details for a single footprint. This KiCad MCP Pro tool supports production EDA automation workflows fo | {"library": {"title": "Library", "type": "string"}, "footprint": {"title": "Footprint", "type": "string"}}
+lib_get_footprint_3d_model | Return the configured 3D model path for a footprint. This KiCad MCP Pro tool supports production EDA automatio | {"library": {"title": "Library", "type": "string"}, "footprint": {"title": "Footprint", "type": "string"}}
+lib_verify_component_contract | Verify a placed component's symbol, footprint, and pins actually match. | {"reference": {"title": "Reference", "type": "string"}}
+lib_get_datasheet_url | Return a datasheet URL from the symbol library when available. | {"library": {"title": "Library", "type": "string"}, "symbol_name": {"title": "Symbol Name", "type": "string"}}
+lib_search_components | Search live component sources for purchasable parts. | {"query": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "title": "Query"}, "keyword": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "title": "Keyword"}, "pack
+lib_get_component_details | Return live component detail for a specific LCSC code or MPN. | {"lcsc_code_or_mpn": {"title": "Lcsc Code Or Mpn", "type": "string"}, "source": {"default": "jlcsearch", "title": "Source", "type": "string"}}
+lib_check_sourcing_policy | Return a structured sourcing policy verdict for one live part. | {"lcsc_code_or_mpn": {"title": "Lcsc Code Or Mpn", "type": "string"}, "source": {"default": "jlcsearch", "title": "Source", "type": "string"}, "min_stock": {"default": 10, "title": "Min Stock", "type"
+lib_get_bom_with_pricing | Generate a live BOM summary with unit and extended pricing. | {"quantity": {"default": 1, "title": "Quantity", "type": "integer"}, "source": {"default": "jlcsearch", "title": "Source", "type": "string"}}
+lib_check_stock_availability | Check live stock availability by schematic reference or part number. | {"refs": {"anyOf": [{"items": {"type": "string"}, "type": "array"}, {"type": "null"}], "default": null, "title": "Refs"}, "source": {"default": "jlcsearch", "title": "Source", "type": "string"}, "mpns
+lib_find_alternative_parts | Find nearby alternative parts for the supplied LCSC code. This KiCad MCP Pro tool supports production EDA auto | {"lcsc_code": {"title": "Lcsc Code", "type": "string"}, "tolerance_percent": {"default": 10.0, "title": "Tolerance Percent", "type": "number"}, "source": {"default": "jlcsearch", "title": "Source", "t
+lib_certify_footprint | Certify a footprint against package, documentation, and standard checks (#201). | {"footprint_path": {"title": "Footprint Path", "type": "string"}}
+lib_check_derating | Check a part choice for reliability derating and approved-vendor (AVL) compliance. | {"kind": {"title": "Kind", "type": "string"}, "parameter": {"title": "Parameter", "type": "string"}, "rated_value": {"title": "Rated Value", "type": "number"}, "operating_value": {"title": "Operating 
+lib_recommend_part | Recommend a purchasable part given electrical requirements. | {"category": {"title": "Category", "type": "string"}, "requirements": {"additionalProperties": true, "title": "Requirements", "type": "object"}, "package": {"default": "", "title": "Package", "type": 
+lib_search_3d_models | Search for available 3D model files in the footprint library directory. | {"query": {"title": "Query", "type": "string"}}
+export_bom | Export a bill of materials. This KiCad MCP Pro tool supports production EDA automation workflows for MCP clien | {"format": {"default": "csv", "title": "Format", "type": "string"}}
+export_netlist | Export a KiCad schematic netlist. This KiCad MCP Pro tool supports production EDA automation workflows for MCP | {"format": {"default": "kicad", "title": "Format", "type": "string"}}
+export_spice_netlist | Export a SPICE netlist. This KiCad MCP Pro tool supports production EDA automation workflows for MCP clients. | {}
+export_pcb_pdf | Export the PCB to PDF. This KiCad MCP Pro tool supports production EDA automation workflows for MCP clients. | {"layers": {"anyOf": [{"items": {"type": "string"}, "type": "array"}, {"type": "null"}], "default": null, "title": "Layers"}}
+export_sch_pdf | Export the schematic to PDF. This KiCad MCP Pro tool supports production EDA automation workflows for MCP clie | {}
+export_sch_svg | Export the schematic to SVG when supported. This KiCad MCP Pro tool supports production EDA automation workflo | {}
+export_sch_dxf | Export the schematic to DXF when supported. This KiCad MCP Pro tool supports production EDA automation workflo | {}
+export_sch_python_bom | Export the schematic BOM using KiCad's Python BOM engine. This KiCad MCP Pro tool supports production EDA auto | {}
+export_3d_step | Deprecated alias of ``export_step``; exports a STEP model for the active board. | {}
+export_step | Export a STEP model for the active board. This KiCad MCP Pro tool supports production EDA automation workflows | {"output_path": {"default": "", "title": "Output Path", "type": "string"}}
+export_stepz | Export a STEPZ model for the active board. This KiCad MCP Pro tool supports production EDA automation workflow | {"output_path": {"default": "", "title": "Output Path", "type": "string"}}
+export_xao | Export an XAO model for the active board. This KiCad MCP Pro tool supports production EDA automation workflows | {"output_path": {"default": "", "title": "Output Path", "type": "string"}}
+export_brep | Export BREP format for the active board. This KiCad MCP Pro tool supports production EDA automation workflows  | {"output_path": {"default": "", "title": "Output Path", "type": "string"}}
+export_glb | Export GLB format for the active board. This KiCad MCP Pro tool supports production EDA automation workflows f | {"output_path": {"default": "", "title": "Output Path", "type": "string"}}
+export_ply | Export PLY format for the active board. This KiCad MCP Pro tool supports production EDA automation workflows f | {"output_path": {"default": "", "title": "Output Path", "type": "string"}}
+export_stl | Export STL format for the active board. This KiCad MCP Pro tool supports production EDA automation workflows f | {"output_path": {"default": "", "title": "Output Path", "type": "string"}}
+export_u3d | Export U3D format for the active board. This KiCad MCP Pro tool supports production EDA automation workflows f | {"output_path": {"default": "", "title": "Output Path", "type": "string"}}
+export_vrml | Export VRML format for the active board. This KiCad MCP Pro tool supports production EDA automation workflows  | {"output_path": {"default": "", "title": "Output Path", "type": "string"}}
+export_ps | Export PostScript format for the active board. This KiCad MCP Pro tool supports production EDA automation work | {"output_path": {"default": "", "title": "Output Path", "type": "string"}}
+pcb_export_3d_pdf | Export the PCB to a 3D PDF. | {"output_path": {"default": "", "title": "Output Path", "type": "string"}}
+export_3d_render | Render a 3D view of the active PCB board to a PNG image. | {"output_file": {"default": "render.png", "title": "Output File", "type": "string"}, "side": {"default": "top", "title": "Side", "type": "string"}, "zoom": {"default": 1.0, "title": "Zoom", "type": "n
+export_svg | Export a board layer to SVG when supported. This KiCad MCP Pro tool supports production EDA automation workflo | {"layer": {"default": "F.Cu", "title": "Layer", "type": "string"}}
+export_dxf | Export a board layer to DXF when supported. This KiCad MCP Pro tool supports production EDA automation workflo | {"layer": {"default": "Edge.Cuts", "title": "Layer", "type": "string"}}
+pcb_export_stats | Export board statistics (net count, component count, layer count, etc.) | {"output_name": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "title": "Output Name"}}
+drc_export_rules | Export the active custom DRC rules file for sharing or CI. | {"output_path": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "title": "Output Path"}}
+run_erc | Run schematic electrical rule checks. This KiCad MCP Pro tool supports production EDA automation workflows for | {"save_report": {"default": false, "title": "Save Report", "type": "boolean"}}
+run_drc | Return full DRC report with PCB violations, unconnected items, and courtyard issues. | {"save_report": {"default": false, "title": "Save Report", "type": "boolean"}}
+validate_design | Run DRC and ERC and summarize readiness. This KiCad MCP Pro tool supports production EDA automation workflows  | {}
+pcb_placement_quality_gate | Evaluate whether footprint placement is overlap-free and inside the board frame. | {}
+pcb_placement_quality_report | Return a structured placement-quality report for capable MCP clients. | {}
+pcb_transfer_quality_gate | Evaluate whether named schematic pad nets transferred cleanly onto PCB pads. | {}
+project_quality_gate | Run the full project quality gate across schematic, PCB, DFM, and parity checks. | {"manufacturer": {"default": "", "title": "Manufacturer", "type": "string"}, "tier": {"default": "", "title": "Tier", "type": "string"}}
+project_quality_gate_report | Return the full project gate in structured form for capable MCP clients. | {"manufacturer": {"default": "", "title": "Manufacturer", "type": "string"}, "tier": {"default": "", "title": "Tier", "type": "string"}}
+get_unconnected_nets | Return only unconnected DRC issues for focused follow-up after run_drc. | {}
+get_courtyard_violations | Return only courtyard DRC issues for focused follow-up after run_drc. | {}
+get_silk_to_pad_violations | Return silkscreen overlap issues from DRC. This KiCad MCP Pro tool supports production EDA automation workflow | {}
+validate_footprints_vs_schematic | Compare PCB footprint references against the schematic symbol references. This KiCad MCP Pro tool supports pro | {}
+dfm_load_manufacturer_profile | Load a bundled manufacturer DFM profile for subsequent checks. This KiCad MCP Pro tool supports production EDA | {"manufacturer": {"default": "JLCPCB", "title": "Manufacturer", "type": "string"}, "tier": {"default": "standard", "title": "Tier", "type": "string"}}
+dfm_run_manufacturer_check | Run a manufacturer-aware DFM review using the active bundled profile. | {}
+dfm_calculate_manufacturing_cost | Estimate fabrication cost from board area, layers, and via count. | {"quantity": {"default": 10, "title": "Quantity", "type": "integer"}, "manufacturer": {"default": "JLCPCB", "title": "Manufacturer", "type": "string"}, "tier": {"default": "standard", "title": "Tier",
+check_power_integrity | Run a lightweight PDN mesh voltage-drop check for a power net. | {"net_name": {"title": "Net Name", "type": "string"}, "source_ref": {"title": "Source Ref", "type": "string"}, "load_refs": {"items": {"type": "string"}, "title": "Load Refs", "type": "array"}, "trace
+si_get_solver_capabilities | Report configured solver-grade analysis capabilities and unavailable seams. This KiCad MCP Pro tool supports p | {}
+vcs_list_checkpoints | List checkpoint commits created by the MCP tool. This KiCad MCP Pro tool supports production EDA automation wo | {}
+vcs_diff_with_checkpoint | Show the current project diff versus a checkpoint commit. This KiCad MCP Pro tool supports production EDA auto | {"commit_hash": {"title": "Commit Hash", "type": "string"}}
+kicad_get_server_info | Return versioned server information and capability diagnostics for clients. This KiCad MCP Pro tool supports p | {}
+studio_push_context | Update the active IDE context pushed by KiCad Studio. This KiCad MCP Pro tool supports production EDA automati | {"active_file": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "title": "Active File"}, "file_type": {"default": "other", "enum": ["schematic", "pcb", "other"], "title": "File Type

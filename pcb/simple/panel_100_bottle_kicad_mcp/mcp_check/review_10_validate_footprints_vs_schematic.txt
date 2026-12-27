@@ -1,0 +1,9 @@
+### validate_footprints_vs_schematic {} isError=False
+Footprint versus schematic comparison:
+- Status: PASS
+- PCB and schematic references are aligned.
+- Schematic files scanned: 1
+- Schematic refs with footprints: 36
+- PCB footprint refs (file): 36
+- Missing on board: 0
+- Missing in schematic: 0

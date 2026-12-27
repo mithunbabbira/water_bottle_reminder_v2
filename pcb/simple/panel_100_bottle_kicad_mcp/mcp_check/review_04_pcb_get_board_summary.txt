@@ -1,0 +1,40 @@
+### pcb_get_board_summary {} isError=False
+{
+  "schema_version": "verdict.v1",
+  "text": "Board summary (file-backed fallback):\n- Board file: /Users/nc23896-mithun/Documents/personal/smart_waterbottle_v2/pcb/simple/panel_100_bottle_kicad_mcp/bottle_2up.kicad_pcb\n- Tracks: 284\n- Vias: 13\n- Footprints: 36\n- Zones: 9\n- Nets: 82\n- Shapes: 199\nDiagnostics:\n- Source: file-backed\n- IPC endpoint: auto-discovery\n- KiCad board from IPC: unavailable (The KiCad IPC connection dropped (KiCad may have closed or restarted) and did not recover. Reopen the board in KiCad and retry.)\n- Active project path: /Users/nc23896-mithun/Documents/personal/smart_waterbottle_v2/pcb/simple/panel_100_bottle_kicad_mcp\n- Board file: /Users/nc23896-mithun/Documents/personal/smart_waterbottle_v2/pcb/simple/panel_100_bottle_kicad_mcp/bottle_2up.kicad_pcb\n- Fallback status: using file-backed .kicad_pcb parser",
+  "summary": "Board summary from file-backed: 36 footprint(s), 82 net(s).",
+  "verdict": "WARN",
+  "severity": "warning",
+  "failure_mode": "environment",
+  "retryable": true,
+  "evidence": [],
+  "remediation": "Reconnect the KiCad IPC endpoint before relying on live-board state.",
+  "findings": [
+    {
+      "id": "5ad7e374f71a",
+      "severity": "warning",
+      "location": "/Users/nc23896-mithun/Documents/personal/smart_waterbottle_v2/pcb/simple/panel_100_bottle_kicad_mcp/bottle_2up.kicad_pcb",
+      "description": "Live KiCad IPC is unavailable; using file-backed board parser.",
+      "evidence": [],
+      "remediation": "Reconnect the KiCad IPC endpoint before relying on live-board state.",
+      "retryable": true,
+      "failure_mode": "environment",
+      "suggested_fix": {
+        "tool": "kicad_get_version",
+        "args": {}
+      },
+      "metadata": {}
+    }
+  ],
+  "next_action": "Use pcb_get_tracks(), pcb_get_footprints(), or run_drc() for details.",
+  "metadata": {
+    "source": "file-backed",
+    "available": true,
+    "tracks": 284,
+    "vias": 13,
+    "footprints": 36,
+    "zones": 9,
+    "nets": 82,
+    "shapes": 199
+  }
+}

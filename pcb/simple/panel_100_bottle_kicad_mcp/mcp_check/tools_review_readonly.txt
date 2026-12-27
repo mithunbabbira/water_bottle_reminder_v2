@@ -1,0 +1,27 @@
+SERVER kicad-mcp-pro 4.26.2
+NTOOLS 25
+kicad_list_tool_categories | List all available tool categories and capabilities. This KiCad MCP Pro tool supports production EDA automatio | {}
+kicad_get_tools_in_category | Get tool names in a category, optionally filtered by maturity. | {"category": {"title": "Category", "type": "string"}, "maturity": {"default": "", "title": "Maturity", "type": "string"}}
+kicad_set_project | Set the active KiCad project directory and file paths. This KiCad MCP Pro tool supports production EDA automat | {"project_dir": {"title": "Project Dir", "type": "string"}, "pcb_file": {"default": "", "title": "Pcb File", "type": "string"}, "sch_file": {"default": "", "title": "Sch File", "type": "string"}, "out
+kicad_get_project_info | Show the currently configured KiCad project paths. This KiCad MCP Pro tool supports production EDA automation  | {}
+project_design_workflow | Return the professional PCB design workflow as a typed phase state machine. | {"completed_phases": {"anyOf": [{"items": {"type": "string"}, "type": "array"}, {"type": "null"}], "default": null, "title": "Completed Phases"}}
+project_get_next_action | Return the next high-priority action derived from the current project gate. | {}
+kicad_get_version | Get KiCad version information and current connection status. This KiCad MCP Pro tool supports production EDA a | {}
+pcb_get_board_summary | Summarize the current board. This KiCad MCP Pro tool supports production EDA automation workflows for MCP clie | {}
+pcb_visual_qa | Headless PCB readability QA: off-board parts, silk and body overlap. | {}
+pcb_get_stackup | Show the current stackup. This KiCad MCP Pro tool supports production EDA automation workflows for MCP clients | {}
+pcb_get_design_rules | Read the active board design rules file when available. This KiCad MCP Pro tool supports production EDA automa | {}
+sch_get_symbols | List all schematic symbols, optionally from a child sheet. This KiCad MCP Pro tool supports production EDA aut | {"sheet": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "title": "Sheet"}, "sheet_file": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null, "title": "Sheet File"}}
+sch_get_bounding_boxes | Return the estimated bounding box of every symbol in the active schematic. | {}
+sch_list_sheets | List child sheets from the active top-level schematic. This KiCad MCP Pro tool supports production EDA automat | {}
+sch_get_connectivity_graph | Summarize the active schematic as a textual net connectivity graph. | {}
+sch_visual_qa | Run headless visual/readability QA on the active schematic sheet(s). | {}
+lib_verify_component_contract | Verify a placed component's symbol, footprint, and pins actually match. | {"reference": {"title": "Reference", "type": "string"}}
+lib_get_bom_with_pricing | Generate a live BOM summary with unit and extended pricing. | {"quantity": {"default": 1, "title": "Quantity", "type": "integer"}, "source": {"default": "jlcsearch", "title": "Source", "type": "string"}}
+run_erc | Run schematic electrical rule checks. This KiCad MCP Pro tool supports production EDA automation workflows for | {"save_report": {"default": false, "title": "Save Report", "type": "boolean"}}
+run_drc | Return full DRC report with PCB violations, unconnected items, and courtyard issues. | {"save_report": {"default": false, "title": "Save Report", "type": "boolean"}}
+validate_design | Run DRC and ERC and summarize readiness. This KiCad MCP Pro tool supports production EDA automation workflows  | {}
+project_quality_gate | Run the full project quality gate across schematic, PCB, DFM, and parity checks. | {"manufacturer": {"default": "", "title": "Manufacturer", "type": "string"}, "tier": {"default": "", "title": "Tier", "type": "string"}}
+validate_footprints_vs_schematic | Compare PCB footprint references against the schematic symbol references. This KiCad MCP Pro tool supports pro | {}
+dfm_run_manufacturer_check | Run a manufacturer-aware DFM review using the active bundled profile. | {}
+kicad_get_server_info | Return versioned server information and capability diagnostics for clients. This KiCad MCP Pro tool supports p | {}

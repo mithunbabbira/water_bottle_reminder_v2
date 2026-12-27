@@ -1,0 +1,19 @@
+footprints: ['BZ101', 'D101', 'D102', 'J101', 'J102', 'J103', 'J104', 'J105', 'J106', 'R101', 'R102', 'R103', 'R104', 'R105']
+segment: two-up total 278 (A 139, B 139); single 139; identical geometry to A: True; B nets left: 0
+via: two-up total 4 (A 2, B 2); single 2; identical geometry to A: True; B nets left: 0
+zones two-up: ['DevKit antenna keep-out A', 'DevKit antenna keep-out B', 'cut line keep-out (no copper within 1.5 mm)', 'GND bottom A', 'GND bottom B']
+zones single: [('DevKit antenna keep-out A', None, [('101.5', '101.5'), ('131', '101.5'), ('131', '112.9'), ('101.5', '112.9')]), ('GND bottom A', '/GND_A', [('101.6', '101.6'), ('148.4', '101.6'), ('148.4', '198.4'), ('101.6', '198.4')])]
+GND bottom A fill (polys, pts): two-up (1, 2929) single (1, 2929)
+Edge.Cuts: [(['100', '100'], ['150', '100']), (['100', '200'], ['100', '100']), (['150', '100'], ['150', '200']), (['150', '200'], ['100', '200'])]
+other edge items (arcs/rects/polys): []
+layers with CUT/COPY/2-up text in pcb: []
+fp text w/ COPY/CUT: []
+bottle_single-B_Cu.gbl: X 101.600..148.400 Y 101.600..198.400 | refs [] | copy-B refs [] | _B nets [] | "CUT" strings 0
+bottle_single-B_Mask.gbs: X 103.600..147.077 Y 105.000..193.850 | refs ['BZ101', 'D101', 'D102', 'J101', 'J102', 'J103', 'J104', 'J105', 'J106', 'R101', 'R102', 'R103', 'R104', 'R105'] | copy-B refs [] | _B nets [] | "CUT" strings 0
+bottle_single-B_Silkscreen.gbo: X 103.600..147.077 Y 105.000..193.850 | refs 14 | copy-B refs [] | _B nets [] | "CUT" strings 0
+bottle_single-Edge_Cuts.gm1: X 100.000..150.000 Y 100.000..200.000 | refs [] | copy-B refs [] | _B nets [] | "CUT" strings 0
+bottle_single-F_Cu.gtl: X 102.310..147.077 Y 103.090..195.152 | refs [] | copy-B refs [] | _B nets [] | "CUT" strings 0
+bottle_single-F_Mask.gts: X 103.600..147.077 Y 105.000..193.850 | refs ['BZ101', 'D101', 'D102', 'J101', 'J102', 'J103', 'J104', 'J105', 'J106', 'R101', 'R102', 'R103', 'R104', 'R105'] | copy-B refs [] | _B nets [] | "CUT" strings 0
+bottle_single-F_Silkscreen.gto: X 101.850..147.333 Y 102.900..197.500 | refs 14 | copy-B refs [] | _B nets [] | "CUT" strings 0
+bottle_single-NPTH.drl: no coords | refs [] | copy-B refs [] | _B nets [] | "CUT" strings 0
+bottle_single-PTH.drl: X 103.600..147.077 Y -193.850..-105.000 | refs [] | copy-B refs [] | _B nets [] | "CUT" strings 0

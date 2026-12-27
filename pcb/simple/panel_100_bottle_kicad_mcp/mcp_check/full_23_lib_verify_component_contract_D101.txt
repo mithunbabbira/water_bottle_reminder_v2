@@ -1,0 +1,44 @@
+### lib_verify_component_contract {"reference": "D101"} isError=False
+{
+  "reference": "D101",
+  "lib_id": "Device:LED_RAGB",
+  "footprint": "LED_THT:LED_D5.0mm-4_RGB_Wide_Pins",
+  "status": "PASS",
+  "findings": [
+    {
+      "level": "PASS",
+      "code": "pin_pad_count",
+      "message": "Pin count matches pad count (4)."
+    },
+    {
+      "level": "PASS",
+      "code": "pin_pad_numbers",
+      "message": "Pin numbers match pad numbers exactly."
+    },
+    {
+      "level": "PASS",
+      "code": "footprint_courtyard",
+      "message": "Footprint has courtyard geometry."
+    },
+    {
+      "level": "PASS",
+      "code": "footprint_fabrication",
+      "message": "Footprint has fabrication geometry."
+    },
+    {
+      "level": "PASS",
+      "code": "footprint_silkscreen",
+      "message": "Footprint has silkscreen geometry."
+    },
+    {
+      "level": "PASS",
+      "code": "model_3d",
+      "message": "Footprint references a 3D model."
+    },
+    {
+      "level": "INFO",
+      "code": "datasheet",
+      "message": "No datasheet property on the symbol (advisory; not auto-filled)."
+    }
+  ]
+}

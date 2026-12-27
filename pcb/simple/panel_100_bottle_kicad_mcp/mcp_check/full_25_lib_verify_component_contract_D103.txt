@@ -1,0 +1,44 @@
+### lib_verify_component_contract {"reference": "D103"} isError=False
+{
+  "reference": "D103",
+  "lib_id": "Diode:1N4148",
+  "footprint": "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal",
+  "status": "PASS",
+  "findings": [
+    {
+      "level": "PASS",
+      "code": "pin_pad_count",
+      "message": "Pin count matches pad count (2)."
+    },
+    {
+      "level": "PASS",
+      "code": "pin_pad_numbers",
+      "message": "Pin numbers match pad numbers exactly."
+    },
+    {
+      "level": "PASS",
+      "code": "footprint_courtyard",
+      "message": "Footprint has courtyard geometry."
+    },
+    {
+      "level": "PASS",
+      "code": "footprint_fabrication",
+      "message": "Footprint has fabrication geometry."
+    },
+    {
+      "level": "PASS",
+      "code": "footprint_silkscreen",
+      "message": "Footprint has silkscreen geometry."
+    },
+    {
+      "level": "PASS",
+      "code": "model_3d",
+      "message": "Footprint references a 3D model."
+    },
+    {
+      "level": "INFO",
+      "code": "datasheet",
+      "message": "Datasheet evidence available: https://assets.nexperia.com/documents/data-sheet/1N4148_1N4448.pdf"
+    }
+  ]
+}

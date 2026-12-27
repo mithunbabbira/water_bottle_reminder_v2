@@ -1,0 +1,4 @@
+### export_netlist {"format": "kicad"} isError=False
+Debug export only: this low-level export does not enforce project_quality_gate(). Use export_manufacturing_package() for a gated release handoff.
+
+Netlist exported to /Users/nc23896-mithun/Documents/personal/smart_waterbottle_v2/pcb/simple/panel_100_bottle_kicad_mcp/mcp_check/out/netlist.net

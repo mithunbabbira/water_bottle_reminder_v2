@@ -1,0 +1,78 @@
+### sch_visual_qa {} isError=False
+{
+  "status": "WARN",
+  "sheets": [
+    {
+      "paper_mm": [
+        594.0,
+        420.0
+      ],
+      "symbol_count": 36,
+      "label_count": 118,
+      "status": "WARN",
+      "findings": [
+        {
+          "level": "WARN",
+          "code": "text_overlap",
+          "message": "Text 'R105:10k DNP' overlaps 'label:RGB_GK_A' (~3.2 mm\u00b2). Reposition the field or symbol so the text is legible.",
+          "ref": "R105:10k DNP",
+          "position": [
+            201.51370000000003,
+            62.19
+          ]
+        },
+        {
+          "level": "WARN",
+          "code": "text_overlap",
+          "message": "Text 'R205:10k DNP' overlaps 'label:RGB_GK_B' (~3.2 mm\u00b2). Reposition the field or symbol so the text is legible.",
+          "ref": "R205:10k DNP",
+          "position": [
+            201.51370000000003,
+            252.69
+          ]
+        },
+        {
+          "level": "WARN",
+          "code": "field_body_intrusion",
+          "message": "Visible field 'D101' of D101 crosses its own symbol/pin extent (~2.6 mm\u00b2). Review the native render and move this field clear of pins and body outlines.",
+          "ref": "D101",
+          "position": [
+            218.9,
+            55.92
+          ]
+        },
+        {
+          "level": "WARN",
+          "code": "field_body_intrusion",
+          "message": "Visible field 'RGB LED 5mm common-anode' of D101 crosses its own symbol/pin extent (~1.4 mm\u00b2). Review the native render and move this field clear of pins and body outlines.",
+          "ref": "D101",
+          "position": [
+            218.9,
+            71.08
+          ]
+        },
+        {
+          "level": "WARN",
+          "code": "field_body_intrusion",
+          "message": "Visible field 'D201' of D201 crosses its own symbol/pin extent (~2.6 mm\u00b2). Review the native render and move this field clear of pins and body outlines.",
+          "ref": "D201",
+          "position": [
+            218.9,
+            246.42
+          ]
+        },
+        {
+          "level": "WARN",
+          "code": "field_body_intrusion",
+          "message": "Visible field 'RGB LED 5mm common-anode' of D201 crosses its own symbol/pin extent (~1.4 mm\u00b2). Review the native render and move this field clear of pins and body outlines.",
+          "ref": "D201",
+          "position": [
+            218.9,
+            261.58
+          ]
+        }
+      ],
+      "file": "bottle_2up.kicad_sch"
+    }
+  ]
+}

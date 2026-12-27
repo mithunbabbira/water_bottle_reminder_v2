@@ -1,0 +1,3 @@
+[info     ] web_dashboard_routes_registered [kicad_mcp.server] count=36 error=None latency_ms=None mcp_session_id=None request_id=None tool=None ts=2026-12-04T04:56:01.449664Z
+[info     ] startup_diagnostics            [kicad_mcp.server] error=None gate_mode=release-export-only ipc_status=deferred kicad_cli=***REDACTED_PATH*** kicad_version=deferred latency_ms=None mcp_session_id=None operating_mode=readonly profile=review project_dir=***REDACTED_PATH*** request_id=None tool=None ts=2026-12-04T04:56:01.449805Z
+[info     ] starting_kicad_mcp_pro         [kicad_mcp.server] error=None latency_ms=None mcp_session_id=None operating_mode=readonly profile=review request_id=None tool=None transport=stdio ts=2026-12-04T04:56:01.449932Z version=4.26.2

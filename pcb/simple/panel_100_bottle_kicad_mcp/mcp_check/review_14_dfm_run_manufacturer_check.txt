@@ -1,0 +1,62 @@
+### dfm_run_manufacturer_check {} isError=False
+{
+  "schema_version": "verdict.v1",
+  "text": "DFM profile check:\n- Profile: JLCPCB / standard\n- Checks run: 4\n- WARN: Copper layer count unavailable without an active board.\n- WARN: Minimum track width unavailable without an active board.\n- WARN: Minimum via drill unavailable without an active board.\n- PASS: DRC violations: 0\n- PASS: Unconnected items: 0\n- PASS: Courtyard issues: 0\n- PASS: Silk overlap hints: 0\n- WARN: Manual review: annular ring, copper-to-edge, and silkscreen text size against JLCPCB standard fab notes.",
+  "summary": "DFM profile check has actionable manufacturing findings.",
+  "verdict": "WARN",
+  "severity": "warning",
+  "failure_mode": "design",
+  "retryable": false,
+  "evidence": [
+    {
+      "lines": [
+        "DFM profile check:",
+        "- Profile: JLCPCB / standard",
+        "- Checks run: 4",
+        "- WARN: Copper layer count unavailable without an active board.",
+        "- WARN: Minimum track width unavailable without an active board.",
+        "- WARN: Minimum via drill unavailable without an active board.",
+        "- PASS: DRC violations: 0",
+        "- PASS: Unconnected items: 0",
+        "- PASS: Courtyard issues: 0",
+        "- PASS: Silk overlap hints: 0",
+        "- WARN: Manual review: annular ring, copper-to-edge, and silkscreen text size against JLCPCB standard fab notes."
+      ]
+    }
+  ],
+  "remediation": "Resolve FAIL/WARN DFM profile lines, then rerun dfm_run_manufacturer_check().",
+  "findings": [
+    {
+      "id": "70fc72da5572",
+      "severity": "warning",
+      "location": "dfm_run_manufacturer_check",
+      "description": "DFM profile check has actionable manufacturing findings.",
+      "evidence": [
+        {
+          "lines": [
+            "DFM profile check:",
+            "- Profile: JLCPCB / standard",
+            "- Checks run: 4",
+            "- WARN: Copper layer count unavailable without an active board.",
+            "- WARN: Minimum track width unavailable without an active board.",
+            "- WARN: Minimum via drill unavailable without an active board.",
+            "- PASS: DRC violations: 0",
+            "- PASS: Unconnected items: 0",
+            "- PASS: Courtyard issues: 0",
+            "- PASS: Silk overlap hints: 0",
+            "- WARN: Manual review: annular ring, copper-to-edge, and silkscreen text size against JLCPCB standard fab notes."
+          ]
+        }
+      ],
+      "remediation": "Resolve FAIL/WARN DFM profile lines, then rerun dfm_run_manufacturer_check().",
+      "retryable": false,
+      "failure_mode": "design",
+      "suggested_fix": null,
+      "metadata": {}
+    }
+  ],
+  "next_action": "Resolve DFM profile findings before manufacturing handoff.",
+  "metadata": {
+    "profile_check": true
+  }
+}

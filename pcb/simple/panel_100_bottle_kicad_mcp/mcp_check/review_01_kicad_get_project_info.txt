@@ -1,0 +1,11 @@
+### kicad_get_project_info {} isError=False
+Current project configuration:
+- Project directory: /Users/nc23896-mithun/Documents/personal/smart_waterbottle_v2/pcb/simple/panel_100_bottle_kicad_mcp
+- Project file: /Users/nc23896-mithun/Documents/personal/smart_waterbottle_v2/pcb/simple/panel_100_bottle_kicad_mcp/bottle_2up.kicad_pro
+- Resolved project: /Users/nc23896-mithun/Documents/personal/smart_waterbottle_v2/pcb/simple/panel_100_bottle_kicad_mcp/bottle_2up.kicad_pro
+- PCB file: /Users/nc23896-mithun/Documents/personal/smart_waterbottle_v2/pcb/simple/panel_100_bottle_kicad_mcp/bottle_2up.kicad_pcb
+- Schematic file: /Users/nc23896-mithun/Documents/personal/smart_waterbottle_v2/pcb/simple/panel_100_bottle_kicad_mcp/bottle_2up.kicad_sch
+- Output directory: /Users/nc23896-mithun/Documents/personal/smart_waterbottle_v2/pcb/simple/panel_100_bottle_kicad_mcp/mcp_check/out
+- KiCad CLI: /Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli (found)
+- Server profile: review
+- Experimental tools: False

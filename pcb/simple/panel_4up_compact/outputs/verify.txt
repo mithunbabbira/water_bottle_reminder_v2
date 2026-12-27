@@ -1,0 +1,8 @@
+source: 39 nets (named+unconnected, excluding empty), pads on nets 68
+A nets 39 padsOnNets 68 net names match True pad partition identical True tracks+vias 116 geometry identical True
+B nets 39 padsOnNets 68 net names match True pad partition identical True tracks+vias 116 geometry identical True
+C nets 39 padsOnNets 68 net names match True pad partition identical True tracks+vias 116 geometry identical True
+D nets 39 padsOnNets 68 net names match True pad partition identical True tracks+vias 116 geometry identical True
+total nets in panel (incl. empty net): 157
+ALL OK
+footprints (value, footprint, side, every pad position) identical in all copies: True

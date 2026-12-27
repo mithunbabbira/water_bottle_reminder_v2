@@ -1,0 +1,230 @@
+** Drc report for compact_route.kicad_pcb **
+** Created on 2026-12-05T11:29:46 **
+** Report includes: Errors, Warnings, Exclusions **
+
+** Found 24 DRC violations **
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.3000 mm; actual 0.0500 mm)
+    Rule: board setup constraints edge; error
+    @(101.5000 mm, 101.5000 mm): Segment on Edge.Cuts
+    @(102.4000 mm, 102.4000 mm): PTH pad 1 [unconnected-(J101-Pin_1-Pad1)] of J101
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.3000 mm; actual 0.0500 mm)
+    Rule: board setup constraints edge; error
+    @(101.5000 mm, 141.5000 mm): Segment on Edge.Cuts
+    @(102.4000 mm, 104.9400 mm): PTH pad 2 [unconnected-(J101-Pin_2-Pad2)] of J101
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.3000 mm; actual 0.0500 mm)
+    Rule: board setup constraints edge; error
+    @(101.5000 mm, 141.5000 mm): Segment on Edge.Cuts
+    @(102.4000 mm, 107.4800 mm): PTH pad 3 [unconnected-(J101-Pin_3-Pad3)] of J101
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.3000 mm; actual 0.0500 mm)
+    Rule: board setup constraints edge; error
+    @(101.5000 mm, 141.5000 mm): Segment on Edge.Cuts
+    @(102.4000 mm, 110.0200 mm): PTH pad 4 [unconnected-(J101-Pin_4-Pad4)] of J101
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.3000 mm; actual 0.0500 mm)
+    Rule: board setup constraints edge; error
+    @(101.5000 mm, 141.5000 mm): Segment on Edge.Cuts
+    @(102.4000 mm, 112.5600 mm): PTH pad 5 [unconnected-(J101-Pin_5-Pad5)] of J101
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.3000 mm; actual 0.0500 mm)
+    Rule: board setup constraints edge; error
+    @(101.5000 mm, 141.5000 mm): Segment on Edge.Cuts
+    @(102.4000 mm, 115.1000 mm): PTH pad 6 [/IO32_HX_DT_A] of J101
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.3000 mm; actual 0.0500 mm)
+    Rule: board setup constraints edge; error
+    @(101.5000 mm, 141.5000 mm): Segment on Edge.Cuts
+    @(102.4000 mm, 117.6400 mm): PTH pad 7 [/IO33_HX_SCK_A] of J101
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.3000 mm; actual 0.0500 mm)
+    Rule: board setup constraints edge; error
+    @(101.5000 mm, 141.5000 mm): Segment on Edge.Cuts
+    @(102.4000 mm, 120.1800 mm): PTH pad 8 [/IO25_LED_W_A] of J101
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.3000 mm; actual 0.0500 mm)
+    Rule: board setup constraints edge; error
+    @(101.5000 mm, 141.5000 mm): Segment on Edge.Cuts
+    @(102.4000 mm, 122.7200 mm): PTH pad 9 [/IO26_BUZ_A] of J101
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.3000 mm; actual 0.0500 mm)
+    Rule: board setup constraints edge; error
+    @(101.5000 mm, 141.5000 mm): Segment on Edge.Cuts
+    @(102.4000 mm, 125.2600 mm): PTH pad 10 [/IO27_RGB_R_A] of J101
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.3000 mm; actual 0.0500 mm)
+    Rule: board setup constraints edge; error
+    @(101.5000 mm, 141.5000 mm): Segment on Edge.Cuts
+    @(102.4000 mm, 127.8000 mm): PTH pad 11 [/IO14_RGB_G_A] of J101
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.3000 mm; actual 0.0500 mm)
+    Rule: board setup constraints edge; error
+    @(101.5000 mm, 141.5000 mm): Segment on Edge.Cuts
+    @(102.4000 mm, 130.3400 mm): PTH pad 12 [/IO12_RGB_B_A] of J101
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.3000 mm; actual 0.0500 mm)
+    Rule: board setup constraints edge; error
+    @(101.5000 mm, 141.5000 mm): Segment on Edge.Cuts
+    @(102.4000 mm, 132.8800 mm): PTH pad 13 [/IO13_SPARE_A] of J101
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.3000 mm; actual 0.0500 mm)
+    Rule: board setup constraints edge; error
+    @(101.5000 mm, 141.5000 mm): Segment on Edge.Cuts
+    @(102.4000 mm, 135.4200 mm): PTH pad 14 [/GND_A] of J101
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.3000 mm; actual 0.0500 mm)
+    Rule: board setup constraints edge; error
+    @(101.5000 mm, 141.5000 mm): Segment on Edge.Cuts
+    @(102.4000 mm, 137.9600 mm): PTH pad 15 [/5V_A] of J101
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.3000 mm; actual 0.0500 mm)
+    Rule: board setup constraints edge; error
+    @(101.5000 mm, 101.5000 mm): Segment on Edge.Cuts
+    @(127.8000 mm, 102.4000 mm): PTH pad 1 [unconnected-(J102-Pin_1-Pad1)] of J102
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.3000 mm; actual 0.1730 mm)
+    Rule: board setup constraints edge; error
+    @(146.5000 mm, 101.5000 mm): Segment on Edge.Cuts
+    @(145.4270 mm, 103.3000 mm): PTH pad 4 [/RGB_BK_A] of D101
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(101.5000 mm, 141.5000 mm): Segment on Edge.Cuts
+    @(101.0200 mm, 103.6700 mm): Segment of J101 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(101.5000 mm, 141.5000 mm): Segment on Edge.Cuts
+    @(101.0200 mm, 139.3400 mm): Segment of J101 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(101.5000 mm, 101.5000 mm): Segment on Edge.Cuts
+    @(134.5700 mm, 103.3000 mm): Arc of D102 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(101.5000 mm, 101.5000 mm): Segment on Edge.Cuts
+    @(134.5700 mm, 103.3000 mm): Circle of D102 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(101.5000 mm, 101.5000 mm): Segment on Edge.Cuts
+    @(126.4200 mm, 102.4000 mm): Segment of J102 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(101.5000 mm, 101.5000 mm): Segment on Edge.Cuts
+    @(142.1885 mm, 103.3000 mm): Arc of D101 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(101.5000 mm, 101.5000 mm): Segment on Edge.Cuts
+    @(142.1885 mm, 103.3000 mm): Arc of D101 on F.Silkscreen
+
+** Found 29 unconnected pads **
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(102.4000 mm, 122.7200 mm): PTH pad 9 [/IO26_BUZ_A] of J101
+    @(135.0000 mm, 123.9000 mm): PTH pad 1 [/IO26_BUZ_A] of BZ101
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(102.4000 mm, 135.4200 mm): PTH pad 14 [/GND_A] of J101
+    @(127.8000 mm, 135.4200 mm): PTH pad 14 [/GND_A] of J102
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(127.8000 mm, 135.4200 mm): PTH pad 14 [/GND_A] of J102
+    @(134.1400 mm, 132.0000 mm): PTH pad 2 [/GND_A] of J106
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(133.3000 mm, 103.3000 mm): PTH pad 1 [/GND_A] of D102
+    @(118.9100 mm, 106.2600 mm): PTH pad 1 [/GND_A] of J103
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(134.1400 mm, 132.0000 mm): PTH pad 2 [/GND_A] of J106
+    @(142.6000 mm, 123.9000 mm): PTH pad 2 [/GND_A] of BZ101
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(142.6000 mm, 123.9000 mm): PTH pad 2 [/GND_A] of BZ101
+    @(144.2000 mm, 108.6000 mm): PTH pad 2 [/GND_A] of R105
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(144.2000 mm, 108.6000 mm): PTH pad 2 [/GND_A] of R105
+    @(133.3000 mm, 103.3000 mm): PTH pad 1 [/GND_A] of D102
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(121.4500 mm, 136.7400 mm): PTH pad 1 [/LC_EP_A] of J104
+    @(134.5000 mm, 137.5000 mm): PTH pad 1 [/LC_EP_A] of J105
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(118.9100 mm, 136.7400 mm): PTH pad 2 [/LC_EN_A] of J104
+    @(137.0000 mm, 137.5000 mm): PTH pad 2 [/LC_EN_A] of J105
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(116.3700 mm, 136.7400 mm): PTH pad 3 [/LC_AN_A] of J104
+    @(139.5000 mm, 137.5000 mm): PTH pad 3 [/LC_AN_A] of J105
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(113.8300 mm, 136.7400 mm): PTH pad 4 [/LC_AP_A] of J104
+    @(142.0000 mm, 137.5000 mm): PTH pad 4 [/LC_AP_A] of J105
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(102.4000 mm, 125.2600 mm): PTH pad 10 [/IO27_RGB_R_A] of J101
+    @(134.6000 mm, 116.2200 mm): PTH pad 1 [/IO27_RGB_R_A] of R101
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(134.6000 mm, 108.6000 mm): PTH pad 2 [/RGB_RK_A] of R101
+    @(138.9500 mm, 103.3000 mm): PTH pad 1 [/RGB_RK_A] of D101
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(102.4000 mm, 115.1000 mm): PTH pad 6 [/IO32_HX_DT_A] of J101
+    @(116.3700 mm, 106.2600 mm): PTH pad 2 [/IO32_HX_DT_A] of J103
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(102.4000 mm, 117.6400 mm): PTH pad 7 [/IO33_HX_SCK_A] of J101
+    @(113.8300 mm, 106.2600 mm): PTH pad 3 [/IO33_HX_SCK_A] of J103
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(102.4000 mm, 120.1800 mm): PTH pad 8 [/IO25_LED_W_A] of J101
+    @(131.4000 mm, 116.2200 mm): PTH pad 1 [/IO25_LED_W_A] of R104
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(102.4000 mm, 127.8000 mm): PTH pad 11 [/IO14_RGB_G_A] of J101
+    @(137.8000 mm, 116.2200 mm): PTH pad 1 [/IO14_RGB_G_A] of R102
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(141.0000 mm, 116.2200 mm): PTH pad 1 [/IO12_RGB_B_A] of R103
+    @(102.4000 mm, 130.3400 mm): PTH pad 12 [/IO12_RGB_B_A] of J101
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(144.2000 mm, 116.2200 mm): PTH pad 1 [/IO12_RGB_B_A] of R105
+    @(141.0000 mm, 116.2200 mm): PTH pad 1 [/IO12_RGB_B_A] of R103
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(102.4000 mm, 132.8800 mm): PTH pad 13 [/IO13_SPARE_A] of J101
+    @(139.2200 mm, 132.0000 mm): PTH pad 4 [/IO13_SPARE_A] of J106
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(102.4000 mm, 137.9600 mm): PTH pad 15 [/5V_A] of J101
+    @(131.6000 mm, 132.0000 mm): PTH pad 1 [/5V_A] of J106
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(141.0000 mm, 108.6000 mm): PTH pad 2 [/RGB_BK_A] of R103
+    @(145.4270 mm, 103.3000 mm): PTH pad 4 [/RGB_BK_A] of D101
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(131.4000 mm, 108.6000 mm): PTH pad 2 [/LED_W_A_A] of R104
+    @(135.8400 mm, 103.3000 mm): PTH pad 2 [/LED_W_A_A] of D102
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(127.8000 mm, 125.2600 mm): PTH pad 10 [/IO16_SPARE_A] of J102
+    @(144.3000 mm, 132.0000 mm): PTH pad 6 [/IO16_SPARE_A] of J106
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(127.8000 mm, 127.8000 mm): PTH pad 11 [/IO4_SPARE_A] of J102
+    @(141.7600 mm, 132.0000 mm): PTH pad 5 [/IO4_SPARE_A] of J106
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(127.8000 mm, 137.9600 mm): PTH pad 15 [/3V3_A] of J102
+    @(136.6800 mm, 132.0000 mm): PTH pad 3 [/3V3_A] of J106
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(136.6800 mm, 132.0000 mm): PTH pad 3 [/3V3_A] of J106
+    @(141.1090 mm, 103.3000 mm): PTH pad 2 [/3V3_A] of D101
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(141.1090 mm, 103.3000 mm): PTH pad 2 [/3V3_A] of D101
+    @(111.2900 mm, 106.2600 mm): PTH pad 4 [/3V3_A] of J103
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(137.8000 mm, 108.6000 mm): PTH pad 2 [/RGB_GK_A] of R102
+    @(143.2680 mm, 103.3000 mm): PTH pad 3 [/RGB_GK_A] of D101
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **

@@ -1,0 +1,38 @@
+### sch_get_symbols {} isError=False
+Symbols (36 total):
+- J101 DevKit left row (solder) Connector_Generic:Conn_01x15 @ (50.80, 76.20) rot=0 unit=1 footprint=Connector_PinHeader_2.54mm:PinHeader_1x15_P2.54mm_Vertical
+- J102 DevKit right row (solder) Connector_Generic:Conn_01x15 @ (101.60, 76.20) rot=0 unit=1 footprint=Connector_PinHeader_2.54mm:PinHeader_1x15_P2.54mm_Vertical
+- D101 RGB LED 5mm common-anode Device:LED_RAGB @ (215.90, 63.50) rot=0 unit=1 footprint=LED_THT:LED_D5.0mm-4_RGB_Wide_Pins
+- R101 470 Device:R @ (165.10, 55.88) rot=0 unit=1 footprint=Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal
+- R102 100 Device:R @ (175.26, 55.88) rot=0 unit=1 footprint=Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal
+- R103 100 Device:R @ (185.42, 55.88) rot=0 unit=1 footprint=Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal
+- R105 10k DNP Device:R @ (195.58, 55.88) rot=0 unit=1 footprint=Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal
+- D102 White LED 5mm Device:LED @ (215.90, 88.90) rot=0 unit=1 footprint=LED_THT:LED_D5.0mm
+- R104 100 Device:R @ (165.10, 88.90) rot=0 unit=1 footprint=Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal
+- BZ101 Active buzzer 5V 12mm Device:Buzzer @ (165.10, 124.46) rot=0 unit=1 footprint=Buzzer_Beeper:Buzzer_12x9.5RM7.6
+- D103 1N4148 Diode:1N4148 @ (185.42, 124.46) rot=0 unit=1 footprint=Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal
+- Q101 2N3904 / S8050 (E-B-C) Transistor_BJT:2N3904 @ (165.10, 147.32) rot=0 unit=1 footprint=Package_TO_SOT_THT:TO-92_Inline_Wide
+- R106 1k Device:R @ (144.78, 139.70) rot=0 unit=1 footprint=Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal
+- R107 10k Device:R @ (152.40, 152.40) rot=0 unit=1 footprint=Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal
+- J103 HX711 module: ESP side Connector_Generic:Conn_01x04 @ (101.60, 152.40) rot=0 unit=1 footprint=Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical
+- J104 HX711 module: load-cell side Connector_Generic:Conn_01x06 @ (50.80, 152.40) rot=0 unit=1 footprint=Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical
+- J105 LOAD CELL (JST-XH 4) Connector_Generic:Conn_01x04 @ (25.40, 152.40) rot=0 unit=1 footprint=Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical
+- J106 Spare / addressable RGB Connector_Generic:Conn_01x06 @ (241.30, 152.40) rot=0 unit=1 footprint=Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical
+- J201 DevKit left row (solder) Connector_Generic:Conn_01x15 @ (50.80, 266.70) rot=0 unit=1 footprint=Connector_PinHeader_2.54mm:PinHeader_1x15_P2.54mm_Vertical
+- J202 DevKit right row (solder) Connector_Generic:Conn_01x15 @ (101.60, 266.70) rot=0 unit=1 footprint=Connector_PinHeader_2.54mm:PinHeader_1x15_P2.54mm_Vertical
+- D201 RGB LED 5mm common-anode Device:LED_RAGB @ (215.90, 254.00) rot=0 unit=1 footprint=LED_THT:LED_D5.0mm-4_RGB_Wide_Pins
+- R201 470 Device:R @ (165.10, 246.38) rot=0 unit=1 footprint=Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal
+- R202 100 Device:R @ (175.26, 246.38) rot=0 unit=1 footprint=Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal
+- R203 100 Device:R @ (185.42, 246.38) rot=0 unit=1 footprint=Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal
+- R205 10k DNP Device:R @ (195.58, 246.38) rot=0 unit=1 footprint=Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal
+- D202 White LED 5mm Device:LED @ (215.90, 279.40) rot=0 unit=1 footprint=LED_THT:LED_D5.0mm
+- R204 100 Device:R @ (165.10, 279.40) rot=0 unit=1 footprint=Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal
+- BZ201 Active buzzer 5V 12mm Device:Buzzer @ (165.10, 314.96) rot=0 unit=1 footprint=Buzzer_Beeper:Buzzer_12x9.5RM7.6
+- D203 1N4148 Diode:1N4148 @ (185.42, 314.96) rot=0 unit=1 footprint=Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal
+- Q201 2N3904 / S8050 (E-B-C) Transistor_BJT:2N3904 @ (165.10, 337.82) rot=0 unit=1 footprint=Package_TO_SOT_THT:TO-92_Inline_Wide
+- R206 1k Device:R @ (144.78, 330.20) rot=0 unit=1 footprint=Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal
+- R207 10k Device:R @ (152.40, 342.90) rot=0 unit=1 footprint=Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal
+- J203 HX711 module: ESP side Connector_Generic:Conn_01x04 @ (101.60, 342.90) rot=0 unit=1 footprint=Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical
+- J204 HX711 module: load-cell side Connector_Generic:Conn_01x06 @ (50.80, 342.90) rot=0 unit=1 footprint=Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical
+- J205 LOAD CELL (JST-XH 4) Connector_Generic:Conn_01x04 @ (25.40, 342.90) rot=0 unit=1 footprint=Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical
+- J206 Spare / addressable RGB Connector_Generic:Conn_01x06 @ (241.30, 342.90) rot=0 unit=1 footprint=Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical

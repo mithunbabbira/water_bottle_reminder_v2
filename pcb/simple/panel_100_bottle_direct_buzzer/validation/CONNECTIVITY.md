@@ -1,0 +1,157 @@
+# Direct-buzzer board: complete connectivity (from KiCad 10.0.5 netlist export)
+
+Parts: copy A = refs 1xx, copy B = refs 2xx. Each copy is a separate circuit; no net crosses the cut. 28 parts. 78 nets = 21 real nets per copy (42 total) + 36 single-pin unconnected nets (unused DevKit pads and HX711 B-/B+ pads).
+
+
+## Copy A
+
+- **3V3_A** - 3.3 V rail (DevKit 3V3 pin)
+    - D101 pin 2 [common anode] (RGB LED)
+    - J102 pin 15 [3V3] (DevKit right row)
+    - J103 pin 4 [VCC] (HX711 ESP-side header)
+    - J106 pin 3 [3V3] (spare header)
+- **5V_A** - 5 V rail (DevKit VIN pin)
+    - J101 pin 15 [VIN 5V] (DevKit left row)
+    - J106 pin 1 [5V] (spare header)
+- **GND_A** - Ground
+    - BZ101 pin 2 [-] (buzzer)
+    - D102 pin 1 [cathode (K)] (white LED)
+    - J101 pin 14 [GND] (DevKit left row)
+    - J102 pin 14 [GND] (DevKit right row)
+    - J103 pin 1 [GND] (HX711 ESP-side header)
+    - J106 pin 2 [GND] (spare header)
+    - R105 pin 2 (resistor 10k DNP (DNP))
+- **IO32_HX_DT_A** - GPIO 32 = HX711 DT
+    - J101 pin 6 [32 DT] (DevKit left row)
+    - J103 pin 2 [DT] (HX711 ESP-side header)
+- **IO33_HX_SCK_A** - GPIO 33 = HX711 SCK
+    - J101 pin 7 [33 SCK] (DevKit left row)
+    - J103 pin 3 [SCK] (HX711 ESP-side header)
+- **LC_EP_A** - Load cell E+ (excitation +)
+    - J104 pin 1 [E+] (HX711 load-cell-side header)
+    - J105 pin 1 [E+] (load-cell JST)
+- **LC_EN_A** - Load cell E- (excitation -)
+    - J104 pin 2 [E-] (HX711 load-cell-side header)
+    - J105 pin 2 [E-] (load-cell JST)
+- **LC_AN_A** - Load cell A- (signal -)
+    - J104 pin 3 [A-] (HX711 load-cell-side header)
+    - J105 pin 3 [A-] (load-cell JST)
+- **LC_AP_A** - Load cell A+ (signal +)
+    - J104 pin 4 [A+] (HX711 load-cell-side header)
+    - J105 pin 4 [A+] (load-cell JST)
+- **IO25_LED_W_A** - GPIO 25 = white LED drive
+    - J101 pin 8 [25 WHT] (DevKit left row)
+    - R104 pin 1 (resistor 100)
+- **LED_W_A_A** - White LED anode, after R
+    - D102 pin 2 [anode (A)] (white LED)
+    - R104 pin 2 (resistor 100)
+- **IO26_BUZ_A** - GPIO 26 = buzzer drive (direct)
+    - BZ101 pin 1 [+] (buzzer)
+    - J101 pin 9 [26 BUZ] (DevKit left row)
+- **IO27_RGB_R_A** - GPIO 27 = RGB red
+    - J101 pin 10 [27 R] (DevKit left row)
+    - R101 pin 1 (resistor 470)
+- **RGB_RK_A** - RGB red cathode, after R
+    - D101 pin 1 [red cathode] (RGB LED)
+    - R101 pin 2 (resistor 470)
+- **IO14_RGB_G_A** - GPIO 14 = RGB green
+    - J101 pin 11 [14 G] (DevKit left row)
+    - R102 pin 1 (resistor 100)
+- **RGB_GK_A** - RGB green cathode, after R
+    - D101 pin 3 [green cathode] (RGB LED)
+    - R102 pin 2 (resistor 100)
+- **IO12_RGB_B_A** - GPIO 12 = RGB blue
+    - J101 pin 12 [12 B] (DevKit left row)
+    - R103 pin 1 (resistor 100)
+    - R105 pin 1 (resistor 10k DNP (DNP))
+- **RGB_BK_A** - RGB blue cathode, after R
+    - D101 pin 4 [blue cathode] (RGB LED)
+    - R103 pin 2 (resistor 100)
+- **IO13_SPARE_A** - GPIO 13 (spare header)
+    - J101 pin 13 [13] (DevKit left row)
+    - J106 pin 4 [13] (spare header)
+- **IO4_SPARE_A** - GPIO 4 (spare header)
+    - J102 pin 11 [4] (DevKit right row)
+    - J106 pin 5 [4] (spare header)
+- **IO16_SPARE_A** - GPIO 16 (spare header)
+    - J102 pin 10 [16] (DevKit right row)
+    - J106 pin 6 [16] (spare header)
+
+
+## Copy B
+
+- **3V3_B** - 3.3 V rail (DevKit 3V3 pin)
+    - D201 pin 2 [common anode] (RGB LED)
+    - J202 pin 15 [3V3] (DevKit right row)
+    - J203 pin 4 [VCC] (HX711 ESP-side header)
+    - J206 pin 3 [3V3] (spare header)
+- **5V_B** - 5 V rail (DevKit VIN pin)
+    - J201 pin 15 [VIN 5V] (DevKit left row)
+    - J206 pin 1 [5V] (spare header)
+- **GND_B** - Ground
+    - BZ201 pin 2 [-] (buzzer)
+    - D202 pin 1 [cathode (K)] (white LED)
+    - J201 pin 14 [GND] (DevKit left row)
+    - J202 pin 14 [GND] (DevKit right row)
+    - J203 pin 1 [GND] (HX711 ESP-side header)
+    - J206 pin 2 [GND] (spare header)
+    - R205 pin 2 (resistor 10k DNP (DNP))
+- **IO32_HX_DT_B** - GPIO 32 = HX711 DT
+    - J201 pin 6 [32 DT] (DevKit left row)
+    - J203 pin 2 [DT] (HX711 ESP-side header)
+- **IO33_HX_SCK_B** - GPIO 33 = HX711 SCK
+    - J201 pin 7 [33 SCK] (DevKit left row)
+    - J203 pin 3 [SCK] (HX711 ESP-side header)
+- **LC_EP_B** - Load cell E+ (excitation +)
+    - J204 pin 1 [E+] (HX711 load-cell-side header)
+    - J205 pin 1 [E+] (load-cell JST)
+- **LC_EN_B** - Load cell E- (excitation -)
+    - J204 pin 2 [E-] (HX711 load-cell-side header)
+    - J205 pin 2 [E-] (load-cell JST)
+- **LC_AN_B** - Load cell A- (signal -)
+    - J204 pin 3 [A-] (HX711 load-cell-side header)
+    - J205 pin 3 [A-] (load-cell JST)
+- **LC_AP_B** - Load cell A+ (signal +)
+    - J204 pin 4 [A+] (HX711 load-cell-side header)
+    - J205 pin 4 [A+] (load-cell JST)
+- **IO25_LED_W_B** - GPIO 25 = white LED drive
+    - J201 pin 8 [25 WHT] (DevKit left row)
+    - R204 pin 1 (resistor 100)
+- **LED_W_A_B** - White LED anode, after R
+    - D202 pin 2 [anode (A)] (white LED)
+    - R204 pin 2 (resistor 100)
+- **IO26_BUZ_B** - GPIO 26 = buzzer drive (direct)
+    - BZ201 pin 1 [+] (buzzer)
+    - J201 pin 9 [26 BUZ] (DevKit left row)
+- **IO27_RGB_R_B** - GPIO 27 = RGB red
+    - J201 pin 10 [27 R] (DevKit left row)
+    - R201 pin 1 (resistor 470)
+- **RGB_RK_B** - RGB red cathode, after R
+    - D201 pin 1 [red cathode] (RGB LED)
+    - R201 pin 2 (resistor 470)
+- **IO14_RGB_G_B** - GPIO 14 = RGB green
+    - J201 pin 11 [14 G] (DevKit left row)
+    - R202 pin 1 (resistor 100)
+- **RGB_GK_B** - RGB green cathode, after R
+    - D201 pin 3 [green cathode] (RGB LED)
+    - R202 pin 2 (resistor 100)
+- **IO12_RGB_B_B** - GPIO 12 = RGB blue
+    - J201 pin 12 [12 B] (DevKit left row)
+    - R203 pin 1 (resistor 100)
+    - R205 pin 1 (resistor 10k DNP (DNP))
+- **RGB_BK_B** - RGB blue cathode, after R
+    - D201 pin 4 [blue cathode] (RGB LED)
+    - R203 pin 2 (resistor 100)
+- **IO13_SPARE_B** - GPIO 13 (spare header)
+    - J201 pin 13 [13] (DevKit left row)
+    - J206 pin 4 [13] (spare header)
+- **IO4_SPARE_B** - GPIO 4 (spare header)
+    - J202 pin 11 [4] (DevKit right row)
+    - J206 pin 5 [4] (spare header)
+- **IO16_SPARE_B** - GPIO 16 (spare header)
+    - J202 pin 10 [16] (DevKit right row)
+    - J206 pin 6 [16] (spare header)
+
+
+## DevKit pins not connected to anything
+EN, VP/36, VN/39, 34, 35, 23, 22, TX0, RX0, 21, 19, 18, 5, 17, 2, 15 (no-connect on both copies). HX711 B-/B+ pins on J104/J204 are unused (no-connect).

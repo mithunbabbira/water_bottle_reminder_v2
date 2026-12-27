@@ -1,0 +1,7 @@
+### pcb_get_stackup {} isError=False
+No stackup data is available. Configure one with pcb_set_stackup() or open the board in KiCad.
+Diagnostics:
+- Source: file-backed
+- Active project path: /Users/nc23896-mithun/Documents/personal/smart_waterbottle_v2/pcb/simple/panel_100_bottle_kicad_mcp
+- Board file: /Users/nc23896-mithun/Documents/personal/smart_waterbottle_v2/pcb/simple/panel_100_bottle_kicad_mcp/bottle_2up.kicad_pcb
+- Fallback status: stackup data unavailable in active board context

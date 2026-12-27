@@ -1,0 +1,10 @@
+pad        to cut           2.02 mm (D101.4)
+pad        to outer edge    2.02 mm (D201.4)
+track/via  to cut           2.08 mm (/IO27_RGB_R_B)
+track/via  to outer edge    2.08 mm (/IO27_RGB_R_A)
+zone fill  to cut           1.60 mm (GND bottom A)
+zone fill  to outer edge    1.60 mm (GND bottom A)
+cross-cut / wrong-side items: 0 []
+copy B identical to copy A (shift +50 mm, not mirrored): True
+tracks/vias inside antenna keep-out: 0
+nets: 82

@@ -1,0 +1,2528 @@
+### kicad_get_server_info {} isError=False
+{
+  "schemaVersion": "1.3.0",
+  "server": "kicad-mcp-pro",
+  "description": "KiCad MCP Pro server for PCB and schematic workflows.",
+  "localizedDescriptions": {
+    "en": "KiCad MCP Pro server for PCB and schematic workflows.",
+    "tr": "PCB ve şematik iş akışları için KiCad MCP Pro sunucusu."
+  },
+  "version": "4.26.2",
+  "mcpProtocolVersion": "2026-07-28",
+  "toolSchemaVersion": "1.0.0",
+  "compatibilityRange": {
+    "kicadStudio": {
+      "required": ">=3.5.2 <4.0.0",
+      "recommended": ">=3.5.2 <4.0.0",
+      "testedAgainst": "3.5.2"
+    },
+    "kicadMcpPro": {
+      "required": ">=1.0.0 <2.0.0",
+      "testedAgainst": "1.0.0"
+    }
+  },
+  "transport": {
+    "type": "stdio",
+    "streamableHttp": false,
+    "statelessHttp": false,
+    "legacySse": false,
+    "authRequired": false,
+    "endpoint": null
+  },
+  "kicad": {
+    "cliFound": true,
+    "cliPath": "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli",
+    "cliVersion": "10.0.5",
+    "ipcAvailable": false,
+    "ipcVersion": null,
+    "ipcApiVersion": null,
+    "ipcMajorVersion": null,
+    "ipcEndpointSource": "default",
+    "livePcbContext": false,
+    "liveSchematicContext": false,
+    "headlessIpcRequested": false,
+    "headlessIpcAvailable": false,
+    "ipcDocumentLoaded": false
+  },
+  "operatingMode": {
+    "active": "readonly",
+    "default": "readonly",
+    "available": [
+      "readonly",
+      "write",
+      "manufacturing",
+      "experimental"
+    ],
+    "experimentalEnabled": false,
+    "toolAvailability": {
+      "add_footprint_inner_layer_graphic": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "check_design_for_manufacture": {
+        "available": false,
+        "requiredMode": "manufacturing",
+        "reason": "Requires manufacturing operating mode."
+      },
+      "check_power_integrity": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "dfm_calculate_manufacturing_cost": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "dfm_load_manufacturer_profile": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "dfm_run_manufacturer_check": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "drc_add_exclusion": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "drc_check_rule_conflicts": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "drc_export_rules": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "drc_list_exclusions": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "drc_list_rules": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "drc_remove_exclusion": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "drc_rule_create": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "drc_rule_delete": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "drc_rule_enable": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "drc_validate_exclusions": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "emc_check_decoupling_placement": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "emc_check_differential_pair_symmetry": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "emc_check_ground_plane_voids": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "emc_check_high_speed_routing_rules": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "emc_check_return_path_continuity": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "emc_check_split_plane_crossing": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "emc_check_via_stitching": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "emc_run_full_compliance": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "erc_list_rules": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "erc_reset_rules": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "erc_set_rule_severity": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "export_3d_render": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "export_3d_step": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "export_bom": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "export_brep": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "export_drill": {
+        "available": false,
+        "requiredMode": "manufacturing",
+        "reason": "Requires manufacturing operating mode."
+      },
+      "export_dxf": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "export_gencad": {
+        "available": false,
+        "requiredMode": "manufacturing",
+        "reason": "Requires manufacturing operating mode."
+      },
+      "export_gerber": {
+        "available": false,
+        "requiredMode": "manufacturing",
+        "reason": "Requires manufacturing operating mode."
+      },
+      "export_gerbers": {
+        "available": false,
+        "requiredMode": "manufacturing",
+        "reason": "Requires manufacturing operating mode."
+      },
+      "export_glb": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "export_ipc2581": {
+        "available": false,
+        "requiredMode": "manufacturing",
+        "reason": "Requires manufacturing operating mode."
+      },
+      "export_ipc_d356": {
+        "available": false,
+        "requiredMode": "manufacturing",
+        "reason": "Requires manufacturing operating mode."
+      },
+      "export_manufacturing_package": {
+        "available": false,
+        "requiredMode": "manufacturing",
+        "reason": "Requires manufacturing operating mode."
+      },
+      "export_netlist": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "export_odb": {
+        "available": false,
+        "requiredMode": "manufacturing",
+        "reason": "Requires manufacturing operating mode."
+      },
+      "export_pcb_pdf": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "export_pdf": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "export_pick_and_place": {
+        "available": false,
+        "requiredMode": "manufacturing",
+        "reason": "Requires manufacturing operating mode."
+      },
+      "export_ply": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "export_ps": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "export_sch_dxf": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "export_sch_pdf": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "export_sch_python_bom": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "export_sch_svg": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "export_spice_netlist": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "export_step": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "export_stepz": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "export_stl": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "export_svg": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "export_u3d": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "export_vrml": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "export_xao": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "fp_export": {
+        "available": false,
+        "requiredMode": "manufacturing",
+        "reason": "Requires manufacturing operating mode."
+      },
+      "fp_export_svg": {
+        "available": false,
+        "requiredMode": "manufacturing",
+        "reason": "Requires manufacturing operating mode."
+      },
+      "fp_get_info": {
+        "available": false,
+        "requiredMode": "manufacturing",
+        "reason": "Requires manufacturing operating mode."
+      },
+      "fp_upgrade": {
+        "available": false,
+        "requiredMode": "manufacturing",
+        "reason": "Requires manufacturing operating mode."
+      },
+      "generate_board_constraints": {
+        "available": false,
+        "requiredMode": "experimental",
+        "reason": "Requires experimental operating mode."
+      },
+      "get_board_stats": {
+        "available": false,
+        "requiredMode": "manufacturing",
+        "reason": "Requires manufacturing operating mode."
+      },
+      "get_courtyard_violations": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "get_silk_to_pad_violations": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "get_unconnected_nets": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "jobset_export": {
+        "available": false,
+        "requiredMode": "manufacturing",
+        "reason": "Requires manufacturing operating mode."
+      },
+      "jobset_list_templates": {
+        "available": false,
+        "requiredMode": "manufacturing",
+        "reason": "Requires manufacturing operating mode."
+      },
+      "jobset_run": {
+        "available": false,
+        "requiredMode": "manufacturing",
+        "reason": "Requires manufacturing operating mode."
+      },
+      "jobset_validate": {
+        "available": false,
+        "requiredMode": "manufacturing",
+        "reason": "Requires manufacturing operating mode."
+      },
+      "kicad_capability_parity": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "kicad_create_new_project": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "kicad_doctor": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "kicad_get_project_info": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "kicad_get_server_info": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "kicad_get_tools_in_category": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "kicad_get_version": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "kicad_health": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "kicad_help": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "kicad_list_recent_projects": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "kicad_list_tool_categories": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "kicad_scan_directory": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "kicad_set_project": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "lib_assign_footprint": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "lib_assign_lcsc_to_symbol": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "lib_bind_part_to_symbol": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "lib_bulk_assign_3d_models": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "lib_certify_footprint": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "lib_check_derating": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "lib_check_sourcing_policy": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "lib_check_stock_availability": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "lib_create_custom_symbol": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "lib_find_alternative_parts": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "lib_generate_footprint_ipc7351": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "lib_generate_symbol_from_pintable": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "lib_get_bom_with_pricing": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "lib_get_component_details": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "lib_get_datasheet_url": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "lib_get_footprint_3d_model": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "lib_get_footprint_info": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "lib_get_symbol_info": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "lib_list_footprints": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "lib_list_libraries": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "lib_rebuild_index": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "lib_recommend_part": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "lib_remove_3d_model": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "lib_search_3d_models": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "lib_search_components": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "lib_search_footprints": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "lib_search_symbols": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "lib_set_3d_model_path": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "lib_validate_footprint_ipc7351": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "lib_verify_component_contract": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "manufacturing_quality_gate": {
+        "available": false,
+        "requiredMode": "manufacturing",
+        "reason": "Requires manufacturing operating mode."
+      },
+      "mfg_check_import_support": {
+        "available": false,
+        "requiredMode": "manufacturing",
+        "reason": "Requires manufacturing operating mode."
+      },
+      "mfg_correct_cpl_rotations": {
+        "available": false,
+        "requiredMode": "manufacturing",
+        "reason": "Requires manufacturing operating mode."
+      },
+      "mfg_create_release_evidence": {
+        "available": false,
+        "requiredMode": "manufacturing",
+        "reason": "Requires manufacturing operating mode."
+      },
+      "mfg_generate_release_manifest": {
+        "available": false,
+        "requiredMode": "manufacturing",
+        "reason": "Requires manufacturing operating mode."
+      },
+      "mfg_generate_test_plan": {
+        "available": false,
+        "requiredMode": "manufacturing",
+        "reason": "Requires manufacturing operating mode."
+      },
+      "mfg_import_allegro": {
+        "available": false,
+        "requiredMode": "manufacturing",
+        "reason": "Requires manufacturing operating mode."
+      },
+      "mfg_import_geda": {
+        "available": false,
+        "requiredMode": "manufacturing",
+        "reason": "Requires manufacturing operating mode."
+      },
+      "mfg_import_pads": {
+        "available": false,
+        "requiredMode": "manufacturing",
+        "reason": "Requires manufacturing operating mode."
+      },
+      "mfg_import_specctra": {
+        "available": false,
+        "requiredMode": "manufacturing",
+        "reason": "Requires manufacturing operating mode."
+      },
+      "mfg_panelize": {
+        "available": false,
+        "requiredMode": "manufacturing",
+        "reason": "Requires manufacturing operating mode."
+      },
+      "pcb_add_barcode": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "pcb_add_bitmap_board_art": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "pcb_add_blind_via": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "pcb_add_circle": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "pcb_add_copper_zone": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "pcb_add_fiducial_marks": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "pcb_add_footprint": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "pcb_add_microvia": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "pcb_add_mounting_holes": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "pcb_add_rectangle": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "pcb_add_segment": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "pcb_add_teardrops": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "pcb_add_test_point": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "pcb_add_text": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "pcb_add_track": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "pcb_add_track_segment": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "pcb_add_tracks_bulk": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "pcb_add_via": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "pcb_add_zone": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "pcb_align_footprints": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "pcb_apply_edit_group": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "pcb_auto_place_by_schematic": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "pcb_auto_place_force_directed": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "pcb_begin_commit": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "pcb_bga_fanout": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "pcb_block_create_from_selection": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "pcb_block_list": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "pcb_block_place": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "pcb_check_creepage_clearance": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "pcb_check_test_coverage": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "pcb_critique_placement": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "pcb_delete_items": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "pcb_delete_object": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "pcb_drop_commit": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "pcb_export_3d_pdf": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "pcb_export_stats": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "pcb_get_board_as_string": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "pcb_get_board_state": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "pcb_get_board_summary": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "pcb_get_design_rules": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "pcb_get_footprint_layers": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "pcb_get_footprints": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "pcb_get_groups": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "pcb_get_impedance_for_trace": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "pcb_get_layers": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "pcb_get_live_edit_state": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "pcb_get_net_statistics": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "pcb_get_nets": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "pcb_get_origin": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "pcb_get_pads": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "pcb_get_ratsnest": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "pcb_get_selection": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "pcb_get_shapes": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "pcb_get_stackup": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "pcb_get_tracks": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "pcb_get_vias": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "pcb_get_zones": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "pcb_group_by_function": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "pcb_highlight_net": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "pcb_import_board": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "pcb_list_footprints": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "pcb_list_test_points": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "pcb_move_component": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "pcb_move_footprint": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "pcb_net_inspector": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "pcb_optimize_test_point_placement": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "pcb_place_component": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "pcb_place_decoupling_caps": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "pcb_placement_quality_gate": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "pcb_placement_quality_report": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "pcb_push_commit": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "pcb_quality_gate": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "pcb_refill_zones": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "pcb_revert": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "pcb_route_corner_style_gate": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "pcb_route_trace": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "pcb_run_autorouter": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "pcb_run_drc": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "pcb_save": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "pcb_score_placement": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "pcb_set_board_outline": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "pcb_set_design_rules": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "pcb_set_footprint_layer": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "pcb_set_keepout_zone": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "pcb_set_net_class": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "pcb_set_origin": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "pcb_set_stackup": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "pcb_set_title_block_info": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "pcb_stackup_consistency_gate": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "pcb_sync_from_schematic": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "pcb_transfer_quality_gate": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "pcb_upgrade": {
+        "available": false,
+        "requiredMode": "manufacturing",
+        "reason": "Requires manufacturing operating mode."
+      },
+      "pcb_visual_qa": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "pdn_calculate_voltage_drop": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "pdn_check_copper_weight": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "pdn_generate_power_plane": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "pdn_recommend_decoupling_caps": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "project_assess_edit_impact": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "project_auto_fix_loop": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "project_design_report": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "project_design_workflow": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "project_embed_file": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "project_extract_embedded_file": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "project_full_validation_loop": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "project_gate_trend": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "project_generate_design_prompt": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "project_get_design_intent": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "project_get_design_spec": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "project_get_next_action": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "project_import_design_spec": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "project_infer_design_spec": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "project_list_embedded_files": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "project_professional_release_gate": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "project_quality_gate": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "project_quality_gate_report": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "project_release_readiness": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "project_remove_embedded_file": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "project_revalidate_after_edit": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "project_set_design_intent": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "project_signoff_report": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "project_validate_design_spec": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "route_apply_candidate": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "route_apply_coupled_differential_pair_candidate": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "route_apply_one_through_via_candidate": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "route_apply_ses": {
+        "available": false,
+        "requiredMode": "experimental",
+        "reason": "Requires experimental operating mode."
+      },
+      "route_apply_straight_differential_pair_candidate": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "route_apply_tuning_profile": {
+        "available": false,
+        "requiredMode": "experimental",
+        "reason": "Requires experimental operating mode."
+      },
+      "route_autoroute_freerouting": {
+        "available": false,
+        "requiredMode": "experimental",
+        "reason": "Requires experimental operating mode."
+      },
+      "route_create_tuning_profile": {
+        "available": false,
+        "requiredMode": "experimental",
+        "reason": "Requires experimental operating mode."
+      },
+      "route_differential_pair": {
+        "available": false,
+        "requiredMode": "experimental",
+        "reason": "Requires experimental operating mode."
+      },
+      "route_export_dsn": {
+        "available": false,
+        "requiredMode": "experimental",
+        "reason": "Requires experimental operating mode."
+      },
+      "route_from_pad_to_pad": {
+        "available": false,
+        "requiredMode": "experimental",
+        "reason": "Requires experimental operating mode."
+      },
+      "route_import_ses": {
+        "available": false,
+        "requiredMode": "experimental",
+        "reason": "Requires experimental operating mode."
+      },
+      "route_list_tuning_profiles": {
+        "available": false,
+        "requiredMode": "experimental",
+        "reason": "Requires experimental operating mode."
+      },
+      "route_plan_between_pads": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "route_plan_coupled_differential_pair": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "route_plan_one_through_via": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "route_plan_straight_differential_pair": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "route_set_net_class_rules": {
+        "available": false,
+        "requiredMode": "experimental",
+        "reason": "Requires experimental operating mode."
+      },
+      "route_single_track": {
+        "available": false,
+        "requiredMode": "experimental",
+        "reason": "Requires experimental operating mode."
+      },
+      "route_tune_length": {
+        "available": false,
+        "requiredMode": "experimental",
+        "reason": "Requires experimental operating mode."
+      },
+      "route_tune_time_domain": {
+        "available": false,
+        "requiredMode": "experimental",
+        "reason": "Requires experimental operating mode."
+      },
+      "run_drc": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "run_erc": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "sch_add_bus": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "sch_add_bus_wire_entry": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "sch_add_component": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "sch_add_global_label": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "sch_add_hierarchical_label": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "sch_add_jumper": {
+        "available": false,
+        "requiredMode": "experimental",
+        "reason": "Requires experimental operating mode."
+      },
+      "sch_add_label": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "sch_add_labels": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "sch_add_missing_junctions": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "sch_add_no_connect": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "sch_add_pin_labels": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "sch_add_power_symbol": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "sch_add_sheet_pin": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "sch_add_symbol": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "sch_add_wire": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "sch_align_to_grid": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "sch_analyze_net_compilation": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "sch_annotate": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "sch_apply_plan": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "sch_auto_place_functional": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "sch_auto_place_symbols": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "sch_auto_resize_sheet": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "sch_autoplace_fields": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "sch_build_circuit": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "sch_check_power_flags": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "sch_cosmetic_score": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "sch_create_sheet": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "sch_delete_label": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "sch_delete_no_connect": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "sch_delete_sheet": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "sch_delete_symbol": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "sch_delete_wire": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "sch_find_free_placement": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "sch_fix_readability": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "sch_get_bom": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "sch_get_bounding_boxes": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "sch_get_circuit_ir": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "sch_get_connectivity_graph": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "sch_get_labels": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "sch_get_net_names": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "sch_get_netlist": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "sch_get_pin_positions": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "sch_get_population_status": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "sch_get_sheet_info": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "sch_get_sheet_list": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "sch_get_symbols": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "sch_get_template_info": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "sch_get_wires": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "sch_import_sheet_pins": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "sch_instantiate_template": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "sch_list_sheet_pins": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "sch_list_sheets": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "sch_list_swappable_pins": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "sch_list_symbols": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "sch_list_templates": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "sch_live_preview": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "sch_modify_label": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "sch_modify_property": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "sch_move_label": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "sch_move_sheet": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "sch_move_symbol": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "sch_normalize_power_orientation": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "sch_normalize_text_sizes": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "sch_plan_from_spec": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "sch_preview_plan": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "sch_reload": {
+        "available": false,
+        "requiredMode": "experimental",
+        "reason": "Requires experimental operating mode."
+      },
+      "sch_render_png": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "sch_render_visual_diff": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "sch_resolve_label_overlaps": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "sch_rollback_plan": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "sch_route_wire_between_pins": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "sch_set_dnp": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "sch_set_hop_over": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "sch_set_sheet_size": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "sch_set_title_block_info": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "sch_spread_sheets": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "sch_straighten_wires": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "sch_swap_gates": {
+        "available": false,
+        "requiredMode": "experimental",
+        "reason": "Requires experimental operating mode."
+      },
+      "sch_swap_pins": {
+        "available": false,
+        "requiredMode": "experimental",
+        "reason": "Requires experimental operating mode."
+      },
+      "sch_trace_net": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "sch_update_properties": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "sch_upgrade": {
+        "available": false,
+        "requiredMode": "manufacturing",
+        "reason": "Requires manufacturing operating mode."
+      },
+      "sch_validate_connectivity": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "sch_verify_plan": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "sch_visual_baseline_compare": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "sch_visual_baseline_set": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "sch_visual_qa": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "sch_wire_sheet_pins": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "schematic_connectivity_gate": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "schematic_design_rule_check": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "schematic_quality_gate": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "si_analyze_high_speed_channel": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "si_bind_interfaces_to_net_classes": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "si_calculate_decoupling_placement": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "si_calculate_trace_impedance": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "si_calculate_trace_width_for_impedance": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "si_check_differential_pair_skew": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "si_check_via_stub": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "si_generate_stackup": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "si_get_solver_capabilities": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "si_list_dielectric_materials": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "si_synthesize_stackup_for_interfaces": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "si_validate_length_matching": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "sim_add_spice_directive": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "sim_add_spice_library": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "sim_assign_spice_model": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "sim_check_stability": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "sim_list_spice_libraries": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "sim_remove_spice_library": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "sim_run_ac_analysis": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "sim_run_dc_sweep": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "sim_run_operating_point": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "sim_run_physics_reference": {
+        "available": false,
+        "requiredMode": "experimental",
+        "reason": "Requires experimental operating mode."
+      },
+      "sim_run_transient": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "sim_validate_spice_setup": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "studio_push_context": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "sym_export": {
+        "available": false,
+        "requiredMode": "manufacturing",
+        "reason": "Requires manufacturing operating mode."
+      },
+      "sym_export_svg": {
+        "available": false,
+        "requiredMode": "manufacturing",
+        "reason": "Requires manufacturing operating mode."
+      },
+      "sym_upgrade": {
+        "available": false,
+        "requiredMode": "manufacturing",
+        "reason": "Requires manufacturing operating mode."
+      },
+      "thermal_calculate_via_count": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "thermal_check_copper_pour": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "thermal_simulate_plane_spreading": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "tune_diff_pair_length": {
+        "available": false,
+        "requiredMode": "experimental",
+        "reason": "Requires experimental operating mode."
+      },
+      "validate_design": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "validate_footprints_vs_schematic": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "variant_clone": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "variant_create": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "variant_delete": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "variant_diff_bom": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "variant_export_bom": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "variant_export_manufacturing_package": {
+        "available": false,
+        "requiredMode": "manufacturing",
+        "reason": "Requires manufacturing operating mode."
+      },
+      "variant_export_schematic": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "variant_get_component_status": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "variant_list": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "variant_set_active": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "variant_set_component_override": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "vcs_commit_checkpoint": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "vcs_diff_with_checkpoint": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "vcs_init_git": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "vcs_list_checkpoints": {
+        "available": true,
+        "requiredMode": "readonly",
+        "reason": null
+      },
+      "vcs_restore_checkpoint": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      },
+      "vcs_tag_release": {
+        "available": false,
+        "requiredMode": "write",
+        "reason": "Requires write operating mode."
+      }
+    }
+  },
+  "capabilities": {
+    "fileBackedDrc": true,
+    "fileBackedErc": true,
+    "fileBackedExports": true,
+    "livePcbRead": false,
+    "livePcbWrite": false,
+    "liveSchematicRead": false,
+    "liveSchematicWrite": false,
+    "liveEditingTools": {
+      "pcb_add_zone": {
+        "available": false,
+        "backend": "kicad-ipc",
+        "reason": "KiCad IPC is unavailable.",
+        "minimumKiCadMajor": 10
+      },
+      "pcb_delete_object": {
+        "available": false,
+        "backend": "kicad-ipc",
+        "reason": "KiCad IPC is unavailable.",
+        "minimumKiCadMajor": 10
+      },
+      "pcb_move_component": {
+        "available": false,
+        "backend": "kicad-ipc",
+        "reason": "KiCad IPC is unavailable.",
+        "minimumKiCadMajor": 10
+      },
+      "pcb_place_component": {
+        "available": false,
+        "backend": "kicad-ipc",
+        "reason": "KiCad IPC is unavailable.",
+        "minimumKiCadMajor": 10
+      },
+      "pcb_route_trace": {
+        "available": false,
+        "backend": "kicad-ipc",
+        "reason": "KiCad IPC is unavailable.",
+        "minimumKiCadMajor": 10
+      },
+      "pcb_set_design_rules": {
+        "available": false,
+        "backend": "hybrid-file-ipc",
+        "reason": "KiCad IPC is unavailable.",
+        "minimumKiCadMajor": 10
+      },
+      "sch_add_component": {
+        "available": false,
+        "backend": "hybrid-file-ipc",
+        "reason": "KiCad IPC is unavailable.",
+        "minimumKiCadMajor": 10
+      },
+      "sch_add_wire": {
+        "available": false,
+        "backend": "hybrid-file-ipc",
+        "reason": "KiCad IPC is unavailable.",
+        "minimumKiCadMajor": 10
+      },
+      "sch_modify_property": {
+        "available": false,
+        "backend": "hybrid-file-ipc",
+        "reason": "KiCad IPC is unavailable.",
+        "minimumKiCadMajor": 10
+      }
+    },
+    "chatgptConnectorCompatible": false,
+    "adapterRouting": {
+      "schemaVersion": "1.0.0",
+      "context": {
+        "kicadMajor": null,
+        "ipcReachable": false,
+        "livePcbContext": false,
+        "liveSchematicContext": false,
+        "headlessIpcAvailable": false,
+        "cliAvailable": true,
+        "ngspiceAvailable": false,
+        "localPhysicsAvailable": false,
+        "freeroutingAvailable": false,
+        "dockerAvailable": true,
+        "networkAvailable": false
+      },
+      "categories": {
+        "project": {
+          "preferredBackends": [
+            "local-engine",
+            "kicad-cli"
+          ],
+          "kicad11Support": "independent",
+          "canarySurfaces": [
+            "read"
+          ],
+          "fallbackPolicy": "Use repository and filesystem discovery; use KiCad CLI only for native probes.",
+          "mutationGuard": null,
+          "toolCount": 31,
+          "availableCount": 31,
+          "blockedCount": 0,
+          "selectedBackends": {
+            "local-engine": 16,
+            "local-filesystem": 15
+          }
+        },
+        "pcb_read": {
+          "preferredBackends": [
+            "kicad-11-headless-ipc",
+            "kicad-gui-ipc",
+            "local-filesystem"
+          ],
+          "kicad11Support": "preview",
+          "canarySurfaces": [
+            "read"
+          ],
+          "fallbackPolicy": "Prefer official IPC. File-backed parsers are permitted only for tools whose capability record does not require IPC.",
+          "mutationGuard": null,
+          "toolCount": 27,
+          "availableCount": 26,
+          "blockedCount": 1,
+          "selectedBackends": {
+            "local-engine": 26,
+            "unavailable": 1
+          }
+        },
+        "pcb_write": {
+          "preferredBackends": [
+            "kicad-11-headless-ipc",
+            "kicad-gui-ipc",
+            "transactional-pcb-file"
+          ],
+          "kicad11Support": "preview",
+          "canarySurfaces": [
+            "write"
+          ],
+          "fallbackPolicy": "Fail closed when an IPC-required mutation has no live backend. Explicit file-backed mutations use atomic replacement and post-write parsing.",
+          "mutationGuard": "ipc-transaction-or-atomic-parse-validation",
+          "toolCount": 51,
+          "availableCount": 1,
+          "blockedCount": 50,
+          "selectedBackends": {
+            "local-engine": 1,
+            "unavailable": 50
+          }
+        },
+        "schematic": {
+          "preferredBackends": [
+            "kicad-11-headless-ipc",
+            "kicad-gui-ipc",
+            "guarded-schematic-file",
+            "kicad-cli"
+          ],
+          "kicad11Support": "partial",
+          "canarySurfaces": [
+            "read",
+            "write",
+            "export"
+          ],
+          "fallbackPolicy": "Use IPC when required; otherwise use the transactional schematic writer with structural fingerprint loss detection and opportunistic IPC reload.",
+          "mutationGuard": "atomic-roundtrip-loss-detection",
+          "toolCount": 93,
+          "availableCount": 92,
+          "blockedCount": 1,
+          "selectedBackends": {
+            "guarded-schematic-file": 69,
+            "local-engine": 23,
+            "unavailable": 1
+          }
+        },
+        "library": {
+          "preferredBackends": [
+            "local-engine",
+            "network"
+          ],
+          "kicad11Support": "independent",
+          "canarySurfaces": [
+            "read",
+            "write"
+          ],
+          "fallbackPolicy": "Use local KiCad libraries first; network enrichment is explicit and optional.",
+          "mutationGuard": "isolated-library-output-validation",
+          "toolCount": 30,
+          "availableCount": 24,
+          "blockedCount": 6,
+          "selectedBackends": {
+            "local-engine": 13,
+            "local-filesystem": 11,
+            "unavailable": 6
+          }
+        },
+        "export": {
+          "preferredBackends": [
+            "kicad-cli"
+          ],
+          "kicad11Support": "preview",
+          "canarySurfaces": [
+            "export"
+          ],
+          "fallbackPolicy": "Require a verified kicad-cli capability; never silently emulate native exports.",
+          "mutationGuard": "isolated-output-validation",
+          "toolCount": 31,
+          "availableCount": 31,
+          "blockedCount": 0,
+          "selectedBackends": {
+            "kicad-cli": 31
+          }
+        },
+        "release_export": {
+          "preferredBackends": [
+            "kicad-cli"
+          ],
+          "kicad11Support": "preview",
+          "canarySurfaces": [
+            "export"
+          ],
+          "fallbackPolicy": "Require KiCad CLI, release evidence, and the existing human approval gate.",
+          "mutationGuard": "human-gated-isolated-output-validation",
+          "toolCount": 2,
+          "availableCount": 2,
+          "blockedCount": 0,
+          "selectedBackends": {
+            "kicad-cli": 2
+          }
+        },
+        "manufacturing": {
+          "preferredBackends": [
+            "kicad-cli",
+            "local-filesystem"
+          ],
+          "kicad11Support": "partial",
+          "canarySurfaces": [
+            "read",
+            "write",
+            "export"
+          ],
+          "fallbackPolicy": "Use CLI for native import/export and validated local transforms for metadata.",
+          "mutationGuard": "isolated-output-and-source-preservation",
+          "toolCount": 23,
+          "availableCount": 23,
+          "blockedCount": 0,
+          "selectedBackends": {
+            "kicad-cli": 23
+          }
+        },
+        "validation": {
+          "preferredBackends": [
+            "kicad-cli",
+            "local-engine"
+          ],
+          "kicad11Support": "partial",
+          "canarySurfaces": [
+            "read",
+            "export"
+          ],
+          "fallbackPolicy": "Prefer native DRC/ERC; local checks must identify themselves as advisory.",
+          "mutationGuard": null,
+          "toolCount": 38,
+          "availableCount": 38,
+          "blockedCount": 0,
+          "selectedBackends": {
+            "kicad-cli": 3,
+            "local-engine": 10,
+            "local-filesystem": 25
+          }
+        },
+        "dfm": {
+          "preferredBackends": [
+            "local-engine"
+          ],
+          "kicad11Support": "independent",
+          "canarySurfaces": [
+            "read"
+          ],
+          "fallbackPolicy": "Run deterministic local manufacturer-rule checks on parsed design data.",
+          "mutationGuard": null,
+          "toolCount": 3,
+          "availableCount": 3,
+          "blockedCount": 0,
+          "selectedBackends": {
+            "local-engine": 3
+          }
+        },
+        "routing": {
+          "preferredBackends": [
+            "freerouting",
+            "transactional-pcb-file"
+          ],
+          "kicad11Support": "partial",
+          "canarySurfaces": [
+            "write",
+            "export"
+          ],
+          "fallbackPolicy": "External routing is explicit; session application uses validated transactional writes.",
+          "mutationGuard": "transactional-board-write-and-route-validation",
+          "toolCount": 23,
+          "availableCount": 14,
+          "blockedCount": 9,
+          "selectedBackends": {
+            "local-engine": 1,
+            "transactional-pcb-file": 13,
+            "unavailable": 9
+          }
+        },
+        "signal_integrity": {
+          "preferredBackends": [
+            "local-engine"
+          ],
+          "kicad11Support": "independent",
+          "canarySurfaces": [
+            "read",
+            "write"
+          ],
+          "fallbackPolicy": "Use deterministic analytical models and label results as advisory.",
+          "mutationGuard": "validated-design-rule-write",
+          "toolCount": 12,
+          "availableCount": 12,
+          "blockedCount": 0,
+          "selectedBackends": {
+            "local-engine": 1,
+            "local-filesystem": 11
+          }
+        },
+        "power_integrity": {
+          "preferredBackends": [
+            "local-engine"
+          ],
+          "kicad11Support": "independent",
+          "canarySurfaces": [
+            "read",
+            "write"
+          ],
+          "fallbackPolicy": "Use deterministic analytical models and explicit design-file writes.",
+          "mutationGuard": "validated-design-rule-write",
+          "toolCount": 8,
+          "availableCount": 8,
+          "blockedCount": 0,
+          "selectedBackends": {
+            "local-engine": 1,
+            "local-filesystem": 7
+          }
+        },
+        "emc": {
+          "preferredBackends": [
+            "kicad-11-headless-ipc",
+            "kicad-gui-ipc"
+          ],
+          "kicad11Support": "preview",
+          "canarySurfaces": [
+            "read"
+          ],
+          "fallbackPolicy": "Require live board IPC; report geometric advisory evidence, not sign-off.",
+          "mutationGuard": null,
+          "toolCount": 8,
+          "availableCount": 0,
+          "blockedCount": 8,
+          "selectedBackends": {
+            "unavailable": 8
+          }
+        },
+        "simulation": {
+          "preferredBackends": [
+            "ngspice",
+            "local-physics"
+          ],
+          "kicad11Support": "not-applicable",
+          "canarySurfaces": [
+            "read",
+            "write"
+          ],
+          "fallbackPolicy": "Require the declared native solver; no analytical or unbounded fallback.",
+          "mutationGuard": "isolated-simulation-artifacts",
+          "toolCount": 12,
+          "availableCount": 0,
+          "blockedCount": 12,
+          "selectedBackends": {
+            "unavailable": 12
+          }
+        },
+        "version_control": {
+          "preferredBackends": [
+            "git"
+          ],
+          "kicad11Support": "independent",
+          "canarySurfaces": [
+            "read",
+            "write"
+          ],
+          "fallbackPolicy": "Use isolated Git commands with hooks disabled and explicit confirmation for release tags.",
+          "mutationGuard": "git-checkpoint-and-confirmation",
+          "toolCount": 6,
+          "availableCount": 6,
+          "blockedCount": 0,
+          "selectedBackends": {
+            "git": 6
+          }
+        }
+      }
+    },
+    "cliExports": {
+      "ipc2581": true,
+      "odb": true,
+      "svg": true,
+      "dxf": true,
+      "step": true,
+      "stepz": true,
+      "xao": true,
+      "render": true,
+      "spiceNetlist": false
+    }
+  },
+  "diagnostics": [
+    "KiCad IPC is unavailable: Failed to connect to KiCad IPC: Failed to connect to KiCad: Connection refused"
+  ]
+}

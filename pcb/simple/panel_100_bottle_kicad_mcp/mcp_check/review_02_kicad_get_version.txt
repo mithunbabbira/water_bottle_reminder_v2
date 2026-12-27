@@ -1,0 +1,7 @@
+### kicad_get_version {} isError=False
+# KiCad MCP Pro Server v4.26.2
+CLI path: /Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli
+CLI version: 10.0.5
+IPC connection: unavailable
+
+Use `kicad_set_project()` to configure an active project.

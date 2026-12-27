@@ -1,0 +1,16 @@
+ERC report (2026-12-03T16:00:48, Encoding UTF8)
+Report includes: Errors, Warnings
+
+***** Sheet /
+[pin_to_pin]: Pins of type Power output and Power output are connected
+    ; error
+    @(109.22 mm, 25.40 mm): Symbol U3 Pin 2 [VO, Power output, Line]
+    @(101.60 mm, 86.36 mm): Symbol U5 Pin 4 [V3, Power output, Line]
+
+ ** ERC messages: 1  Errors 1  Warnings 0
+
+ ** Ignored checks:
+    - Global label only appears once in the schematic
+    - Four connection points are joined together
+    - SPICE model issue
+    - Assigned footprint doesn't match footprint filters

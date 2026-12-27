@@ -1,0 +1,11 @@
+pad copper     to cut           7.35 mm  (J103.13)
+pad copper     to outer edge    7.35 mm  (J203.13)
+silkscreen     to cut           3.17 mm  (J103)
+silkscreen     to outer edge    3.17 mm  (J203)
+track copper   to cut           7.81 mm  (/GND_B)
+track copper   to outer edge    7.81 mm  (/GND_A)
+zone fill      to cut           1.60 mm  (GND bottom B)
+zone fill      to outer edge    1.60 mm  (GND bottom B)
+nets: 59
+GND bottom A /GND_A 2363.0 mm2
+GND bottom B /GND_B 2363.0 mm2

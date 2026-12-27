@@ -1,0 +1,123 @@
+### pcb_visual_qa {} isError=False
+{
+  "footprint_count": 36,
+  "board_bounds": [
+    100.0,
+    100.0,
+    200.0,
+    200.0
+  ],
+  "status": "WARN",
+  "findings": [
+    {
+      "level": "WARN",
+      "code": "offboard_component",
+      "message": "Footprint J101 extends outside the board outline (at 103.6, 111.0).",
+      "ref": "J101",
+      "position": [
+        103.6,
+        111.0
+      ]
+    },
+    {
+      "level": "WARN",
+      "code": "offboard_component",
+      "message": "Footprint J102 extends outside the board outline (at 129.0, 111.0).",
+      "ref": "J102",
+      "position": [
+        129.0,
+        111.0
+      ]
+    },
+    {
+      "level": "WARN",
+      "code": "offboard_component",
+      "message": "Footprint J105 extends outside the board outline (at 105.5, 158.5).",
+      "ref": "J105",
+      "position": [
+        105.5,
+        158.5
+      ]
+    },
+    {
+      "level": "WARN",
+      "code": "offboard_component",
+      "message": "Footprint J201 extends outside the board outline (at 153.6, 111.0).",
+      "ref": "J201",
+      "position": [
+        153.6,
+        111.0
+      ]
+    },
+    {
+      "level": "WARN",
+      "code": "offboard_component",
+      "message": "Footprint J202 extends outside the board outline (at 179.0, 111.0).",
+      "ref": "J202",
+      "position": [
+        179.0,
+        111.0
+      ]
+    },
+    {
+      "level": "INFO",
+      "code": "body_overlap",
+      "message": "Footprints J102 and R101 bodies overlap (~9.7 mm\u00b2); confirm courtyard clearance in DRC.",
+      "ref": "J102"
+    },
+    {
+      "level": "INFO",
+      "code": "body_overlap",
+      "message": "Footprints J102 and R102 bodies overlap (~9.7 mm\u00b2); confirm courtyard clearance in DRC.",
+      "ref": "J102"
+    },
+    {
+      "level": "INFO",
+      "code": "body_overlap",
+      "message": "Footprints J102 and R103 bodies overlap (~9.7 mm\u00b2); confirm courtyard clearance in DRC.",
+      "ref": "J102"
+    },
+    {
+      "level": "INFO",
+      "code": "body_overlap",
+      "message": "Footprints J102 and R104 bodies overlap (~9.7 mm\u00b2); confirm courtyard clearance in DRC.",
+      "ref": "J102"
+    },
+    {
+      "level": "INFO",
+      "code": "body_overlap",
+      "message": "Footprints J102 and R105 bodies overlap (~5.7 mm\u00b2); confirm courtyard clearance in DRC.",
+      "ref": "J102"
+    },
+    {
+      "level": "INFO",
+      "code": "body_overlap",
+      "message": "Footprints J202 and R201 bodies overlap (~9.7 mm\u00b2); confirm courtyard clearance in DRC.",
+      "ref": "J202"
+    },
+    {
+      "level": "INFO",
+      "code": "body_overlap",
+      "message": "Footprints J202 and R202 bodies overlap (~9.7 mm\u00b2); confirm courtyard clearance in DRC.",
+      "ref": "J202"
+    },
+    {
+      "level": "INFO",
+      "code": "body_overlap",
+      "message": "Footprints J202 and R203 bodies overlap (~9.7 mm\u00b2); confirm courtyard clearance in DRC.",
+      "ref": "J202"
+    },
+    {
+      "level": "INFO",
+      "code": "body_overlap",
+      "message": "Footprints J202 and R204 bodies overlap (~9.7 mm\u00b2); confirm courtyard clearance in DRC.",
+      "ref": "J202"
+    },
+    {
+      "level": "INFO",
+      "code": "body_overlap",
+      "message": "Footprints J202 and R205 bodies overlap (~5.7 mm\u00b2); confirm courtyard clearance in DRC.",
+      "ref": "J202"
+    }
+  ]
+}

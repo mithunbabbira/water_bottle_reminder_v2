@@ -1,0 +1,2890 @@
+{
+  "schema": "heypcb.design.v1",
+  "projectId": "78bf4c450a9c",
+  "title": "bottle_2up_heypcb",
+  "components": [
+    {
+      "ref": "U101",
+      "lib_id": "HeyPCB_Curated:ESP32-DevKit-V1-DOIT",
+      "footprint": "HeyPCB_Curated:ESP32-DevKit-V1-DOIT_Carrier_2x15_P2.54mm_Rows25.40mm",
+      "value": "ESP32 DevKit V1 30-pin (solder in)",
+      "mpn": "ESP32 DEVKIT V1",
+      "sch_x": 78.74,
+      "sch_y": 148.59,
+      "x": 78.74,
+      "y": 148.59,
+      "rotation": 0,
+      "sch_lanes": [
+        {
+          "net": "IO25_LED_W_A",
+          "pin": "8",
+          "to": [
+            "R104",
+            "1"
+          ],
+          "dx": -22.86,
+          "dy": 1.426,
+          "ex": -32.52
+        },
+        {
+          "net": "IO14_RGB_G_A",
+          "pin": "5",
+          "to": [
+            "R102",
+            "1"
+          ],
+          "dx": 27.94,
+          "dy": 3.966,
+          "ex": 31.78
+        }
+      ],
+      "sch_wired_pins": [
+        "4",
+        "5",
+        "6",
+        "8"
+      ]
+    },
+    {
+      "ref": "D101",
+      "lib_id": "Device:LED_RAGB",
+      "footprint": "LED_THT:LED_D5.0mm-4_RGB_Wide_Pins",
+      "value": "RGB LED 5mm CA",
+      "sch_x": 163.83,
+      "sch_y": 133.35,
+      "x": 163.83,
+      "y": 133.35,
+      "rotation": 0,
+      "sch_wire_nets": [
+        "RGB_BK_A"
+      ]
+    },
+    {
+      "ref": "D102",
+      "lib_id": "Device:LED",
+      "footprint": "LED_THT:LED_D5.0mm",
+      "value": "White LED 5mm",
+      "sch_x": 290.83,
+      "sch_y": 48.26,
+      "x": 290.83,
+      "y": 48.26,
+      "rotation": 0
+    },
+    {
+      "ref": "R101",
+      "lib_id": "Device:R",
+      "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
+      "value": "470",
+      "lcsc_id": "C129899",
+      "mpn": "MF1/2WS-470\u03a9\u00b11% T",
+      "sourcing": {
+        "auto": true,
+        "lcsc": "C129899",
+        "source": "index",
+        "rule": "passive_value",
+        "query": "470\u03a9 through hole resistor",
+        "description": "-55\u2103~+155\u2103 250V 470\u03a9 500mW Metal Film Resistor \u00b11% \u00b1100ppm/\u2103 \u63d2\u4ef6,D2.3xL6.5mm Through Hole Resistors ROHS",
+        "basic": false,
+        "preferred": false,
+        "stock": 14566,
+        "priceUsd": 0.0109,
+        "at": "2026-12-03T16:34:20+00:00",
+        "stockAsOf": "2026-12-02",
+        "on": "add"
+      },
+      "sch_x": 35.56,
+      "sch_y": 143.51,
+      "x": 35.56,
+      "y": 143.51,
+      "rotation": 270,
+      "sch_wire_nets": [
+        "IO27_RGB_R_A"
+      ]
+    },
+    {
+      "ref": "R102",
+      "lib_id": "Device:R",
+      "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
+      "value": "100",
+      "lcsc_id": "C2894648",
+      "mpn": "CR1/4W-100\u03a9\u00b15%-ST52",
+      "sourcing": {
+        "auto": true,
+        "lcsc": "C2894648",
+        "source": "index",
+        "rule": "passive_value",
+        "query": "100\u03a9 through hole resistor",
+        "description": "-55\u2103~+155\u2103 100\u03a9 250V 250mW Carbon Film Resistor \u00b1350ppm/\u2103 \u00b15% Plugin,D2.7xL6.2mm Through Hole Resistors ROHS",
+        "basic": false,
+        "preferred": false,
+        "stock": 51187,
+        "priceUsd": 0.0045,
+        "at": "2026-12-03T16:34:20+00:00",
+        "stockAsOf": "2026-12-02",
+        "on": "add"
+      },
+      "sch_x": 121.92,
+      "sch_y": 146.05,
+      "x": 121.92,
+      "y": 146.05,
+      "rotation": 90,
+      "sch_wire_nets": [
+        "IO14_RGB_G_A"
+      ]
+    },
+    {
+      "ref": "R103",
+      "lib_id": "Device:R",
+      "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
+      "value": "100",
+      "lcsc_id": "C2894648",
+      "mpn": "CR1/4W-100\u03a9\u00b15%-ST52",
+      "sourcing": {
+        "auto": true,
+        "lcsc": "C2894648",
+        "source": "index",
+        "rule": "passive_value",
+        "query": "100\u03a9 through hole resistor",
+        "description": "-55\u2103~+155\u2103 100\u03a9 250V 250mW Carbon Film Resistor \u00b1350ppm/\u2103 \u00b15% Plugin,D2.7xL6.2mm Through Hole Resistors ROHS",
+        "basic": false,
+        "preferred": false,
+        "stock": 51187,
+        "priceUsd": 0.0045,
+        "at": "2026-12-03T16:34:20+00:00",
+        "stockAsOf": "2026-12-02",
+        "on": "add"
+      },
+      "sch_x": 121.92,
+      "sch_y": 138.43,
+      "x": 121.92,
+      "y": 138.43,
+      "rotation": 90,
+      "sch_wire_nets": [
+        "IO12_RGB_B_A"
+      ]
+    },
+    {
+      "ref": "R104",
+      "lib_id": "Device:R",
+      "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
+      "value": "100",
+      "lcsc_id": "C2894648",
+      "mpn": "CR1/4W-100\u03a9\u00b15%-ST52",
+      "sourcing": {
+        "auto": true,
+        "lcsc": "C2894648",
+        "source": "index",
+        "rule": "passive_value",
+        "query": "100\u03a9 through hole resistor",
+        "description": "-55\u2103~+155\u2103 100\u03a9 250V 250mW Carbon Film Resistor \u00b1350ppm/\u2103 \u00b15% Plugin,D2.7xL6.2mm Through Hole Resistors ROHS",
+        "basic": false,
+        "preferred": false,
+        "stock": 51187,
+        "priceUsd": 0.0045,
+        "at": "2026-12-03T16:34:20+00:00",
+        "stockAsOf": "2026-12-02",
+        "on": "add"
+      },
+      "sch_x": 35.56,
+      "sch_y": 148.59,
+      "x": 35.56,
+      "y": 148.59,
+      "rotation": 270,
+      "sch_wire_nets": [
+        "IO25_LED_W_A"
+      ]
+    },
+    {
+      "ref": "R105",
+      "lib_id": "Device:R",
+      "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
+      "value": "10k DNP",
+      "dnp": true,
+      "sch_x": 198.12,
+      "sch_y": 160.02,
+      "x": 198.12,
+      "y": 160.02,
+      "rotation": 0
+    },
+    {
+      "ref": "BZ101",
+      "lib_id": "Device:Buzzer",
+      "footprint": "Buzzer_Beeper:Buzzer_12x9.5RM7.6",
+      "value": "Active buzzer 5V 12mm",
+      "sch_x": 292.1,
+      "sch_y": 27.94,
+      "x": 292.1,
+      "y": 27.94,
+      "rotation": 0
+    },
+    {
+      "ref": "D103",
+      "lib_id": "Diode:1N4148",
+      "footprint": "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal",
+      "value": "1N4148",
+      "lcsc_id": "C402212",
+      "mpn": "1N4148",
+      "sourcing": {
+        "auto": true,
+        "lcsc": "C402212",
+        "source": "index",
+        "rule": "mpn_exact",
+        "description": "1 Independent 150mA 1V@10mA 2A 4ns 500mW 5uA@75V 75V DO-35 Switching Diodes ROHS",
+        "basic": false,
+        "preferred": false,
+        "stock": 162903,
+        "priceUsd": 0.01,
+        "at": "2026-12-03T16:34:20+00:00",
+        "stockAsOf": "2026-12-02",
+        "on": "add"
+      },
+      "sch_x": 334.01,
+      "sch_y": 22.86,
+      "x": 334.01,
+      "y": 22.86,
+      "rotation": 0
+    },
+    {
+      "ref": "Q101",
+      "lib_id": "Transistor_BJT:2N3904",
+      "footprint": "Package_TO_SOT_THT:TO-92_Inline_Wide",
+      "value": "2N3904 / S8050",
+      "lcsc_id": "C2874602",
+      "mpn": "2N3904",
+      "sourcing": {
+        "auto": true,
+        "lcsc": "C2874602",
+        "source": "index",
+        "rule": "mpn_exact",
+        "description": "-55\u2103~+150\u2103 1 NPN 200mA 300 300MHz 300mV 40V 50nA 625mW 6V NPN TO-92 Bipolar (BJT) ROHS",
+        "basic": false,
+        "preferred": false,
+        "stock": 37413,
+        "priceUsd": 0.0117,
+        "at": "2026-12-03T16:34:20+00:00",
+        "stockAsOf": "2026-12-02",
+        "on": "add"
+      },
+      "sch_x": 254.0,
+      "sch_y": 36.83,
+      "x": 254.0,
+      "y": 36.83,
+      "rotation": 0,
+      "sch_wired_pins": [
+        "2"
+      ]
+    },
+    {
+      "ref": "R106",
+      "lib_id": "Device:R",
+      "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
+      "value": "1k",
+      "lcsc_id": "C172978",
+      "mpn": "MFR-25FTE52-1K",
+      "sourcing": {
+        "auto": true,
+        "lcsc": "C172978",
+        "source": "index",
+        "rule": "passive_value",
+        "query": "1k\u03a9 through hole resistor",
+        "description": "-55\u2103~+155\u2103 1k\u03a9 250mW Metal Film Resistor \u00b11% \u00b150ppm/\u2103 \u63d2\u4ef6,D2.4xL6.3mm Through Hole Resistors ROHS",
+        "basic": false,
+        "preferred": false,
+        "stock": 273942,
+        "priceUsd": 0.0151,
+        "at": "2026-12-03T16:34:20+00:00",
+        "stockAsOf": "2026-12-02",
+        "on": "add"
+      },
+      "sch_x": 231.14,
+      "sch_y": 36.83,
+      "x": 231.14,
+      "y": 36.83,
+      "rotation": 90,
+      "sch_wire_nets": [
+        "Q_B_A"
+      ]
+    },
+    {
+      "ref": "R107",
+      "lib_id": "Device:R",
+      "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
+      "value": "10k",
+      "lcsc_id": "C2903232",
+      "mpn": "MF1/4W-10K\u00b11%-ST52",
+      "sourcing": {
+        "auto": true,
+        "lcsc": "C2903232",
+        "source": "index",
+        "rule": "passive_value",
+        "query": "10k\u03a9 through hole resistor",
+        "description": "-55\u2103~+155\u2103 10k\u03a9 250V 250mW Metal Film Resistor \u00b11% \u00b1100ppm/\u2103 Plugin,D2.7xL6.2mm Through Hole Resistors ROHS",
+        "basic": false,
+        "preferred": false,
+        "stock": 174357,
+        "priceUsd": 0.0094,
+        "at": "2026-12-03T16:34:20+00:00",
+        "stockAsOf": "2026-12-02",
+        "on": "add"
+      },
+      "sch_x": 191.77,
+      "sch_y": 35.56,
+      "x": 191.77,
+      "y": 35.56,
+      "rotation": 0
+    },
+    {
+      "ref": "J103",
+      "lib_id": "Connector_Generic:Conn_01x04",
+      "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical",
+      "value": "HX711 ESP side",
+      "lcsc_id": "C2691448",
+      "mpn": "PZ254V-11-04P",
+      "sourcing": {
+        "auto": true,
+        "lcsc": "C2691448",
+        "source": "index",
+        "rule": "header_grid",
+        "query": "1x4P 2.54mm",
+        "description": "-40\u2103~+105\u2103 1 1x4P 2.54mm 2.5mm 250V 3A 3mm 4P 6.1mm Black Brass Gold Square pin Through Hole Plugin,P=2.54mm Pin Headers ROHS",
+        "basic": false,
+        "preferred": false,
+        "stock": 890068,
+        "priceUsd": 0.0274,
+        "at": "2026-12-03T16:34:20+00:00",
+        "stockAsOf": "2026-12-02",
+        "on": "add"
+      },
+      "sch_x": 40.64,
+      "sch_y": 25.4,
+      "x": 40.64,
+      "y": 25.4,
+      "rotation": 0
+    },
+    {
+      "ref": "J104",
+      "lib_id": "Connector_Generic:Conn_01x06",
+      "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical",
+      "value": "HX711 load-cell side",
+      "lcsc_id": "C37208",
+      "mpn": "2.54-1x6P\u76f4\u9488",
+      "sourcing": {
+        "auto": true,
+        "lcsc": "C37208",
+        "source": "index",
+        "rule": "header_grid",
+        "query": "1x6P 2.54mm",
+        "description": "-40\u2103~+105\u2103 1 1x6P 2.54mm 2.5mm 3A 3mm 6P 6mm Black Brass Gold Pin Header Through Hole \u63d2\u4ef6,P=2.54mm Pin Headers ROHS",
+        "basic": false,
+        "preferred": false,
+        "stock": 279306,
+        "priceUsd": 0.0418,
+        "at": "2026-12-03T16:34:20+00:00",
+        "stockAsOf": "2026-12-02",
+        "on": "add"
+      },
+      "sch_x": 97.79,
+      "sch_y": 27.94,
+      "x": 97.79,
+      "y": 27.94,
+      "rotation": 0
+    },
+    {
+      "ref": "J105",
+      "lib_id": "Connector_Generic:Conn_01x04",
+      "footprint": "Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical",
+      "value": "LOAD CELL JST-XH 4",
+      "lcsc_id": "C144395",
+      "mpn": "B4B-XH-A",
+      "sourcing": {
+        "auto": true,
+        "lcsc": "C144395",
+        "source": "index",
+        "rule": "land_named",
+        "query": "B4B-XH-A",
+        "description": "-25\u2103~+85\u2103 1 12.4mm 1x4P 2.5mm 250V 3A 4 4P 5.75mm 7mm Brass K Pin PA66 Through Hole Tin UL94V-0 White XH \u63d2\u4ef6,P=2.5mm Wire To Board Connector ROHS",
+        "basic": false,
+        "preferred": false,
+        "stock": 478892,
+        "priceUsd": 0.0568,
+        "at": "2026-12-03T16:34:20+00:00",
+        "stockAsOf": "2026-12-02",
+        "on": "add"
+      },
+      "sch_x": 161.29,
+      "sch_y": 25.4,
+      "x": 161.29,
+      "y": 25.4,
+      "rotation": 0
+    },
+    {
+      "ref": "J106",
+      "lib_id": "Connector_Generic:Conn_01x06",
+      "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical",
+      "value": "Spare / power: VIN GND 3V3 13 4 16",
+      "lcsc_id": "C37208",
+      "mpn": "2.54-1x6P\u76f4\u9488",
+      "sourcing": {
+        "auto": true,
+        "lcsc": "C37208",
+        "source": "index",
+        "rule": "header_grid",
+        "query": "1x6P 2.54mm",
+        "description": "-40\u2103~+105\u2103 1 1x6P 2.54mm 2.5mm 3A 3mm 6P 6mm Black Brass Gold Pin Header Through Hole \u63d2\u4ef6,P=2.54mm Pin Headers ROHS",
+        "basic": false,
+        "preferred": false,
+        "stock": 279306,
+        "priceUsd": 0.0418,
+        "at": "2026-12-03T16:34:20+00:00",
+        "stockAsOf": "2026-12-02",
+        "on": "add"
+      },
+      "sch_x": 39.37,
+      "sch_y": 62.23,
+      "x": 39.37,
+      "y": 62.23,
+      "rotation": 0
+    },
+    {
+      "ref": "U201",
+      "lib_id": "HeyPCB_Curated:ESP32-DevKit-V1-DOIT",
+      "footprint": "HeyPCB_Curated:ESP32-DevKit-V1-DOIT_Carrier_2x15_P2.54mm_Rows25.40mm",
+      "value": "ESP32 DevKit V1 30-pin (solder in)",
+      "mpn": "ESP32 DEVKIT V1",
+      "sch_x": 78.74,
+      "sch_y": 219.71,
+      "x": 78.74,
+      "y": 219.71,
+      "rotation": 0,
+      "sch_lanes": [
+        {
+          "net": "IO25_LED_W_B",
+          "pin": "8",
+          "to": [
+            "R204",
+            "1"
+          ],
+          "dx": -22.86,
+          "dy": 1.426,
+          "ex": -32.52
+        },
+        {
+          "net": "IO14_RGB_G_B",
+          "pin": "5",
+          "to": [
+            "R202",
+            "1"
+          ],
+          "dx": 27.94,
+          "dy": 3.966,
+          "ex": 31.78
+        }
+      ],
+      "sch_wired_pins": [
+        "4",
+        "5",
+        "6",
+        "8"
+      ]
+    },
+    {
+      "ref": "D201",
+      "lib_id": "Device:LED_RAGB",
+      "footprint": "LED_THT:LED_D5.0mm-4_RGB_Wide_Pins",
+      "value": "RGB LED 5mm CA",
+      "sch_x": 163.83,
+      "sch_y": 204.47,
+      "x": 163.83,
+      "y": 204.47,
+      "rotation": 0,
+      "sch_wire_nets": [
+        "RGB_BK_B"
+      ]
+    },
+    {
+      "ref": "D202",
+      "lib_id": "Device:LED",
+      "footprint": "LED_THT:LED_D5.0mm",
+      "value": "White LED 5mm",
+      "sch_x": 290.83,
+      "sch_y": 92.71,
+      "x": 290.83,
+      "y": 92.71,
+      "rotation": 0
+    },
+    {
+      "ref": "R201",
+      "lib_id": "Device:R",
+      "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
+      "value": "470",
+      "lcsc_id": "C129899",
+      "mpn": "MF1/2WS-470\u03a9\u00b11% T",
+      "sourcing": {
+        "auto": true,
+        "lcsc": "C129899",
+        "source": "index",
+        "rule": "passive_value",
+        "query": "470\u03a9 through hole resistor",
+        "description": "-55\u2103~+155\u2103 250V 470\u03a9 500mW Metal Film Resistor \u00b11% \u00b1100ppm/\u2103 \u63d2\u4ef6,D2.3xL6.5mm Through Hole Resistors ROHS",
+        "basic": false,
+        "preferred": false,
+        "stock": 14566,
+        "priceUsd": 0.0109,
+        "at": "2026-12-03T16:34:20+00:00",
+        "stockAsOf": "2026-12-02",
+        "on": "add"
+      },
+      "sch_x": 35.56,
+      "sch_y": 214.63,
+      "x": 35.56,
+      "y": 214.63,
+      "rotation": 270,
+      "sch_wire_nets": [
+        "IO27_RGB_R_B"
+      ]
+    },
+    {
+      "ref": "R202",
+      "lib_id": "Device:R",
+      "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
+      "value": "100",
+      "lcsc_id": "C2894648",
+      "mpn": "CR1/4W-100\u03a9\u00b15%-ST52",
+      "sourcing": {
+        "auto": true,
+        "lcsc": "C2894648",
+        "source": "index",
+        "rule": "passive_value",
+        "query": "100\u03a9 through hole resistor",
+        "description": "-55\u2103~+155\u2103 100\u03a9 250V 250mW Carbon Film Resistor \u00b1350ppm/\u2103 \u00b15% Plugin,D2.7xL6.2mm Through Hole Resistors ROHS",
+        "basic": false,
+        "preferred": false,
+        "stock": 51187,
+        "priceUsd": 0.0045,
+        "at": "2026-12-03T16:34:20+00:00",
+        "stockAsOf": "2026-12-02",
+        "on": "add"
+      },
+      "sch_x": 121.92,
+      "sch_y": 215.9,
+      "x": 121.92,
+      "y": 215.9,
+      "rotation": 90,
+      "sch_wire_nets": [
+        "IO14_RGB_G_B"
+      ]
+    },
+    {
+      "ref": "R203",
+      "lib_id": "Device:R",
+      "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
+      "value": "100",
+      "lcsc_id": "C2894648",
+      "mpn": "CR1/4W-100\u03a9\u00b15%-ST52",
+      "sourcing": {
+        "auto": true,
+        "lcsc": "C2894648",
+        "source": "index",
+        "rule": "passive_value",
+        "query": "100\u03a9 through hole resistor",
+        "description": "-55\u2103~+155\u2103 100\u03a9 250V 250mW Carbon Film Resistor \u00b1350ppm/\u2103 \u00b15% Plugin,D2.7xL6.2mm Through Hole Resistors ROHS",
+        "basic": false,
+        "preferred": false,
+        "stock": 51187,
+        "priceUsd": 0.0045,
+        "at": "2026-12-03T16:34:20+00:00",
+        "stockAsOf": "2026-12-02",
+        "on": "add"
+      },
+      "sch_x": 121.92,
+      "sch_y": 209.55,
+      "x": 121.92,
+      "y": 209.55,
+      "rotation": 90,
+      "sch_wire_nets": [
+        "IO12_RGB_B_B"
+      ]
+    },
+    {
+      "ref": "R204",
+      "lib_id": "Device:R",
+      "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
+      "value": "100",
+      "lcsc_id": "C2894648",
+      "mpn": "CR1/4W-100\u03a9\u00b15%-ST52",
+      "sourcing": {
+        "auto": true,
+        "lcsc": "C2894648",
+        "source": "index",
+        "rule": "passive_value",
+        "query": "100\u03a9 through hole resistor",
+        "description": "-55\u2103~+155\u2103 100\u03a9 250V 250mW Carbon Film Resistor \u00b1350ppm/\u2103 \u00b15% Plugin,D2.7xL6.2mm Through Hole Resistors ROHS",
+        "basic": false,
+        "preferred": false,
+        "stock": 51187,
+        "priceUsd": 0.0045,
+        "at": "2026-12-03T16:34:20+00:00",
+        "stockAsOf": "2026-12-02",
+        "on": "add"
+      },
+      "sch_x": 35.56,
+      "sch_y": 218.44,
+      "x": 35.56,
+      "y": 218.44,
+      "rotation": 270,
+      "sch_wire_nets": [
+        "IO25_LED_W_B"
+      ]
+    },
+    {
+      "ref": "R205",
+      "lib_id": "Device:R",
+      "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
+      "value": "10k DNP",
+      "dnp": true,
+      "sch_x": 198.12,
+      "sch_y": 229.87,
+      "x": 198.12,
+      "y": 229.87,
+      "rotation": 0
+    },
+    {
+      "ref": "BZ201",
+      "lib_id": "Device:Buzzer",
+      "footprint": "Buzzer_Beeper:Buzzer_12x9.5RM7.6",
+      "value": "Active buzzer 5V 12mm",
+      "sch_x": 292.1,
+      "sch_y": 73.66,
+      "x": 292.1,
+      "y": 73.66,
+      "rotation": 0
+    },
+    {
+      "ref": "D203",
+      "lib_id": "Diode:1N4148",
+      "footprint": "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal",
+      "value": "1N4148",
+      "lcsc_id": "C402212",
+      "mpn": "1N4148",
+      "sourcing": {
+        "auto": true,
+        "lcsc": "C402212",
+        "source": "index",
+        "rule": "mpn_exact",
+        "description": "1 Independent 150mA 1V@10mA 2A 4ns 500mW 5uA@75V 75V DO-35 Switching Diodes ROHS",
+        "basic": false,
+        "preferred": false,
+        "stock": 162903,
+        "priceUsd": 0.01,
+        "at": "2026-12-03T16:34:20+00:00",
+        "stockAsOf": "2026-12-02",
+        "on": "add"
+      },
+      "sch_x": 334.01,
+      "sch_y": 67.31,
+      "x": 334.01,
+      "y": 67.31,
+      "rotation": 0
+    },
+    {
+      "ref": "Q201",
+      "lib_id": "Transistor_BJT:2N3904",
+      "footprint": "Package_TO_SOT_THT:TO-92_Inline_Wide",
+      "value": "2N3904 / S8050",
+      "lcsc_id": "C2874602",
+      "mpn": "2N3904",
+      "sourcing": {
+        "auto": true,
+        "lcsc": "C2874602",
+        "source": "index",
+        "rule": "mpn_exact",
+        "description": "-55\u2103~+150\u2103 1 NPN 200mA 300 300MHz 300mV 40V 50nA 625mW 6V NPN TO-92 Bipolar (BJT) ROHS",
+        "basic": false,
+        "preferred": false,
+        "stock": 37413,
+        "priceUsd": 0.0117,
+        "at": "2026-12-03T16:34:20+00:00",
+        "stockAsOf": "2026-12-02",
+        "on": "add"
+      },
+      "sch_x": 254.0,
+      "sch_y": 82.55,
+      "x": 254.0,
+      "y": 82.55,
+      "rotation": 0,
+      "sch_wired_pins": [
+        "2"
+      ]
+    },
+    {
+      "ref": "R206",
+      "lib_id": "Device:R",
+      "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
+      "value": "1k",
+      "lcsc_id": "C172978",
+      "mpn": "MFR-25FTE52-1K",
+      "sourcing": {
+        "auto": true,
+        "lcsc": "C172978",
+        "source": "index",
+        "rule": "passive_value",
+        "query": "1k\u03a9 through hole resistor",
+        "description": "-55\u2103~+155\u2103 1k\u03a9 250mW Metal Film Resistor \u00b11% \u00b150ppm/\u2103 \u63d2\u4ef6,D2.4xL6.3mm Through Hole Resistors ROHS",
+        "basic": false,
+        "preferred": false,
+        "stock": 273942,
+        "priceUsd": 0.0151,
+        "at": "2026-12-03T16:34:20+00:00",
+        "stockAsOf": "2026-12-02",
+        "on": "add"
+      },
+      "sch_x": 231.14,
+      "sch_y": 82.55,
+      "x": 231.14,
+      "y": 82.55,
+      "rotation": 90,
+      "sch_wire_nets": [
+        "Q_B_B"
+      ]
+    },
+    {
+      "ref": "R207",
+      "lib_id": "Device:R",
+      "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
+      "value": "10k",
+      "lcsc_id": "C2903232",
+      "mpn": "MF1/4W-10K\u00b11%-ST52",
+      "sourcing": {
+        "auto": true,
+        "lcsc": "C2903232",
+        "source": "index",
+        "rule": "passive_value",
+        "query": "10k\u03a9 through hole resistor",
+        "description": "-55\u2103~+155\u2103 10k\u03a9 250V 250mW Metal Film Resistor \u00b11% \u00b1100ppm/\u2103 Plugin,D2.7xL6.2mm Through Hole Resistors ROHS",
+        "basic": false,
+        "preferred": false,
+        "stock": 174357,
+        "priceUsd": 0.0094,
+        "at": "2026-12-03T16:34:20+00:00",
+        "stockAsOf": "2026-12-02",
+        "on": "add"
+      },
+      "sch_x": 191.77,
+      "sch_y": 81.28,
+      "x": 191.77,
+      "y": 81.28,
+      "rotation": 0
+    },
+    {
+      "ref": "J203",
+      "lib_id": "Connector_Generic:Conn_01x04",
+      "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical",
+      "value": "HX711 ESP side",
+      "lcsc_id": "C2691448",
+      "mpn": "PZ254V-11-04P",
+      "sourcing": {
+        "auto": true,
+        "lcsc": "C2691448",
+        "source": "index",
+        "rule": "header_grid",
+        "query": "1x4P 2.54mm",
+        "description": "-40\u2103~+105\u2103 1 1x4P 2.54mm 2.5mm 250V 3A 3mm 4P 6.1mm Black Brass Gold Square pin Through Hole Plugin,P=2.54mm Pin Headers ROHS",
+        "basic": false,
+        "preferred": false,
+        "stock": 890068,
+        "priceUsd": 0.0274,
+        "at": "2026-12-03T16:34:20+00:00",
+        "stockAsOf": "2026-12-02",
+        "on": "add"
+      },
+      "sch_x": 104.14,
+      "sch_y": 59.69,
+      "x": 104.14,
+      "y": 59.69,
+      "rotation": 0
+    },
+    {
+      "ref": "J204",
+      "lib_id": "Connector_Generic:Conn_01x06",
+      "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical",
+      "value": "HX711 load-cell side",
+      "lcsc_id": "C37208",
+      "mpn": "2.54-1x6P\u76f4\u9488",
+      "sourcing": {
+        "auto": true,
+        "lcsc": "C37208",
+        "source": "index",
+        "rule": "header_grid",
+        "query": "1x6P 2.54mm",
+        "description": "-40\u2103~+105\u2103 1 1x6P 2.54mm 2.5mm 3A 3mm 6P 6mm Black Brass Gold Pin Header Through Hole \u63d2\u4ef6,P=2.54mm Pin Headers ROHS",
+        "basic": false,
+        "preferred": false,
+        "stock": 279306,
+        "priceUsd": 0.0418,
+        "at": "2026-12-03T16:34:20+00:00",
+        "stockAsOf": "2026-12-02",
+        "on": "add"
+      },
+      "sch_x": 161.29,
+      "sch_y": 62.23,
+      "x": 161.29,
+      "y": 62.23,
+      "rotation": 0
+    },
+    {
+      "ref": "J205",
+      "lib_id": "Connector_Generic:Conn_01x04",
+      "footprint": "Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical",
+      "value": "LOAD CELL JST-XH 4",
+      "lcsc_id": "C144395",
+      "mpn": "B4B-XH-A",
+      "sourcing": {
+        "auto": true,
+        "lcsc": "C144395",
+        "source": "index",
+        "rule": "land_named",
+        "query": "B4B-XH-A",
+        "description": "-25\u2103~+85\u2103 1 12.4mm 1x4P 2.5mm 250V 3A 4 4P 5.75mm 7mm Brass K Pin PA66 Through Hole Tin UL94V-0 White XH \u63d2\u4ef6,P=2.5mm Wire To Board Connector ROHS",
+        "basic": false,
+        "preferred": false,
+        "stock": 478892,
+        "priceUsd": 0.0568,
+        "at": "2026-12-03T16:34:20+00:00",
+        "stockAsOf": "2026-12-02",
+        "on": "add"
+      },
+      "sch_x": 34.29,
+      "sch_y": 93.98,
+      "x": 34.29,
+      "y": 93.98,
+      "rotation": 0
+    },
+    {
+      "ref": "J206",
+      "lib_id": "Connector_Generic:Conn_01x06",
+      "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical",
+      "value": "Spare / power: VIN GND 3V3 13 4 16",
+      "lcsc_id": "C37208",
+      "mpn": "2.54-1x6P\u76f4\u9488",
+      "sourcing": {
+        "auto": true,
+        "lcsc": "C37208",
+        "source": "index",
+        "rule": "header_grid",
+        "query": "1x6P 2.54mm",
+        "description": "-40\u2103~+105\u2103 1 1x6P 2.54mm 2.5mm 3A 3mm 6P 6mm Black Brass Gold Pin Header Through Hole \u63d2\u4ef6,P=2.54mm Pin Headers ROHS",
+        "basic": false,
+        "preferred": false,
+        "stock": 279306,
+        "priceUsd": 0.0418,
+        "at": "2026-12-03T16:34:20+00:00",
+        "stockAsOf": "2026-12-02",
+        "on": "add"
+      },
+      "sch_x": 102.87,
+      "sch_y": 96.52,
+      "x": 102.87,
+      "y": 96.52,
+      "rotation": 0
+    }
+  ],
+  "nets": [
+    {
+      "name": "3V3_A",
+      "pins": [
+        "D101.2",
+        "J103.4",
+        "J106.3",
+        "U101.16"
+      ]
+    },
+    {
+      "name": "3V3_B",
+      "pins": [
+        "D201.2",
+        "J203.4",
+        "J206.3",
+        "U201.16"
+      ]
+    },
+    {
+      "name": "5V_A",
+      "pins": [
+        "BZ101.1",
+        "D103.1",
+        "J106.1",
+        "U101.1"
+      ]
+    },
+    {
+      "name": "5V_B",
+      "pins": [
+        "BZ201.1",
+        "D203.1",
+        "J206.1",
+        "U201.1"
+      ]
+    },
+    {
+      "name": "BUZ_N_A",
+      "pins": [
+        "BZ101.2",
+        "D103.2",
+        "Q101.3"
+      ]
+    },
+    {
+      "name": "BUZ_N_B",
+      "pins": [
+        "BZ201.2",
+        "D203.2",
+        "Q201.3"
+      ]
+    },
+    {
+      "name": "GND_A",
+      "pins": [
+        "D102.1",
+        "J103.1",
+        "J106.2",
+        "Q101.1",
+        "R105.2",
+        "R107.2",
+        "U101.2",
+        "U101.17"
+      ]
+    },
+    {
+      "name": "GND_B",
+      "pins": [
+        "D202.1",
+        "J203.1",
+        "J206.2",
+        "Q201.1",
+        "R205.2",
+        "R207.2",
+        "U201.2",
+        "U201.17"
+      ]
+    },
+    {
+      "name": "IO12_RGB_B_A",
+      "pins": [
+        "R103.1",
+        "R105.1",
+        "U101.4"
+      ]
+    },
+    {
+      "name": "IO12_RGB_B_B",
+      "pins": [
+        "R203.1",
+        "R205.1",
+        "U201.4"
+      ]
+    },
+    {
+      "name": "IO13_SPARE_A",
+      "pins": [
+        "J106.4",
+        "U101.3"
+      ]
+    },
+    {
+      "name": "IO13_SPARE_B",
+      "pins": [
+        "J206.4",
+        "U201.3"
+      ]
+    },
+    {
+      "name": "IO14_RGB_G_A",
+      "pins": [
+        "R102.1",
+        "U101.5"
+      ]
+    },
+    {
+      "name": "IO14_RGB_G_B",
+      "pins": [
+        "R202.1",
+        "U201.5"
+      ]
+    },
+    {
+      "name": "IO16_SPARE_A",
+      "pins": [
+        "J106.6",
+        "U101.21"
+      ]
+    },
+    {
+      "name": "IO16_SPARE_B",
+      "pins": [
+        "J206.6",
+        "U201.21"
+      ]
+    },
+    {
+      "name": "IO25_LED_W_A",
+      "pins": [
+        "R104.1",
+        "U101.8"
+      ]
+    },
+    {
+      "name": "IO25_LED_W_B",
+      "pins": [
+        "R204.1",
+        "U201.8"
+      ]
+    },
+    {
+      "name": "IO26_BUZ_A",
+      "pins": [
+        "R106.1",
+        "U101.7"
+      ]
+    },
+    {
+      "name": "IO26_BUZ_B",
+      "pins": [
+        "R206.1",
+        "U201.7"
+      ]
+    },
+    {
+      "name": "IO27_RGB_R_A",
+      "pins": [
+        "R101.1",
+        "U101.6"
+      ]
+    },
+    {
+      "name": "IO27_RGB_R_B",
+      "pins": [
+        "R201.1",
+        "U201.6"
+      ]
+    },
+    {
+      "name": "IO32_HX_DT_A",
+      "pins": [
+        "J103.2",
+        "U101.10"
+      ]
+    },
+    {
+      "name": "IO32_HX_DT_B",
+      "pins": [
+        "J203.2",
+        "U201.10"
+      ]
+    },
+    {
+      "name": "IO33_HX_SCK_A",
+      "pins": [
+        "J103.3",
+        "U101.9"
+      ]
+    },
+    {
+      "name": "IO33_HX_SCK_B",
+      "pins": [
+        "J203.3",
+        "U201.9"
+      ]
+    },
+    {
+      "name": "IO4_SPARE_A",
+      "pins": [
+        "J106.5",
+        "U101.20"
+      ]
+    },
+    {
+      "name": "IO4_SPARE_B",
+      "pins": [
+        "J206.5",
+        "U201.20"
+      ]
+    },
+    {
+      "name": "LC_AN_A",
+      "pins": [
+        "J104.3",
+        "J105.3"
+      ]
+    },
+    {
+      "name": "LC_AN_B",
+      "pins": [
+        "J204.3",
+        "J205.3"
+      ]
+    },
+    {
+      "name": "LC_AP_A",
+      "pins": [
+        "J104.4",
+        "J105.4"
+      ]
+    },
+    {
+      "name": "LC_AP_B",
+      "pins": [
+        "J204.4",
+        "J205.4"
+      ]
+    },
+    {
+      "name": "LC_EN_A",
+      "pins": [
+        "J104.2",
+        "J105.2"
+      ]
+    },
+    {
+      "name": "LC_EN_B",
+      "pins": [
+        "J204.2",
+        "J205.2"
+      ]
+    },
+    {
+      "name": "LC_EP_A",
+      "pins": [
+        "J104.1",
+        "J105.1"
+      ]
+    },
+    {
+      "name": "LC_EP_B",
+      "pins": [
+        "J204.1",
+        "J205.1"
+      ]
+    },
+    {
+      "name": "LED_W_A_A",
+      "pins": [
+        "D102.2",
+        "R104.2"
+      ]
+    },
+    {
+      "name": "LED_W_A_B",
+      "pins": [
+        "D202.2",
+        "R204.2"
+      ]
+    },
+    {
+      "name": "Q_B_A",
+      "pins": [
+        "Q101.2",
+        "R106.2",
+        "R107.1"
+      ]
+    },
+    {
+      "name": "Q_B_B",
+      "pins": [
+        "Q201.2",
+        "R206.2",
+        "R207.1"
+      ]
+    },
+    {
+      "name": "RGB_BK_A",
+      "pins": [
+        "D101.4",
+        "R103.2"
+      ]
+    },
+    {
+      "name": "RGB_BK_B",
+      "pins": [
+        "D201.4",
+        "R203.2"
+      ]
+    },
+    {
+      "name": "RGB_GK_A",
+      "pins": [
+        "D101.3",
+        "R102.2"
+      ]
+    },
+    {
+      "name": "RGB_GK_B",
+      "pins": [
+        "D201.3",
+        "R202.2"
+      ]
+    },
+    {
+      "name": "RGB_RK_A",
+      "pins": [
+        "D101.1",
+        "R101.2"
+      ]
+    },
+    {
+      "name": "RGB_RK_B",
+      "pins": [
+        "D201.1",
+        "R201.2"
+      ]
+    }
+  ],
+  "wires": [
+    {
+      "id": "w_lane_3b9e82c06649",
+      "net": "IO25_LED_W_A",
+      "pts": [
+        {
+          "x": 71.12,
+          "y": 146.05
+        },
+        {
+          "x": 48.26,
+          "y": 146.05
+        },
+        {
+          "x": 48.26,
+          "y": 148.59
+        },
+        {
+          "x": 39.37,
+          "y": 148.59
+        }
+      ],
+      "auto": true
+    },
+    {
+      "id": "w_lane_78211d62adae",
+      "net": "IO14_RGB_G_A",
+      "pts": [
+        {
+          "x": 86.36,
+          "y": 140.97
+        },
+        {
+          "x": 114.3,
+          "y": 140.97
+        },
+        {
+          "x": 114.3,
+          "y": 146.05
+        },
+        {
+          "x": 118.11,
+          "y": 146.05
+        }
+      ],
+      "auto": true
+    },
+    {
+      "id": "w_lane_24ad94a92375",
+      "net": "IO25_LED_W_B",
+      "pts": [
+        {
+          "x": 71.12,
+          "y": 217.17
+        },
+        {
+          "x": 48.26,
+          "y": 217.17
+        },
+        {
+          "x": 48.26,
+          "y": 218.44
+        },
+        {
+          "x": 39.37,
+          "y": 218.44
+        }
+      ],
+      "auto": true
+    },
+    {
+      "id": "w_lane_230229aef472",
+      "net": "IO14_RGB_G_B",
+      "pts": [
+        {
+          "x": 86.36,
+          "y": 212.09
+        },
+        {
+          "x": 114.3,
+          "y": 212.09
+        },
+        {
+          "x": 114.3,
+          "y": 215.9
+        },
+        {
+          "x": 118.11,
+          "y": 215.9
+        }
+      ],
+      "auto": true
+    },
+    {
+      "id": "w_0f59b54d14d2",
+      "net": "IO27_RGB_R_A",
+      "pts": [
+        {
+          "x": 39.37,
+          "y": 143.51
+        },
+        {
+          "x": 71.12,
+          "y": 143.51
+        }
+      ],
+      "auto": true
+    },
+    {
+      "id": "w_90e66165d69b",
+      "net": "IO27_RGB_R_B",
+      "pts": [
+        {
+          "x": 39.37,
+          "y": 214.63
+        },
+        {
+          "x": 71.12,
+          "y": 214.63
+        }
+      ],
+      "auto": true
+    },
+    {
+      "id": "w_dd2c98035dbd",
+      "net": "RGB_BK_A",
+      "pts": [
+        {
+          "x": 158.75,
+          "y": 138.43
+        },
+        {
+          "x": 125.73,
+          "y": 138.43
+        }
+      ],
+      "auto": true
+    },
+    {
+      "id": "w_c9e36b38f9e7",
+      "net": "RGB_BK_B",
+      "pts": [
+        {
+          "x": 158.75,
+          "y": 209.55
+        },
+        {
+          "x": 125.73,
+          "y": 209.55
+        }
+      ],
+      "auto": true
+    },
+    {
+      "id": "w_3aac8b255868",
+      "net": "RGB_GK_B",
+      "pts": [
+        {
+          "x": 158.75,
+          "y": 204.47
+        },
+        {
+          "x": 142.24,
+          "y": 204.47
+        },
+        {
+          "x": 142.24,
+          "y": 215.9
+        },
+        {
+          "x": 125.73,
+          "y": 215.9
+        }
+      ],
+      "auto": true
+    },
+    {
+      "id": "w_90e78a7903fd",
+      "net": "RGB_GK_A",
+      "pts": [
+        {
+          "x": 158.75,
+          "y": 133.35
+        },
+        {
+          "x": 142.24,
+          "y": 133.35
+        },
+        {
+          "x": 142.24,
+          "y": 146.05
+        },
+        {
+          "x": 125.73,
+          "y": 146.05
+        }
+      ],
+      "auto": true
+    },
+    {
+      "id": "w_9bb5ff5f3f52",
+      "net": "Q_B_A",
+      "pts": [
+        {
+          "x": 248.92,
+          "y": 36.83
+        },
+        {
+          "x": 234.95,
+          "y": 36.83
+        }
+      ],
+      "auto": true
+    },
+    {
+      "id": "w_7544b47b4720",
+      "net": "Q_B_A",
+      "pts": [
+        {
+          "x": 234.95,
+          "y": 36.83
+        },
+        {
+          "x": 237.49,
+          "y": 36.83
+        },
+        {
+          "x": 237.49,
+          "y": 29.21
+        },
+        {
+          "x": 191.77,
+          "y": 29.21
+        },
+        {
+          "x": 191.77,
+          "y": 31.75
+        }
+      ],
+      "auto": true
+    },
+    {
+      "id": "w_b0c276dab3f6",
+      "net": "Q_B_B",
+      "pts": [
+        {
+          "x": 248.92,
+          "y": 82.55
+        },
+        {
+          "x": 234.95,
+          "y": 82.55
+        }
+      ],
+      "auto": true
+    },
+    {
+      "id": "w_06d26923ef49",
+      "net": "Q_B_B",
+      "pts": [
+        {
+          "x": 234.95,
+          "y": 82.55
+        },
+        {
+          "x": 237.49,
+          "y": 82.55
+        },
+        {
+          "x": 237.49,
+          "y": 74.93
+        },
+        {
+          "x": 191.77,
+          "y": 74.93
+        },
+        {
+          "x": 191.77,
+          "y": 77.47
+        }
+      ],
+      "auto": true
+    },
+    {
+      "id": "w_f76e01802003",
+      "net": "LC_AN_A",
+      "pts": [
+        {
+          "x": 92.71,
+          "y": 27.94
+        },
+        {
+          "x": 77.47,
+          "y": 27.94
+        },
+        {
+          "x": 77.47,
+          "y": 20.32
+        },
+        {
+          "x": 140.97,
+          "y": 20.32
+        },
+        {
+          "x": 140.97,
+          "y": 27.94
+        },
+        {
+          "x": 156.21,
+          "y": 27.94
+        }
+      ],
+      "auto": true
+    },
+    {
+      "id": "w_4b9def3c5131",
+      "net": "LC_AP_A",
+      "pts": [
+        {
+          "x": 92.71,
+          "y": 30.48
+        },
+        {
+          "x": 85.09,
+          "y": 30.48
+        },
+        {
+          "x": 85.09,
+          "y": 38.1
+        },
+        {
+          "x": 153.67,
+          "y": 38.1
+        },
+        {
+          "x": 153.67,
+          "y": 30.48
+        },
+        {
+          "x": 156.21,
+          "y": 30.48
+        }
+      ],
+      "auto": true
+    },
+    {
+      "id": "w_277f78c04e79",
+      "net": "LC_EN_A",
+      "pts": [
+        {
+          "x": 92.71,
+          "y": 25.4
+        },
+        {
+          "x": 76.2,
+          "y": 25.4
+        },
+        {
+          "x": 76.2,
+          "y": 19.05
+        },
+        {
+          "x": 139.7,
+          "y": 19.05
+        },
+        {
+          "x": 139.7,
+          "y": 25.4
+        },
+        {
+          "x": 156.21,
+          "y": 25.4
+        }
+      ],
+      "auto": true
+    },
+    {
+      "id": "w_b293bd8195d6",
+      "net": "LC_EP_A",
+      "pts": [
+        {
+          "x": 92.71,
+          "y": 22.86
+        },
+        {
+          "x": 90.17,
+          "y": 22.86
+        },
+        {
+          "x": 90.17,
+          "y": 17.78
+        },
+        {
+          "x": 153.67,
+          "y": 17.78
+        },
+        {
+          "x": 153.67,
+          "y": 22.86
+        },
+        {
+          "x": 156.21,
+          "y": 22.86
+        }
+      ],
+      "auto": true
+    },
+    {
+      "id": "w_e00394583c44",
+      "net": "BUZ_N_A",
+      "pts": [
+        {
+          "x": 289.56,
+          "y": 30.48
+        },
+        {
+          "x": 256.54,
+          "y": 30.48
+        },
+        {
+          "x": 256.54,
+          "y": 31.75
+        }
+      ],
+      "auto": true
+    },
+    {
+      "id": "w_b44beb2db441",
+      "net": "BUZ_N_A",
+      "pts": [
+        {
+          "x": 289.56,
+          "y": 30.48
+        },
+        {
+          "x": 287.02,
+          "y": 30.48
+        },
+        {
+          "x": 287.02,
+          "y": 31.75
+        },
+        {
+          "x": 340.36,
+          "y": 31.75
+        },
+        {
+          "x": 340.36,
+          "y": 22.86
+        },
+        {
+          "x": 337.82,
+          "y": 22.86
+        }
+      ],
+      "auto": true
+    },
+    {
+      "id": "w_f817d4267f45",
+      "net": "BUZ_N_B",
+      "pts": [
+        {
+          "x": 289.56,
+          "y": 76.2
+        },
+        {
+          "x": 256.54,
+          "y": 76.2
+        },
+        {
+          "x": 256.54,
+          "y": 77.47
+        }
+      ],
+      "auto": true
+    },
+    {
+      "id": "w_afecae3d3eb3",
+      "net": "BUZ_N_B",
+      "pts": [
+        {
+          "x": 289.56,
+          "y": 76.2
+        },
+        {
+          "x": 287.02,
+          "y": 76.2
+        },
+        {
+          "x": 287.02,
+          "y": 77.47
+        },
+        {
+          "x": 340.36,
+          "y": 77.47
+        },
+        {
+          "x": 340.36,
+          "y": 67.31
+        },
+        {
+          "x": 337.82,
+          "y": 67.31
+        }
+      ],
+      "auto": true
+    },
+    {
+      "id": "w_c5f2f4474ffc",
+      "net": "IO12_RGB_B_B",
+      "pts": [
+        {
+          "x": 118.11,
+          "y": 209.55
+        },
+        {
+          "x": 86.36,
+          "y": 209.55
+        }
+      ],
+      "auto": true
+    },
+    {
+      "id": "w_1cc2c8c5d2c8",
+      "net": "IO12_RGB_B_B",
+      "pts": [
+        {
+          "x": 118.11,
+          "y": 209.55
+        },
+        {
+          "x": 115.57,
+          "y": 209.55
+        },
+        {
+          "x": 115.57,
+          "y": 213.36
+        },
+        {
+          "x": 198.12,
+          "y": 213.36
+        },
+        {
+          "x": 198.12,
+          "y": 226.06
+        }
+      ],
+      "auto": true
+    },
+    {
+      "id": "w_a3b823edaac1",
+      "net": "IO12_RGB_B_A",
+      "pts": [
+        {
+          "x": 118.11,
+          "y": 138.43
+        },
+        {
+          "x": 86.36,
+          "y": 138.43
+        }
+      ],
+      "auto": true
+    },
+    {
+      "id": "w_0fc081c0f2e1",
+      "net": "IO12_RGB_B_A",
+      "pts": [
+        {
+          "x": 118.11,
+          "y": 138.43
+        },
+        {
+          "x": 115.57,
+          "y": 138.43
+        },
+        {
+          "x": 115.57,
+          "y": 143.51
+        },
+        {
+          "x": 198.12,
+          "y": 143.51
+        },
+        {
+          "x": 198.12,
+          "y": 156.21
+        }
+      ],
+      "auto": true
+    },
+    {
+      "id": "w_770f94d9cbf5",
+      "net": "RGB_RK_B",
+      "pts": [
+        {
+          "x": 158.75,
+          "y": 199.39
+        },
+        {
+          "x": 87.63,
+          "y": 199.39
+        },
+        {
+          "x": 87.63,
+          "y": 198.12
+        },
+        {
+          "x": 29.21,
+          "y": 198.12
+        },
+        {
+          "x": 29.21,
+          "y": 214.63
+        },
+        {
+          "x": 31.75,
+          "y": 214.63
+        }
+      ],
+      "auto": true
+    },
+    {
+      "id": "w_cbe22ab8eeac",
+      "net": "RGB_RK_A",
+      "pts": [
+        {
+          "x": 158.75,
+          "y": 128.27
+        },
+        {
+          "x": 87.63,
+          "y": 128.27
+        },
+        {
+          "x": 87.63,
+          "y": 127.0
+        },
+        {
+          "x": 29.21,
+          "y": 127.0
+        },
+        {
+          "x": 29.21,
+          "y": 143.51
+        },
+        {
+          "x": 31.75,
+          "y": 143.51
+        }
+      ],
+      "auto": true
+    },
+    {
+      "id": "w_abf44dd24476",
+      "net": "3V3_B",
+      "pts": [
+        {
+          "x": 168.91,
+          "y": 204.47
+        },
+        {
+          "x": 171.45,
+          "y": 204.47
+        },
+        {
+          "x": 171.45,
+          "y": 195.58
+        },
+        {
+          "x": 88.9,
+          "y": 195.58
+        },
+        {
+          "x": 88.9,
+          "y": 201.93
+        },
+        {
+          "x": 86.36,
+          "y": 201.93
+        }
+      ],
+      "auto": true
+    },
+    {
+      "id": "w_0b4b44d82b02",
+      "net": "3V3_B",
+      "pts": [
+        {
+          "x": 99.06,
+          "y": 64.77
+        },
+        {
+          "x": 85.09,
+          "y": 64.77
+        },
+        {
+          "x": 85.09,
+          "y": 96.52
+        },
+        {
+          "x": 97.79,
+          "y": 96.52
+        }
+      ],
+      "auto": true
+    },
+    {
+      "id": "w_5588a154f366",
+      "net": "3V3_A",
+      "pts": [
+        {
+          "x": 168.91,
+          "y": 133.35
+        },
+        {
+          "x": 171.45,
+          "y": 133.35
+        },
+        {
+          "x": 171.45,
+          "y": 124.46
+        },
+        {
+          "x": 88.9,
+          "y": 124.46
+        },
+        {
+          "x": 88.9,
+          "y": 130.81
+        },
+        {
+          "x": 86.36,
+          "y": 130.81
+        }
+      ],
+      "auto": true
+    },
+    {
+      "id": "w_469343378129",
+      "net": "3V3_A",
+      "pts": [
+        {
+          "x": 35.56,
+          "y": 30.48
+        },
+        {
+          "x": 21.59,
+          "y": 30.48
+        },
+        {
+          "x": 21.59,
+          "y": 62.23
+        },
+        {
+          "x": 34.29,
+          "y": 62.23
+        }
+      ],
+      "auto": true
+    },
+    {
+      "id": "w_baf8fb660e72",
+      "net": "GND_A",
+      "pts": [
+        {
+          "x": 287.02,
+          "y": 48.26
+        },
+        {
+          "x": 256.54,
+          "y": 48.26
+        },
+        {
+          "x": 256.54,
+          "y": 41.91
+        }
+      ],
+      "auto": true
+    },
+    {
+      "id": "w_4db997f98803",
+      "net": "GND_A",
+      "pts": [
+        {
+          "x": 256.54,
+          "y": 41.91
+        },
+        {
+          "x": 256.54,
+          "y": 44.45
+        },
+        {
+          "x": 191.77,
+          "y": 44.45
+        },
+        {
+          "x": 191.77,
+          "y": 39.37
+        }
+      ],
+      "auto": true
+    },
+    {
+      "id": "w_c177cdd5dcd1",
+      "net": "GND_A",
+      "pts": [
+        {
+          "x": 35.56,
+          "y": 22.86
+        },
+        {
+          "x": 13.97,
+          "y": 22.86
+        },
+        {
+          "x": 13.97,
+          "y": 59.69
+        },
+        {
+          "x": 34.29,
+          "y": 59.69
+        }
+      ],
+      "auto": true
+    },
+    {
+      "id": "w_64e1dc7fd37c",
+      "net": "GND_A",
+      "pts": [
+        {
+          "x": 198.12,
+          "y": 163.83
+        },
+        {
+          "x": 198.12,
+          "y": 173.99
+        },
+        {
+          "x": 81.28,
+          "y": 173.99
+        }
+      ],
+      "auto": true
+    },
+    {
+      "id": "w_4d8d77fa6d15",
+      "net": "GND_A",
+      "pts": [
+        {
+          "x": 81.28,
+          "y": 173.99
+        },
+        {
+          "x": 78.74,
+          "y": 173.99
+        }
+      ],
+      "auto": true
+    },
+    {
+      "id": "w_a4746aa1c20b",
+      "net": "5V_A",
+      "pts": [
+        {
+          "x": 289.56,
+          "y": 25.4
+        },
+        {
+          "x": 287.02,
+          "y": 25.4
+        },
+        {
+          "x": 287.02,
+          "y": 22.86
+        },
+        {
+          "x": 330.2,
+          "y": 22.86
+        }
+      ],
+      "auto": true
+    },
+    {
+      "id": "w_71088b03832e",
+      "net": "GND_B",
+      "pts": [
+        {
+          "x": 287.02,
+          "y": 92.71
+        },
+        {
+          "x": 256.54,
+          "y": 92.71
+        },
+        {
+          "x": 256.54,
+          "y": 87.63
+        }
+      ],
+      "auto": true
+    },
+    {
+      "id": "w_a85b03ef299a",
+      "net": "GND_B",
+      "pts": [
+        {
+          "x": 256.54,
+          "y": 87.63
+        },
+        {
+          "x": 256.54,
+          "y": 90.17
+        },
+        {
+          "x": 191.77,
+          "y": 90.17
+        },
+        {
+          "x": 191.77,
+          "y": 85.09
+        }
+      ],
+      "auto": true
+    },
+    {
+      "id": "w_94178c00e7ac",
+      "net": "GND_B",
+      "pts": [
+        {
+          "x": 99.06,
+          "y": 57.15
+        },
+        {
+          "x": 77.47,
+          "y": 57.15
+        },
+        {
+          "x": 77.47,
+          "y": 93.98
+        },
+        {
+          "x": 97.79,
+          "y": 93.98
+        }
+      ],
+      "auto": true
+    },
+    {
+      "id": "w_4e1526a16d15",
+      "net": "GND_B",
+      "pts": [
+        {
+          "x": 198.12,
+          "y": 233.68
+        },
+        {
+          "x": 198.12,
+          "y": 245.11
+        },
+        {
+          "x": 81.28,
+          "y": 245.11
+        }
+      ],
+      "auto": true
+    },
+    {
+      "id": "w_7b6c386f50e0",
+      "net": "GND_B",
+      "pts": [
+        {
+          "x": 81.28,
+          "y": 245.11
+        },
+        {
+          "x": 78.74,
+          "y": 245.11
+        }
+      ],
+      "auto": true
+    },
+    {
+      "id": "w_c3f561c4bfdc",
+      "net": "5V_B",
+      "pts": [
+        {
+          "x": 289.56,
+          "y": 71.12
+        },
+        {
+          "x": 287.02,
+          "y": 71.12
+        },
+        {
+          "x": 287.02,
+          "y": 67.31
+        },
+        {
+          "x": 330.2,
+          "y": 67.31
+        }
+      ],
+      "auto": true
+    }
+  ],
+  "texts": [
+    {
+      "id": "gn_fa9623f6ed",
+      "text": "J103 HX711 ESP side: 1 GND_A, 2 IO32_HX_DT_A,\n3 IO33_HX_SCK_A, 4 3V3_A",
+      "x": 101.6,
+      "y": 31.75,
+      "anchorRef": "J103",
+      "gen": "sch_notes/interface/3f641d250704",
+      "hjustify": "left",
+      "vjustify": "top"
+    },
+    {
+      "id": "gn_4f690dd21e",
+      "text": "To U101: IO13_SPARE_A, IO16_SPARE_A, IO32_HX_DT_A,\nIO33_HX_SCK_A, IO4_SPARE_A",
+      "x": 22.86,
+      "y": 38.1,
+      "anchorRef": "J103",
+      "gen": "sch_notes/interface/6bfd33d7bd63",
+      "hjustify": "left",
+      "vjustify": "top"
+    },
+    {
+      "id": "gn_474fb3c632",
+      "text": "Pull-downs: R107 10k (Q_B_A)",
+      "x": 237.49,
+      "y": 19.05,
+      "anchorRef": "Q101",
+      "gen": "sch_notes/derived/ae145cde54ed",
+      "hjustify": "left",
+      "vjustify": "top"
+    },
+    {
+      "id": "gn_eb9f20bd21",
+      "text": "To U101: IO26_BUZ_A, LED_W_A_A",
+      "x": 190.5,
+      "y": 20.32,
+      "anchorRef": "Q101",
+      "gen": "sch_notes/interface/6de6b75181ba",
+      "hjustify": "left",
+      "vjustify": "top"
+    },
+    {
+      "id": "gn_f0bb9cc2ea",
+      "text": "Pull-downs: R207 10k (Q_B_B)",
+      "x": 237.49,
+      "y": 64.77,
+      "anchorRef": "Q201",
+      "gen": "sch_notes/derived/404167b1beea",
+      "hjustify": "left",
+      "vjustify": "top"
+    },
+    {
+      "id": "gn_eb0f6e23e1",
+      "text": "To U201: IO26_BUZ_B, LED_W_A_B",
+      "x": 190.5,
+      "y": 66.04,
+      "anchorRef": "Q201",
+      "gen": "sch_notes/interface/9b0e14cc1cb2",
+      "hjustify": "left",
+      "vjustify": "top"
+    },
+    {
+      "id": "gn_f4471d7842",
+      "text": "Not fitted (DNP): R105",
+      "x": 172.72,
+      "y": 125.73,
+      "anchorRef": "U101",
+      "gen": "sch_notes/dnp/01a0706c2f07",
+      "hjustify": "left",
+      "vjustify": "top"
+    },
+    {
+      "id": "gn_d37e1b01d9",
+      "text": "D101 ~13 mA through 100\u03a9 from 3V3_A (Vf ~2 V)",
+      "x": 143.51,
+      "y": 147.32,
+      "anchorRef": "U101",
+      "gen": "sch_notes/derived/373d8cb3db60",
+      "hjustify": "left",
+      "vjustify": "top"
+    },
+    {
+      "id": "gn_6f6a43a9b9",
+      "text": "To Connectors: IO13_SPARE_A, IO16_SPARE_A, IO32_HX_DT_A,\nIO33_HX_SCK_A, IO4_SPARE_A; To Q101: IO26_BUZ_A, LED_W_A_A",
+      "x": 125.73,
+      "y": 151.13,
+      "anchorRef": "U101",
+      "gen": "sch_notes/interface/ea26faf116ee",
+      "hjustify": "left",
+      "vjustify": "top"
+    },
+    {
+      "id": "gn_3aa751adb8",
+      "text": "Pull-downs: R105 10k (IO12_RGB_B_A)",
+      "x": 30.48,
+      "y": 129.54,
+      "anchorRef": "U101",
+      "gen": "sch_notes/derived/b90fe38d9b34",
+      "hjustify": "left",
+      "vjustify": "top"
+    },
+    {
+      "id": "gn_a5a43d74ac",
+      "text": "Not fitted (DNP): R205",
+      "x": 172.72,
+      "y": 196.85,
+      "anchorRef": "U201",
+      "gen": "sch_notes/dnp/1b2e529125a6",
+      "hjustify": "left",
+      "vjustify": "top"
+    },
+    {
+      "id": "gn_3a4ae3d1a9",
+      "text": "D201 ~13 mA through 100\u03a9 from 3V3_B (Vf ~2 V)",
+      "x": 143.51,
+      "y": 217.17,
+      "anchorRef": "U201",
+      "gen": "sch_notes/derived/be8b268f0d5c",
+      "hjustify": "left",
+      "vjustify": "top"
+    },
+    {
+      "id": "gn_61e1c64422",
+      "text": "To Connectors: IO13_SPARE_B, IO16_SPARE_B, IO32_HX_DT_B,\nIO33_HX_SCK_B, IO4_SPARE_B; To Q201: IO26_BUZ_B, LED_W_A_B",
+      "x": 125.73,
+      "y": 220.98,
+      "anchorRef": "U201",
+      "gen": "sch_notes/interface/e4a4bb8d5053",
+      "hjustify": "left",
+      "vjustify": "top"
+    },
+    {
+      "id": "gn_8d36e88888",
+      "text": "Pull-downs: R205 10k (IO12_RGB_B_B)",
+      "x": 30.48,
+      "y": 200.66,
+      "anchorRef": "U201",
+      "gen": "sch_notes/derived/8ac3647a9eda",
+      "hjustify": "left",
+      "vjustify": "top"
+    }
+  ],
+  "constraints": [
+    {
+      "id": "lock:U101",
+      "type": "lock",
+      "ref": "U101",
+      "x": 16.3,
+      "y": 30.573,
+      "rot": 0.0,
+      "why": "held at the position it already had",
+      "source": "user"
+    },
+    {
+      "id": "lock:D101",
+      "type": "lock",
+      "ref": "D101",
+      "x": 43.84,
+      "y": 5.0,
+      "rot": 0.0,
+      "why": "held at the position it already had",
+      "source": "user"
+    },
+    {
+      "id": "lock:R101",
+      "type": "lock",
+      "ref": "R101",
+      "x": 36.21,
+      "y": 17.5,
+      "rot": 0.0,
+      "why": "held at the position it already had",
+      "source": "user"
+    },
+    {
+      "id": "lock:R102",
+      "type": "lock",
+      "ref": "R102",
+      "x": 36.21,
+      "y": 20.7,
+      "rot": 0.0,
+      "why": "held at the position it already had",
+      "source": "user"
+    },
+    {
+      "id": "lock:R103",
+      "type": "lock",
+      "ref": "R103",
+      "x": 36.21,
+      "y": 23.9,
+      "rot": 0.0,
+      "why": "held at the position it already had",
+      "source": "user"
+    },
+    {
+      "id": "lock:R105",
+      "type": "lock",
+      "ref": "R105",
+      "x": 36.21,
+      "y": 30.3,
+      "rot": 0.0,
+      "why": "held at the position it already had",
+      "source": "user"
+    },
+    {
+      "id": "lock:D102",
+      "type": "lock",
+      "ref": "D102",
+      "x": 44.205,
+      "y": 12.5,
+      "rot": 0.0,
+      "why": "held at the position it already had",
+      "source": "user"
+    },
+    {
+      "id": "lock:R104",
+      "type": "lock",
+      "ref": "R104",
+      "x": 36.21,
+      "y": 27.1,
+      "rot": 0.0,
+      "why": "held at the position it already had",
+      "source": "user"
+    },
+    {
+      "id": "lock:BZ101",
+      "type": "lock",
+      "ref": "BZ101",
+      "x": 40.3,
+      "y": 44.0,
+      "rot": 0.0,
+      "why": "held at the position it already had",
+      "source": "user"
+    },
+    {
+      "id": "lock:D103",
+      "type": "lock",
+      "ref": "D103",
+      "x": 36.81,
+      "y": 53.0,
+      "rot": 0.0,
+      "why": "held at the position it already had",
+      "source": "user"
+    },
+    {
+      "id": "lock:Q101",
+      "type": "lock",
+      "ref": "Q101",
+      "x": 36.54,
+      "y": 60.14,
+      "rot": 0.0,
+      "why": "held at the position it already had",
+      "source": "user"
+    },
+    {
+      "id": "lock:R106",
+      "type": "lock",
+      "ref": "R106",
+      "x": 36.21,
+      "y": 65.5,
+      "rot": 0.0,
+      "why": "held at the position it already had",
+      "source": "user"
+    },
+    {
+      "id": "lock:R107",
+      "type": "lock",
+      "ref": "R107",
+      "x": 36.21,
+      "y": 69.0,
+      "rot": 0.0,
+      "why": "held at the position it already had",
+      "source": "user"
+    },
+    {
+      "id": "lock:J103",
+      "type": "lock",
+      "ref": "J103",
+      "x": 34.08,
+      "y": 87.5,
+      "rot": 0.0,
+      "why": "held at the position it already had",
+      "source": "user"
+    },
+    {
+      "id": "lock:J104",
+      "type": "lock",
+      "ref": "J104",
+      "x": 3.6,
+      "y": 87.5,
+      "rot": 0.0,
+      "why": "held at the position it already had",
+      "source": "user"
+    },
+    {
+      "id": "lock:J105",
+      "type": "lock",
+      "ref": "J105",
+      "x": 4.975,
+      "y": 62.25,
+      "rot": -90.0,
+      "why": "held at the position it already had",
+      "source": "user"
+    },
+    {
+      "id": "lock:J106",
+      "type": "lock",
+      "ref": "J106",
+      "x": 45.6,
+      "y": 87.5,
+      "rot": 0.0,
+      "why": "held at the position it already had",
+      "source": "user"
+    },
+    {
+      "id": "lock:U201",
+      "type": "lock",
+      "ref": "U201",
+      "x": 66.3,
+      "y": 30.573,
+      "rot": 0.0,
+      "why": "held at the position it already had",
+      "source": "user"
+    },
+    {
+      "id": "lock:D201",
+      "type": "lock",
+      "ref": "D201",
+      "x": 93.84,
+      "y": 5.0,
+      "rot": 0.0,
+      "why": "held at the position it already had",
+      "source": "user"
+    },
+    {
+      "id": "lock:R201",
+      "type": "lock",
+      "ref": "R201",
+      "x": 86.21,
+      "y": 17.5,
+      "rot": 0.0,
+      "why": "held at the position it already had",
+      "source": "user"
+    },
+    {
+      "id": "lock:R202",
+      "type": "lock",
+      "ref": "R202",
+      "x": 86.21,
+      "y": 20.7,
+      "rot": 0.0,
+      "why": "held at the position it already had",
+      "source": "user"
+    },
+    {
+      "id": "lock:R203",
+      "type": "lock",
+      "ref": "R203",
+      "x": 86.21,
+      "y": 23.9,
+      "rot": 0.0,
+      "why": "held at the position it already had",
+      "source": "user"
+    },
+    {
+      "id": "lock:R205",
+      "type": "lock",
+      "ref": "R205",
+      "x": 86.21,
+      "y": 30.3,
+      "rot": 0.0,
+      "why": "held at the position it already had",
+      "source": "user"
+    },
+    {
+      "id": "lock:D202",
+      "type": "lock",
+      "ref": "D202",
+      "x": 94.205,
+      "y": 12.5,
+      "rot": 0.0,
+      "why": "held at the position it already had",
+      "source": "user"
+    },
+    {
+      "id": "lock:R204",
+      "type": "lock",
+      "ref": "R204",
+      "x": 86.21,
+      "y": 27.1,
+      "rot": 0.0,
+      "why": "held at the position it already had",
+      "source": "user"
+    },
+    {
+      "id": "lock:BZ201",
+      "type": "lock",
+      "ref": "BZ201",
+      "x": 90.3,
+      "y": 44.0,
+      "rot": 0.0,
+      "why": "held at the position it already had",
+      "source": "user"
+    },
+    {
+      "id": "lock:D203",
+      "type": "lock",
+      "ref": "D203",
+      "x": 86.81,
+      "y": 53.0,
+      "rot": 0.0,
+      "why": "held at the position it already had",
+      "source": "user"
+    },
+    {
+      "id": "lock:Q201",
+      "type": "lock",
+      "ref": "Q201",
+      "x": 86.54,
+      "y": 60.14,
+      "rot": 0.0,
+      "why": "held at the position it already had",
+      "source": "user"
+    },
+    {
+      "id": "lock:R206",
+      "type": "lock",
+      "ref": "R206",
+      "x": 86.21,
+      "y": 65.5,
+      "rot": 0.0,
+      "why": "held at the position it already had",
+      "source": "user"
+    },
+    {
+      "id": "lock:R207",
+      "type": "lock",
+      "ref": "R207",
+      "x": 86.21,
+      "y": 69.0,
+      "rot": 0.0,
+      "why": "held at the position it already had",
+      "source": "user"
+    },
+    {
+      "id": "lock:J203",
+      "type": "lock",
+      "ref": "J203",
+      "x": 84.08,
+      "y": 87.5,
+      "rot": 0.0,
+      "why": "held at the position it already had",
+      "source": "user"
+    },
+    {
+      "id": "lock:J204",
+      "type": "lock",
+      "ref": "J204",
+      "x": 53.6,
+      "y": 87.5,
+      "rot": 0.0,
+      "why": "held at the position it already had",
+      "source": "user"
+    },
+    {
+      "id": "lock:J205",
+      "type": "lock",
+      "ref": "J205",
+      "x": 54.975,
+      "y": 62.25,
+      "rot": -90.0,
+      "why": "held at the position it already had",
+      "source": "user"
+    },
+    {
+      "id": "lock:J206",
+      "type": "lock",
+      "ref": "J206",
+      "x": 95.6,
+      "y": 87.5,
+      "rot": 0.0,
+      "why": "held at the position it already had",
+      "source": "user"
+    }
+  ],
+  "rules": {
+    "clearanceMm": 0.2,
+    "trackWidthMm": 0.4,
+    "minTrackWidthMm": 0.127,
+    "viaDiameterMm": 0.8,
+    "viaDrillMm": 0.4,
+    "minDrillMm": 0.3,
+    "edgeClearanceMm": 1.5,
+    "holeClearanceMm": 0.2,
+    "holeToHoleMm": 0.5,
+    "maskExpansionMm": 0.05,
+    "maskMinWidthMm": 0.1,
+    "silkWidthMm": 0.153,
+    "silkTextHeightMm": 1.0,
+    "silkClearanceMm": 0.15
+  },
+  "netClasses": [
+    {
+      "name": "Power",
+      "nets": [
+        "5V_A",
+        "GND_A",
+        "3V3_A",
+        "5V_B",
+        "GND_B",
+        "3V3_B"
+      ],
+      "traceWidthMm": 0.6,
+      "clearanceMm": 0.2
+    },
+    {
+      "name": "Signal",
+      "nets": [
+        "IO13_SPARE_A",
+        "IO4_SPARE_A",
+        "IO16_SPARE_A",
+        "IO32_HX_DT_A",
+        "IO33_HX_SCK_A",
+        "IO25_LED_W_A",
+        "LED_W_A_A",
+        "IO26_BUZ_A",
+        "Q_B_A",
+        "BUZ_N_A",
+        "IO27_RGB_R_A",
+        "RGB_RK_A",
+        "IO14_RGB_G_A",
+        "RGB_GK_A",
+        "IO12_RGB_B_A",
+        "RGB_BK_A",
+        "LC_EP_A",
+        "LC_EN_A",
+        "LC_AN_A",
+        "LC_AP_A",
+        "IO13_SPARE_B",
+        "IO4_SPARE_B",
+        "IO16_SPARE_B",
+        "IO32_HX_DT_B",
+        "IO33_HX_SCK_B",
+        "IO25_LED_W_B",
+        "LED_W_A_B",
+        "IO26_BUZ_B",
+        "Q_B_B",
+        "BUZ_N_B",
+        "IO27_RGB_R_B",
+        "RGB_RK_B",
+        "IO14_RGB_G_B",
+        "RGB_GK_B",
+        "IO12_RGB_B_B",
+        "RGB_BK_B",
+        "LC_EP_B",
+        "LC_EN_B",
+        "LC_AN_B",
+        "LC_AP_B"
+      ],
+      "traceWidthMm": 0.4,
+      "clearanceMm": 0.2
+    }
+  ],
+  "outline": {
+    "kind": "rect",
+    "params": {
+      "width": 100.0,
+      "height": 100.0
+    },
+    "placeMode": "rect",
+    "widthMm": 100.0,
+    "heightMm": 100.0
+  },
+  "stackup": {
+    "layers": 2,
+    "thicknessMm": 1.6,
+    "copperOz": 1.0,
+    "material": "FR4",
+    "er": 4.5,
+    "lossTangent": 0.02,
+    "thicknessFrom": "default"
+  },
+  "setBy": {
+    "rules": {
+      "clearanceMm": {
+        "by": "user",
+        "mm": 0.2
+      },
+      "minTrackWidthMm": {
+        "by": "user",
+        "mm": 0.127
+      },
+      "viaDiameterMm": {
+        "by": "user",
+        "mm": 0.8
+      },
+      "viaDrillMm": {
+        "by": "user",
+        "mm": 0.4
+      },
+      "minDrillMm": {
+        "by": "user",
+        "mm": 0.3
+      },
+      "edgeClearanceMm": {
+        "by": "user",
+        "mm": 1.5
+      },
+      "holeClearanceMm": {
+        "by": "user",
+        "mm": 0.2
+      },
+      "silkWidthMm": {
+        "by": "user",
+        "mm": 0.153
+      },
+      "trackWidthMm": {
+        "by": "user",
+        "mm": 0.4
+      }
+    },
+    "classes": {
+      "Power": {
+        "clearanceMm": {
+          "by": "user",
+          "mm": 0.2
+        },
+        "traceWidthMm": {
+          "by": "user",
+          "mm": 0.6
+        }
+      },
+      "Signal": {
+        "clearanceMm": {
+          "by": "user",
+          "mm": 0.2
+        },
+        "traceWidthMm": {
+          "by": "user",
+          "mm": 0.4
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,44 @@
+### lib_verify_component_contract {"reference": "Q101"} isError=False
+{
+  "reference": "Q101",
+  "lib_id": "Transistor_BJT:2N3904",
+  "footprint": "Package_TO_SOT_THT:TO-92_Inline_Wide",
+  "status": "PASS",
+  "findings": [
+    {
+      "level": "PASS",
+      "code": "pin_pad_count",
+      "message": "Pin count matches pad count (3)."
+    },
+    {
+      "level": "PASS",
+      "code": "pin_pad_numbers",
+      "message": "Pin numbers match pad numbers exactly."
+    },
+    {
+      "level": "PASS",
+      "code": "footprint_courtyard",
+      "message": "Footprint has courtyard geometry."
+    },
+    {
+      "level": "PASS",
+      "code": "footprint_fabrication",
+      "message": "Footprint has fabrication geometry."
+    },
+    {
+      "level": "PASS",
+      "code": "footprint_silkscreen",
+      "message": "Footprint has silkscreen geometry."
+    },
+    {
+      "level": "PASS",
+      "code": "model_3d",
+      "message": "Footprint references a 3D model."
+    },
+    {
+      "level": "INFO",
+      "code": "datasheet",
+      "message": "Datasheet evidence available: https://www.onsemi.com/pub/Collateral/2N3903-D.PDF"
+    }
+  ]
+}

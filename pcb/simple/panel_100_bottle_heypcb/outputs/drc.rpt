@@ -1,0 +1,199 @@
+** Drc report for bottle_2up_heypcb.kicad_pcb **
+** Created on 2026-12-03T22:42:56 **
+** Report includes: Errors, Warnings, Exclusions **
+
+** Found 53 DRC violations **
+[text_height]: Text height out of range (board setup constraints silk text height min height 1.0000 mm; actual 0.8000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(5.5000 mm, 72.2000 mm): PCB text 'E+ E- A- A+' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 1.0000 mm; actual 0.8000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(55.5000 mm, 72.2000 mm): PCB text 'E+ E- A- A+' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 1.0000 mm; actual 0.9000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(5.1000 mm, 81.1500 mm): PCB text 'E+' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 1.0000 mm; actual 0.9000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(5.1000 mm, 83.6900 mm): PCB text 'E-' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 1.0000 mm; actual 0.9000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(5.1000 mm, 86.2300 mm): PCB text 'A-' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 1.0000 mm; actual 0.9000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(5.1000 mm, 88.7700 mm): PCB text 'A+' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 1.0000 mm; actual 0.9000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(5.1000 mm, 91.3100 mm): PCB text 'B-' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 1.0000 mm; actual 0.9000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(5.1000 mm, 93.8500 mm): PCB text 'B+' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 1.0000 mm; actual 0.9000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(11.2000 mm, 63.5000 mm): PCB text 'USB PLUG KEEP CLEAR' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 1.0000 mm; actual 0.9000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(36.3000 mm, 83.6900 mm): PCB text 'GND' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 1.0000 mm; actual 0.9000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(36.3000 mm, 86.2300 mm): PCB text 'DT' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 1.0000 mm; actual 0.9000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(36.3000 mm, 88.7700 mm): PCB text 'SCK' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 1.0000 mm; actual 0.9000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(36.3000 mm, 91.3100 mm): PCB text 'VCC' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 1.0000 mm; actual 0.9000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(55.1000 mm, 81.1500 mm): PCB text 'E+' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 1.0000 mm; actual 0.9000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(55.1000 mm, 83.6900 mm): PCB text 'E-' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 1.0000 mm; actual 0.9000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(55.1000 mm, 86.2300 mm): PCB text 'A-' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 1.0000 mm; actual 0.9000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(55.1000 mm, 88.7700 mm): PCB text 'A+' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 1.0000 mm; actual 0.9000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(55.1000 mm, 91.3100 mm): PCB text 'B-' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 1.0000 mm; actual 0.9000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(55.1000 mm, 93.8500 mm): PCB text 'B+' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 1.0000 mm; actual 0.9000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(61.2000 mm, 63.5000 mm): PCB text 'USB PLUG KEEP CLEAR' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 1.0000 mm; actual 0.9000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(86.3000 mm, 83.6900 mm): PCB text 'GND' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 1.0000 mm; actual 0.9000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(86.3000 mm, 86.2300 mm): PCB text 'DT' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 1.0000 mm; actual 0.9000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(86.3000 mm, 88.7700 mm): PCB text 'SCK' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 1.0000 mm; actual 0.9000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(86.3000 mm, 91.3100 mm): PCB text 'VCC' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 1.0000 mm; actual 0.9000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(5.5000 mm, 70.6000 mm): PCB text 'LOAD CELL' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 1.0000 mm; actual 0.9000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(45.6000 mm, 78.2000 mm): PCB text 'POWER' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 1.0000 mm; actual 0.9000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(55.5000 mm, 70.6000 mm): PCB text 'LOAD CELL' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 1.0000 mm; actual 0.9000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(95.6000 mm, 78.2000 mm): PCB text 'POWER' on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(1.5000 mm, 1.5000 mm): Rule Area on F.Cu, F.Mask and 22 more
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(1.5000 mm, 1.5000 mm): Rule Area on F.Cu, F.Mask and 22 more
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(51.5000 mm, 1.5000 mm): Rule Area on F.Cu, F.Mask and 22 more
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(51.5000 mm, 1.5000 mm): Rule Area on F.Cu, F.Mask and 22 more
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+    @(11.2000 mm, 63.5000 mm): PCB text 'USB PLUG KEEP CLEAR' on F.Silkscreen
+    @(10.8000 mm, 57.0000 mm): Rule Area on F.Cu, F.Mask and 22 more
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+    @(7.9600 mm, 55.9400 mm): Rectangle of J105 on F.Silkscreen
+    @(2.0250 mm, 4.7900 mm): Rectangle of U101 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1200 mm)
+    Rule: board setup constraints silk; warning
+    @(2.7500 mm, 56.7000 mm): Segment of J105 on F.Silkscreen
+    @(2.0250 mm, 4.7900 mm): Rectangle of U101 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+    @(5.7000 mm, 55.9500 mm): Segment of J105 on F.Silkscreen
+    @(2.0250 mm, 4.7900 mm): Rectangle of U101 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1200 mm)
+    Rule: board setup constraints silk; warning
+    @(5.7000 mm, 56.7000 mm): Segment of J105 on F.Silkscreen
+    @(2.0250 mm, 4.7900 mm): Rectangle of U101 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+    @(8.2500 mm, 56.9000 mm): Segment of J105 on F.Silkscreen
+    @(2.0250 mm, 4.7900 mm): Rectangle of U101 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+    @(7.9500 mm, 55.9500 mm): Rectangle of J105 on F.Silkscreen
+    @(2.0250 mm, 4.7900 mm): Rectangle of U101 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+    @(50.0000 mm, 50.0000 mm): PCB text '- - - - - - - - - - - - - - - CUT - - - - - - - - - - - - - - -' on F.Silkscreen
+    @(48.5000 mm, 0.0000 mm): Rule Area on F.Cu, F.Mask and 22 more
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+    @(1.5000 mm, 1.5000 mm): Rule Area on F.Cu, F.Mask and 22 more
+    @(2.0250 mm, 4.7900 mm): Rectangle of U101 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+    @(48.5000 mm, 0.0000 mm): Rule Area on F.Cu, F.Mask and 22 more
+    @(55.5000 mm, 72.2000 mm): PCB text 'E+ E- A- A+' on F.Silkscreen
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+    @(48.5000 mm, 0.0000 mm): Rule Area on F.Cu, F.Mask and 22 more
+    @(51.5000 mm, 1.5000 mm): Rule Area on F.Cu, F.Mask and 22 more
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+    @(61.2000 mm, 63.5000 mm): PCB text 'USB PLUG KEEP CLEAR' on F.Silkscreen
+    @(60.8000 mm, 57.0000 mm): Rule Area on F.Cu, F.Mask and 22 more
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1200 mm)
+    Rule: board setup constraints silk; warning
+    @(52.0250 mm, 4.7900 mm): Rectangle of U201 on F.Silkscreen
+    @(52.7500 mm, 56.7000 mm): Segment of J205 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+    @(52.0250 mm, 4.7900 mm): Rectangle of U201 on F.Silkscreen
+    @(55.7000 mm, 55.9500 mm): Segment of J205 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.1200 mm)
+    Rule: board setup constraints silk; warning
+    @(52.0250 mm, 4.7900 mm): Rectangle of U201 on F.Silkscreen
+    @(55.7000 mm, 56.7000 mm): Segment of J205 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+    @(52.0250 mm, 4.7900 mm): Rectangle of U201 on F.Silkscreen
+    @(57.9600 mm, 55.9400 mm): Rectangle of J205 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+    @(52.0250 mm, 4.7900 mm): Rectangle of U201 on F.Silkscreen
+    @(58.2500 mm, 56.9000 mm): Segment of J205 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+    @(52.0250 mm, 4.7900 mm): Rectangle of U201 on F.Silkscreen
+    @(57.9500 mm, 55.9500 mm): Rectangle of J205 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+    @(3.0000 mm, 1.8000 mm): PCB text 'COPY A' on F.Silkscreen
+    @(1.5000 mm, 1.5000 mm): Rule Area on F.Cu, F.Mask and 22 more
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0928 mm)
+    Rule: board setup constraints silk; warning
+    @(53.0000 mm, 1.8000 mm): PCB text 'COPY B' on F.Silkscreen
+    @(51.5000 mm, 1.5000 mm): Rule Area on F.Cu, F.Mask and 22 more
+[silk_overlap]: Silkscreen clearance (board setup constraints silk clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; warning
+    @(52.0250 mm, 4.7900 mm): Rectangle of U201 on F.Silkscreen
+    @(51.5000 mm, 1.5000 mm): Rule Area on F.Cu, F.Mask and 22 more
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Solder mask aperture bridges items with different nets
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **

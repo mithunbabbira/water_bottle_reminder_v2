@@ -1,0 +1,4 @@
+### validate_design {} isError=False
+Design validation summary:
+- DRC: 0 violations, 0 unconnected items
+- ERC: 0 violations

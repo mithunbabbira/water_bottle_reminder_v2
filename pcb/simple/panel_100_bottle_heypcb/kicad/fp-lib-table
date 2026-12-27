@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "HeyPCB_Curated")(type "KiCad")(uri "${KIPRJMOD}/heypcb-libs/HeyPCB_Curated.pretty")(options "")(descr ""))
+)
