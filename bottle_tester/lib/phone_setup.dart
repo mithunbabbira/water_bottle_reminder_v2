@@ -56,11 +56,11 @@ class PhoneSetup extends StatelessWidget {
           ),
         const SizedBox(height: 12),
         Text(
-          'For first discovery, open your phone’s system Bluetooth settings and keep that screen open during Search phones. ${c.usesNativeClassicDiscovery ? 'This Mac searches Bluetooth Classic devices' : 'The bottle searches Bluetooth Classic devices'} for about 10 seconds (allow up to 30). Names can be shared: confirm the exact identity before saving. Addresses below are secondary diagnostics, not a manual entry requirement.',
+          'Tap Search phones, then open your phone’s system Bluetooth settings. Keep that screen open for 10 seconds and return here to select your phone. ${c.usesNativeClassicDiscovery ? 'This Mac searches Bluetooth Classic devices' : 'The bottle searches Bluetooth Classic devices'} for about 10 seconds (allow up to 30). Confirm the device address if two names match.',
         ),
         const SizedBox(height: 12),
         const Text(
-          'Targeted Classic remote-name checks have been tested with a locked Samsung phone in the background. iPhone hardware testing is pending; support is not universal. Discovery and radio activity can temporarily suppress alerts.',
+          'iPhone hardware testing is pending. Some phones may not respond to Classic checks when locked.',
         ),
         const SizedBox(height: 12),
         Wrap(

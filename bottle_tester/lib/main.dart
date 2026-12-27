@@ -2,43 +2,46 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 
+import 'package:shared_preferences/shared_preferences.dart';
+
 import 'action_confirmation.dart';
+import 'dashboard.dart';
+import 'progress.dart';
+import 'style.dart';
+import 'scale_check.dart';
 import 'bottle_ble_controller.dart';
 import 'bottle_protocol.dart';
 import 'settings_editor.dart';
 import 'phone_setup.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(const BottleTesterApp());
+  SharedPreferences? store;
+  try {
+    store = await SharedPreferences.getInstance();
+  } catch (_) {
+    // The BLE workflow remains available even if local storage fails.
+  }
+  runApp(BottleTesterApp(store: store));
 }
 
 class BottleTesterApp extends StatelessWidget {
-  const BottleTesterApp({super.key, this.controller});
+  const BottleTesterApp({super.key, this.controller, this.store});
   final BottleBleController? controller;
+  final SharedPreferences? store;
   @override
   Widget build(BuildContext context) => MaterialApp(
-    title: 'Bottle · a little sip, a better day',
+    title: 'Bottle',
     debugShowCheckedModeBanner: false,
-    theme: ThemeData(
-      useMaterial3: true,
-      colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xff087f8c)),
-      scaffoldBackgroundColor: const Color(0xfff5f8f8),
-      inputDecorationTheme: const InputDecorationTheme(
-        border: OutlineInputBorder(),
-      ),
-      cardTheme: CardThemeData(
-        elevation: 0,
-        color: Colors.white,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
-      ),
-    ),
-    home: BottlePage(controller: controller),
+    theme: bottleTheme(Brightness.light),
+    darkTheme: bottleTheme(Brightness.dark),
+    home: BottlePage(controller: controller, store: store),
   );
 }
 
 class BottlePage extends StatefulWidget {
-  const BottlePage({super.key, this.controller});
+  const BottlePage({super.key, this.controller, this.store});
+  final SharedPreferences? store;
   final BottleBleController? controller;
   @override
   State<BottlePage> createState() => _BottlePageState();
@@ -46,11 +49,52 @@ class BottlePage extends StatefulWidget {
 
 class _BottlePageState extends State<BottlePage> with WidgetsBindingObserver {
   late final BottleBleController c;
+  late final LocalProgress progress;
+  final _deviceKey = GlobalKey();
+  final sections = List.generate(4, (_) => GlobalKey());
+  final _schedule = GlobalKey<SettingsEditorState>();
+  final _editing = GlobalKey<SettingsEditorState>();
+  void _record() => progress.observe(c);
   int _page = 0;
+
+  Future<void> _go(int page, {int? section, bool device = false}) async {
+    final editor = (_page == 1 ? _schedule : _editing).currentState;
+    if (page != _page && editor != null && editor.hasDraft) {
+      if (!await confirmAction(
+            context,
+            title: 'Leave without saving?',
+            message: 'Your unsaved reminder edits will be discarded.',
+            confirmLabel: 'Discard edits',
+          ) ||
+          !mounted) {
+        return;
+      }
+    }
+    if (!mounted) return;
+    FocusScope.of(context).unfocus();
+    setState(() => _page = page);
+    if (section != null || device) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        final target = device
+            ? _deviceKey.currentContext
+            : sections[section!].currentContext;
+        if (mounted && target != null) {
+          Scrollable.ensureVisible(
+            target,
+            duration: MediaQuery.disableAnimationsOf(context)
+                ? Duration.zero
+                : const Duration(milliseconds: 320),
+            curve: Curves.easeOut,
+          );
+        }
+      });
+    }
+  }
+
   static const _labels = ['Home', 'Setup', 'Settings', 'Advanced'];
   static const _icons = [
     Icons.water_drop_outlined,
-    Icons.auto_awesome_outlined,
+    Icons.checklist_rounded,
     Icons.tune,
     Icons.monitor_heart_outlined,
   ];
@@ -59,6 +103,9 @@ class _BottlePageState extends State<BottlePage> with WidgetsBindingObserver {
   void initState() {
     super.initState();
     c = widget.controller ?? BottleBleController();
+    progress = LocalProgress(widget.store);
+    c.addListener(_record);
+    _record();
     WidgetsBinding.instance.addObserver(this);
     if (widget.controller == null) unawaited(c.initialize());
   }
@@ -73,6 +120,8 @@ class _BottlePageState extends State<BottlePage> with WidgetsBindingObserver {
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    c.removeListener(_record);
+    progress.dispose();
     if (widget.controller == null) c.dispose();
     super.dispose();
   }
@@ -87,29 +136,54 @@ class _BottlePageState extends State<BottlePage> with WidgetsBindingObserver {
 
   @override
   Widget build(BuildContext context) => AnimatedBuilder(
-    animation: c,
+    animation: Listenable.merge([c, progress]),
     builder: (context, _) {
       final wide = MediaQuery.sizeOf(context).width >= 840;
       return Scaffold(
         appBar: AppBar(
-          title: const Text(
-            'bottle',
-            style: TextStyle(fontWeight: FontWeight.w800, letterSpacing: -1),
+          title: const Row(
+            children: [
+              CustomPaint(size: Size.square(30), painter: DropMark()),
+              SizedBox(width: 7),
+              Flexible(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    'bottle',
+                    style: TextStyle(
+                      fontSize: 25,
+                      letterSpacing: -1,
+                      fontWeight: FontWeight.w900,
+                    ),
+                  ),
+                ),
+              ),
+            ],
           ),
-          backgroundColor: const Color(0xfff5f8f8),
           actions: [
             Padding(
-              padding: const EdgeInsets.only(right: 16),
-              child: Center(
-                child: Text(
+              padding: const EdgeInsets.only(right: 12),
+              child: TextButton.icon(
+                onPressed: () => _go(0, device: true),
+                style: TextButton.styleFrom(
+                  foregroundColor: c.isConnected && !c.stale
+                      ? Theme.of(context).colorScheme.primary
+                      : Theme.of(context).colorScheme.onSurfaceVariant,
+                ),
+                icon: Icon(
+                  c.isConnected
+                      ? Icons.bluetooth_connected_rounded
+                      : Icons.bluetooth_rounded,
+                  size: 19,
+                ),
+                label: Text(
                   c.connecting
                       ? 'Connecting…'
-                      : c.isConnected
-                      ? '● Connected'
-                      : '○ Offline',
-                  style: TextStyle(
-                    color: c.isConnected ? const Color(0xff087f8c) : null,
-                  ),
+                      : !c.isConnected
+                      ? 'Offline'
+                      : c.stale
+                      ? 'Delayed'
+                      : 'Connected',
                 ),
               ),
             ),
@@ -123,9 +197,8 @@ class _BottlePageState extends State<BottlePage> with WidgetsBindingObserver {
                 NavigationRail(
                   selectedIndex: _page,
                   labelType: NavigationRailLabelType.all,
-                  backgroundColor: const Color(0xfff5f8f8),
-                  onDestinationSelected: (value) =>
-                      setState(() => _page = value),
+                  scrollable: true,
+                  onDestinationSelected: _go,
                   destinations: [
                     for (var i = 0; i < _labels.length; i++)
                       NavigationRailDestination(
@@ -140,72 +213,76 @@ class _BottlePageState extends State<BottlePage> with WidgetsBindingObserver {
                     if (c.bannerError != null)
                       _banner(c.bannerError!, error: true),
                     if (c.busy) const LinearProgressIndicator(minHeight: 3),
-                    Expanded(
-                      child: SingleChildScrollView(
-                        key: ValueKey('page-$_page'),
-                        padding: EdgeInsets.all(wide ? 28 : 16),
-                        child: Center(
-                          child: ConstrainedBox(
-                            constraints: const BoxConstraints(maxWidth: 1060),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.stretch,
-                              children: [
-                                Text(
-                                  _labels[_page],
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .headlineLarge
-                                      ?.copyWith(fontWeight: FontWeight.w700),
-                                ),
-                                const SizedBox(height: 6),
-                                Text(
-                                  [
-                                    'Small sips. A healthier rhythm.',
-                                    'A few simple steps, made for your day.',
-                                    'Your bottle, your rhythm.',
-                                    'Device details for troubleshooting.',
-                                  ][_page],
-                                ),
-                                const SizedBox(height: 22),
-                                if (c.notice != null)
-                                  Padding(
-                                    padding: const EdgeInsets.only(bottom: 16),
-                                    child: _banner(c.notice!),
-                                  ),
-                                if (!c.isConnected || _page == 0)
-                                  _connectionCard(),
-                                if (_page == 0) ..._home(),
-                                if (_page == 1) ..._setup(),
-                                if (_page == 2) ...[
-                                  if (c.snapshot == null)
-                                    const InfoCard(
-                                      title: 'Waiting for your bottle',
-                                      child: Text(
-                                        'Connect to load actual device settings. Nothing is assumed or saved while offline.',
-                                      ),
+                    if (_page == 2 && c.snapshot != null)
+                      Expanded(
+                        child: SettingsEditor(key: _editing, controller: c),
+                      )
+                    else
+                      Expanded(
+                        child: SingleChildScrollView(
+                          key: ValueKey('page-$_page'),
+                          keyboardDismissBehavior:
+                              ScrollViewKeyboardDismissBehavior.onDrag,
+                          padding: EdgeInsets.all(wide ? 28 : 16),
+                          child: Center(
+                            child: ConstrainedBox(
+                              constraints: const BoxConstraints(maxWidth: 780),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: [
+                                  if (_page != 0) ...[
+                                    Text(
+                                      _labels[_page],
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .headlineLarge,
                                     ),
-                                  if (c.snapshot != null)
-                                    SettingsEditor(controller: c),
+                                    const SizedBox(height: 15),
+                                  ],
+                                  if (progress.problem != null)
+                                    TextButton(
+                                      onPressed: progress.retry,
+                                      child: Text('${progress.problem} Retry'),
+                                    ),
+                                  if (c.notice != null)
+                                    Padding(
+                                      padding: const EdgeInsets.only(
+                                        bottom: 16,
+                                      ),
+                                      child: _banner(c.notice!),
+                                    ),
+                                  if (!c.isConnected && _page != 0)
+                                    _connectionCard(),
+                                  if (_page == 0) ..._home(),
+                                  if (_page == 1) ..._setup(),
+                                  if (_page == 2) ...[
+                                    if (c.snapshot == null)
+                                      const InfoCard(
+                                        title: 'Waiting for your bottle',
+                                        child: Text(
+                                          'Connect to load actual device settings. Nothing is assumed or saved while offline.',
+                                        ),
+                                      ),
+                                  ],
+                                  if (_page == 3) ..._advanced(),
+                                  const SizedBox(height: 28),
                                 ],
-                                if (_page == 3) ..._advanced(),
-                                const SizedBox(height: 28),
-                              ],
+                              ),
                             ),
                           ),
                         ),
                       ),
-                    ),
                   ],
                 ),
               ),
             ],
           ),
         ),
-        bottomNavigationBar: wide
+        bottomNavigationBar: wide || MediaQuery.viewInsetsOf(context).bottom > 0
             ? null
             : NavigationBar(
                 selectedIndex: _page,
-                onDestinationSelected: (value) => setState(() => _page = value),
+                onDestinationSelected: _go,
                 destinations: [
                   for (var i = 0; i < _labels.length; i++)
                     NavigationDestination(
@@ -224,7 +301,7 @@ class _BottlePageState extends State<BottlePage> with WidgetsBindingObserver {
     decoration: BoxDecoration(
       color: error
           ? Theme.of(context).colorScheme.errorContainer
-          : const Color(0xffe0f2f1),
+          : Theme.of(context).colorScheme.secondaryContainer,
       borderRadius: BorderRadius.circular(12),
     ),
     child: Row(
@@ -232,7 +309,24 @@ class _BottlePageState extends State<BottlePage> with WidgetsBindingObserver {
       children: [
         Icon(error ? Icons.error_outline : Icons.info_outline, size: 20),
         const SizedBox(width: 10),
-        Expanded(child: Text(message)),
+        Expanded(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+              maxHeight: MediaQuery.sizeOf(context).height * .21,
+            ),
+            child: SingleChildScrollView(
+              primary: false,
+              child: Text(
+                message,
+                style: TextStyle(
+                  color: error
+                      ? Theme.of(context).colorScheme.onErrorContainer
+                      : Theme.of(context).colorScheme.onSecondaryContainer,
+                ),
+              ),
+            ),
+          ),
+        ),
         if (error)
           IconButton(
             tooltip: 'Dismiss error',
@@ -243,240 +337,402 @@ class _BottlePageState extends State<BottlePage> with WidgetsBindingObserver {
     ),
   );
 
-  Widget _connectionCard() => InfoCard(
-    title: c.isConnected ? c.connected!.name : 'Meet your bottle',
-    icon: Icons.bluetooth,
+  Widget _connectionCard() => KeyedSubtree(
+    key: _deviceKey,
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(
-          c.isConnected ? 'Live updates every 2 seconds while connected.' : 'Power the bottle and stay nearby. Scanning never connects automatically to a new bottle.',
-        ),
-        const SizedBox(height: 14),
-        Wrap(
-          spacing: 10,
-          runSpacing: 8,
-          children: [
-            if (!c.isConnected && !c.connecting)
-              FilledButton.icon(
-                onPressed: c.scanning
-                    ? () => _run(c.stopScan)
-                    : () => _run(c.startScan),
-                icon: Icon(c.scanning ? Icons.stop : Icons.search),
-                label: Text(c.scanning ? 'Stop scanning' : 'Find my bottle'),
-              ),
-            if (c.isConnected || c.connecting)
-              OutlinedButton(
-                onPressed: () => _run(c.disconnect),
-                child: Text(c.connecting ? 'Cancel connection' : 'Disconnect'),
-              ),
-            if (c.isConnected)
-              OutlinedButton.icon(
-                onPressed: c.busy ? null : () => _run(c.refreshStatus),
-                icon: const Icon(Icons.refresh),
-                label: const Text('Refresh'),
-              ),
-          ],
-        ),
-        if (c.scanning)
-          const Padding(
-            padding: EdgeInsets.only(top: 16),
-            child: LinearProgressIndicator(),
-          ),
         if (!c.isConnected)
-          for (final device in c.devices)
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              title: Text(device.name),
-              subtitle: Text('${device.id}\n${device.rssi} dBm'),
-              isThreeLine: true,
-              trailing: IconButton(
-                tooltip: 'Connect to ${device.name}',
-                icon: const Icon(Icons.chevron_right),
-                onPressed: c.connecting
-                    ? null
-                    : () async {
-                        final approved = await confirmAction(
-                          context,
-                          title: 'Connect to ${device.name}?',
-                          message: 'Connect for configuration only. The app BLE link is not phone presence and never selects a Classic phone. Only connect to a bottle you intend to configure.',
-                          confirmLabel: 'Connect',
-                        );
-                        if (approved) await _run(() => c.connect(device));
-                      },
-              ),
-            ),
-        if (c.isConnected)
-          SwitchListTile.adaptive(
-            contentPadding: EdgeInsets.zero,
-            title: const Text('Remember this bottle'),
-            subtitle: const Text(
-              'Reconnect only to this exact bottle on next launch; at most one retry after a lost link.',
-            ),
-            value: c.rememberConnection,
-            onChanged: (v) => _run(() => c.setRememberConnection(v)),
+          WelcomePanel(
+            connecting: c.connecting,
+            scanning: c.scanning,
+            action: () {
+              if (c.connecting) {
+                _run(c.disconnect);
+              } else if (c.scanning) {
+                _run(c.stopScan);
+              } else {
+                _run(c.startScan);
+              }
+            },
           ),
-        if (!c.isConnected && c.remembered != null)
-          TextButton(
-            onPressed: c.connecting
-                ? null
-                : () => _run(() => c.connect(c.remembered!)),
-            child: const Text('Retry saved bottle'),
-          ),
-        if (!c.isConnected && c.remembered != null)
-          TextButton(
-            onPressed: () => _run(() => c.setRememberConnection(false)),
-            child: const Text('Forget saved bottle'),
+        if (c.scanning) const LinearProgressIndicator(),
+        if (c.isConnected || c.devices.isNotEmpty || c.remembered != null)
+          InfoCard(
+            title: c.isConnected
+                ? c.connected!.name
+                : c.devices.isNotEmpty
+                ? 'Nearby bottles'
+                : 'Saved bottle',
+            icon: Icons.bluetooth,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (c.isConnected)
+                  Wrap(
+                    spacing: 10,
+                    runSpacing: 8,
+                    children: [
+                      OutlinedButton.icon(
+                        onPressed: c.busy ? null : () => _run(c.refreshStatus),
+                        icon: const Icon(Icons.refresh),
+                        label: const Text('Refresh'),
+                      ),
+                      TextButton(
+                        onPressed: () => _run(c.disconnect),
+                        child: const Text('Disconnect'),
+                      ),
+                    ],
+                  ),
+                if (!c.isConnected)
+                  for (final device in c.devices)
+                    ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      title: Text(device.name),
+                      subtitle: Text('${device.id}\n${device.rssi} dBm'),
+                      isThreeLine: true,
+                      trailing: IconButton(
+                        tooltip: 'Connect to ${device.name}',
+                        icon: const Icon(Icons.chevron_right),
+                        onPressed: c.connecting
+                            ? null
+                            : () async {
+                                final approved = await confirmAction(
+                                  context,
+                                  title: 'Connect to ${device.name}?',
+                                  message: 'Connect for configuration only. The app BLE link is not phone presence and never selects a Classic phone. Only connect to a bottle you intend to configure.',
+                                  confirmLabel: 'Connect',
+                                );
+                                if (approved) {
+                                  await _run(() => c.connect(device));
+                                }
+                              },
+                      ),
+                    ),
+                if (c.isConnected)
+                  SwitchListTile.adaptive(
+                    contentPadding: EdgeInsets.zero,
+                    title: const Text('Remember this bottle'),
+                    subtitle: const Text(
+                      'Reconnect to this bottle at launch and retry once if the link drops.',
+                    ),
+                    value: c.rememberConnection,
+                    onChanged: (v) => _run(() => c.setRememberConnection(v)),
+                  ),
+                if (!c.isConnected && c.remembered != null)
+                  TextButton(
+                    onPressed: c.connecting
+                        ? null
+                        : () => _run(() => c.connect(c.remembered!)),
+                    child: const Text('Retry saved bottle'),
+                  ),
+                if (!c.isConnected && c.remembered != null)
+                  TextButton(
+                    onPressed: () => _run(() => c.setRememberConnection(false)),
+                    child: const Text('Forget saved bottle'),
+                  ),
+              ],
+            ),
           ),
       ],
     ),
   );
 
+  Widget _metric(String title, String text, IconData icon) => Card(
+    child: Padding(
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(icon, color: Theme.of(context).colorScheme.primary, size: 23),
+          const SizedBox(height: 10),
+          Text(title, style: Theme.of(context).textTheme.bodyMedium),
+          const SizedBox(height: 3),
+          Text(
+            text,
+            style: Theme.of(context).textTheme.titleLarge
+                ?.copyWith(fontWeight: FontWeight.w700, letterSpacing: -.6),
+          ),
+        ],
+      ),
+    ),
+  );
+
   List<Widget> _home() {
     final s = c.snapshot;
+    final scale = s?.text('scale_state');
+    final weight = s?.number('weight_g');
+    final openSection = s == null
+        ? null
+        : bottleDay(s) == null
+        ? 0
+        : scale != 'ready'
+        ? 1
+        : !isClassicAddress(s.data['phone_mac'])
+        ? 3
+        : null;
     return [
-      Container(
-        padding: const EdgeInsets.all(28),
-        margin: const EdgeInsets.only(bottom: 16),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(28),
-          gradient: const LinearGradient(
-            colors: [Color(0xff076774), Color(0xff159e98)],
-          ),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Icon(Icons.water_drop, color: Color(0xffb9f3ea), size: 36),
-            const SizedBox(height: 18),
-            const Text(
-              'WATER TODAY',
-              style: TextStyle(color: Colors.white, letterSpacing: 2),
+      if (!c.isConnected) _connectionCard(),
+      if (s != null) ...[
+        TodayPanel(controller: c, progress: progress),
+        if (c.stale)
+          InfoCard(
+            title: 'Updates delayed',
+            icon: Icons.sync_problem,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text('The last reading may be out of date.'),
+                TextButton(
+                  onPressed: c.busy ? null : () => _run(c.refreshStatus),
+                  child: const Text('Refresh status'),
+                ),
+              ],
             ),
-            Text(
-              s == null ? '—' : '${_number(s.number('today_ml'))} ml',
-              style: const TextStyle(
-                color: Colors.white,
-                fontSize: 48,
-                fontWeight: FontWeight.w700,
+          )
+        else ...[
+          if (openSection != null)
+            Card(
+              margin: const EdgeInsets.only(bottom: 14),
+              color: Theme.of(context).colorScheme.secondaryContainer,
+              child: ListTile(
+                title: Text(switch (openSection) {
+                  0 => 'Sync your clock',
+                  1 => _scaleLabel(scale!),
+                  _ => 'Select a phone for alerts',
+                }),
+                trailing: const Icon(Icons.arrow_forward_rounded),
+                onTap: () => _go(1, section: openSection),
               ),
             ),
-            const SizedBox(height: 8),
-            Text(
-              s == null
-                  ? 'Connect to see your progress.'
-                  : 'Last sip · ${_number(s.number('last_drink_ml'))} ml',
-              style: const TextStyle(color: Colors.white),
+          LayoutBuilder(
+            builder: (context, box) {
+              final pair =
+                  box.maxWidth >= 314 &&
+                  MediaQuery.textScalerOf(context).scale(14) < 20;
+              final width = pair ? (box.maxWidth - 12) / 2 : box.maxWidth;
+              final tiles = [
+                _metric(
+                  'Next check',
+                  _nextCheckLabel(c, s),
+                  Icons.schedule_rounded,
+                ),
+                _metric(
+                  'Live scale',
+                  scale != 'ready' || weight == null
+                      ? '—'
+                      : '${weight.toStringAsFixed(1)} g',
+                  Icons.scale_outlined,
+                ),
+              ];
+              return Wrap(
+                spacing: 12,
+                runSpacing: 12,
+                children: [
+                  for (final t in tiles) SizedBox(width: width, child: t),
+                ],
+              );
+            },
+          ),
+          const SizedBox(height: 14),
+          if (progress.deviceId != null)
+            WeekPanel(progress: progress, controller: c),
+          InfoCard(
+            title: _stateLabel(s.text('state')),
+            icon: Icons.sensors,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  'Scale: ${_scaleLabel(scale!)}  ·  Clock: ${s.flag('clock_valid') ? 'ready' : 'needs sync'}',
+                ),
+                if (s.settings['dnd'] == true)
+                  const Text('Sound muted · lights can still flash'),
+                Wrap(
+                  spacing: 8,
+                  children: [
+                    TextButton(
+                      onPressed: () => _go(1, section: 1),
+                      child: const Text('Check scale accuracy'),
+                    ),
+                    if (s.settings['dnd'] is bool)
+                      TextButton.icon(
+                        icon: Icon(
+                          s.settings['dnd'] == true
+                              ? Icons.volume_up_outlined
+                              : Icons.volume_off_outlined,
+                        ),
+                        label: Text(
+                          s.settings['dnd'] == true ? 'Unmute' : 'Mute',
+                        ),
+                        onPressed: c.busy
+                            ? null
+                            : () async {
+                                final peer = c.connected;
+                                final mute = s.settings['dnd'] == false;
+                                final confirmed = await confirmAction(
+                                  context,
+                                  title: mute
+                                      ? 'Mute reminder sounds?'
+                                      : 'Allow reminder sounds?',
+                                  message: mute
+                                      ? 'The bottle will stay muted until you turn sound back on. Reminder lights still work.'
+                                      : 'The bottle will use the alert sound selected in Settings. If that sound is Off, it will remain silent.',
+                                  confirmLabel: mute ? 'Mute sound' : 'Unmute',
+                                );
+                                if (confirmed &&
+                                    mounted &&
+                                    identical(peer, c.connected) &&
+                                    !c.stale &&
+                                    !c.busy) {
+                                  await _run(
+                                    () => c.saveSettings({'dnd': mute}),
+                                  );
+                                }
+                              },
+                      ),
+                  ],
+                ),
+              ],
             ),
-            const SizedBox(height: 14),
-            Text(
-              c.stale
-                  ? 'Updates delayed · values may be out of date'
-                  : s != null
-                  ? 'Live from your bottle · estimated from weight changes'
-                  : 'Your bottle keeps the daily total.',
-              style: const TextStyle(color: Color(0xffd4f7f0)),
-            ),
-          ],
-        ),
-      ),
-      LayoutBuilder(
-        builder: (context, constraints) {
-          final width = constraints.maxWidth >= 620
-              ? (constraints.maxWidth - 16) / 2
-              : constraints.maxWidth;
-          return Wrap(
-            spacing: 16,
-            runSpacing: 0,
+          ),
+          if (progress.deviceId == null)
+            WeekPanel(progress: progress, controller: c),
+        ],
+      ],
+      if ((s == null || c.stale) && progress.deviceId != null)
+        WeekPanel(progress: progress, controller: c),
+      if (s == null) ...[
+        InfoCard(
+          title: 'First connection',
+          icon: Icons.checklist_rounded,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(
-                width: width,
-                child: InfoCard(
-                  title: 'Bottle status',
-                  icon: Icons.sensors,
-                  child: Text(
-                    s == null
-                        ? 'Waiting for connection'
-                        : _stateLabel(s.text('state')),
+              const Text(
+                'Waiting for app connection',
+                style: TextStyle(fontWeight: FontWeight.w600),
+              ),
+              const SizedBox(height: 8),
+              for (final step in [
+                'Choose your bottle from nearby devices.',
+                'Sync the clock. Tare the empty base, then calibrate with a known weight.',
+                'Select your phone for reminders.',
+              ])
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 6),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Icon(
+                        Icons.radio_button_unchecked,
+                        size: 18,
+                        color: Theme.of(context).colorScheme.primary,
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(child: Text(step)),
+                    ],
                   ),
                 ),
-              ),
-              SizedBox(
-                width: width,
-                child: InfoCard(
-                  title: 'Next check',
-                  icon: Icons.schedule,
-                  child: Text(_nextCheckLabel(c, s)),
-                ),
-              ),
             ],
-          );
-        },
-      ),
-      InfoCard(
-        title: 'Live scale',
-        icon: Icons.scale_outlined,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              s?.number('weight_g') == null
-                  ? '—'
-                  : '${s!.number('weight_g')!.toStringAsFixed(1)} g',
-              style: Theme.of(context).textTheme.headlineMedium,
-            ),
-            Text('Scale: ${_scaleLabel(s?.text('scale_state') ?? 'offline')}'),
-            if (s != null && s.text('scale_state') != 'ready')
-              TextButton(
-                onPressed: () => setState(() => _page = 1),
-                child: const Text('Open scale setup'),
-              ),
-          ],
+          ),
         ),
-      ),
+      ],
       InfoCard(
-        title: 'At a glance',
+        title: 'Phone presence',
+        icon: Icons.phonelink_ring_outlined,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            if (s != null) ...[
-              Text(
-                'Clock: ${s.flag('clock_valid') ? 'ready' : 'needs sync'} · ${_sourceLabel(s.text('time_source'))}',
-              ),
-              const SizedBox(height: 8),
-              Text('Internet time: ${s.text('wifi_state')}'),
-              const SizedBox(height: 8),
-            ],
-            const Text(
-              'Presence is always on · alerts require fresh selected-phone Classic reachability, not an app connection.',
-            ),
-            const SizedBox(height: 8),
             Text(presenceLabel(c)),
+            const SizedBox(height: 10),
+            const Text(
+              'Presence is always on. The bottle checks the selected phone before each alert.',
+            ),
             TextButton(
-              onPressed: () => setState(() => _page = 1),
+              onPressed: () => _go(1, section: 3),
               child: const Text('Review setup'),
             ),
           ],
         ),
       ),
+      if (c.isConnected) _connectionCard(),
     ];
   }
 
   List<Widget> _setup() {
     final s = c.snapshot;
+    final ready = [
+      s != null && bottleDay(s) != null,
+      s?.text('scale_state') == 'ready',
+      s?.settings['start_min'] is int &&
+          s?.settings['end_min'] is int &&
+          s?.settings['interval_min'] is int &&
+          s?.settings['start_min'] != s?.settings['end_min'],
+      isClassicAddress(s?.data['phone_mac']),
+    ];
     return [
+      Padding(
+        padding: const EdgeInsets.only(bottom: 14),
+        child: LayoutBuilder(
+          builder: (context, box) {
+            final large = MediaQuery.textScalerOf(context).scale(14) > 20;
+            final columns = large && box.maxWidth < 370
+                ? 1
+                : box.maxWidth >= 540 && !large
+                ? 4
+                : 2;
+            return Wrap(
+              spacing: 8,
+              runSpacing: 6,
+              children: [
+                for (var i = 0; i < 4; i++)
+                  SizedBox(
+                    width: (box.maxWidth - 8 * (columns - 1)) / columns,
+                    child: OutlinedButton.icon(
+                      style: OutlinedButton.styleFrom(
+                        backgroundColor: ready[i] && !c.stale
+                            ? Theme.of(context).colorScheme.secondaryContainer
+                            : Theme.of(context).colorScheme.surface,
+                        padding: const EdgeInsets.symmetric(horizontal: 8),
+                        alignment: Alignment.centerLeft,
+                        side: BorderSide.none,
+                      ),
+                      icon: Icon(
+                        ready[i] && !c.stale
+                            ? Icons.check_circle_rounded
+                            : Icons.circle_outlined,
+                        size: 19,
+                        semanticLabel: c.stale
+                            ? 'Status delayed'
+                            : ready[i]
+                            ? 'Configured'
+                            : 'Needs setup',
+                      ),
+                      label: Text(['Clock', 'Scale', 'Schedule', 'Phone'][i]),
+                      onPressed: () => _go(1, section: i),
+                    ),
+                  ),
+              ],
+            );
+          },
+        ),
+      ),
       InfoCard(
+        key: sections[0],
         title: '1  Set your local time',
         icon: Icons.schedule,
         child: TimeSetup(controller: c),
       ),
       InfoCard(
-        title: '2  Make the scale yours',
+        key: sections[1],
+        title: '2  Check and calibrate the scale',
         icon: Icons.scale_outlined,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text('Scale: ${_scaleLabel(s?.text('scale_state') ?? 'offline')}'),
+            if (s?.text('scale_state') == 'ready') ScaleCheck(controller: c),
             const SizedBox(height: 8),
             const Text(
               'First remove the bottle and everything on the base. Tare only the empty base. Then place a known reference weight to calibrate—not an unknown bottle weight.',
@@ -516,23 +772,25 @@ class _BottlePageState extends State<BottlePage> with WidgetsBindingObserver {
         ),
       ),
       InfoCard(
-        title: '3  Choose your reminder rhythm',
+        key: sections[2],
+        title: '3  Schedule reminders',
         icon: Icons.notifications_active_outlined,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             const Text(
-              'Firmware defaults are 10:00–23:00, every 30 minutes. The values below are read from your bottle. Outside the window, it stays quiet.',
+              'Choose when the bottle should remind you. Equal start and end times disable reminders.',
             ),
             const SizedBox(height: 16),
             if (s != null)
-              SettingsEditor(controller: c, scheduleOnly: true)
+              SettingsEditor(key: _schedule, controller: c, scheduleOnly: true)
             else
               const Text('Connect to load your active window.'),
           ],
         ),
       ),
       InfoCard(
+        key: sections[3],
         title: '4  Select your Classic phone',
         icon: Icons.phonelink_ring_outlined,
         child: PhoneSetup(controller: c),
@@ -713,7 +971,7 @@ class InfoCard extends StatelessWidget {
   Widget build(BuildContext context) => Card(
     margin: const EdgeInsets.only(bottom: 16),
     child: Padding(
-      padding: const EdgeInsets.all(22),
+      padding: const EdgeInsets.all(18),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -781,7 +1039,7 @@ class _CalibrationDialogState extends State<CalibrationDialog> {
                 labelText: 'Reference weight (g)',
               ),
               validator: (value) {
-                final n = double.tryParse(value ?? '');
+                final n = double.tryParse((value ?? '').replaceAll(',', '.'));
                 return n == null || !n.isFinite || n <= 0
                     ? 'Enter a positive weight.'
                     : null;
@@ -817,7 +1075,9 @@ class _CalibrationDialogState extends State<CalibrationDialog> {
                 if (!_form.currentState!.validate()) return;
                 setState(() => _saving = true);
                 try {
-                  await widget.controller.calibrate(double.parse(_grams.text));
+                  await widget.controller.calibrate(
+                    double.parse(_grams.text.replaceAll(',', '.')),
+                  );
                   if (context.mounted) Navigator.pop(context);
                 } catch (_) {
                   if (mounted) setState(() => _saving = false);
@@ -829,7 +1089,6 @@ class _CalibrationDialogState extends State<CalibrationDialog> {
   );
 }
 
-String _number(num? value) => value == null ? '—' : value.toStringAsFixed(0);
 String _sourceLabel(String source) => switch (source) {
   'ntp' => 'internet (NTP)',
   'app' => 'app clock fallback',
@@ -842,6 +1101,7 @@ String _scaleLabel(String state) => switch (state) {
   'need_cal' => 'Calibrate with a known weight',
   'fault' => 'Sensor fault — check base / wiring',
   'no_data' => 'Waiting for sensor',
+  'measuring' => 'Measurement in progress',
   _ => state,
 };
 String _stateLabel(String state) => switch (state) {
@@ -864,10 +1124,11 @@ String _nextCheckLabel(BottleBleController c, BottleStatus? s) {
   final countdown = seconds == null
       ? null
       : 'In ${(seconds / 60).ceil().clamp(0, 9999)} min';
+  if (!s.flag('clock_valid')) return 'Sync clock';
   if (!isClassicAddress(s.data['phone_mac'])) {
     return countdown == null
         ? 'Select a Classic phone in Setup'
-        : '$countdown · select a Classic phone in Setup';
+        : '$countdown · no phone';
   }
   if (!s.flag('active')) {
     return countdown == null
@@ -876,7 +1137,7 @@ String _nextCheckLabel(BottleBleController c, BottleStatus? s) {
   }
   if (countdown == null) return 'Waiting for device';
   if (c.presenceState == 'not_configured') {
-    return '$countdown · select a Classic phone in Setup';
+    return '$countdown · no phone';
   }
   return countdown;
 }
@@ -929,7 +1190,7 @@ class _TimeSetupState extends State<TimeSetup> {
         ),
         const SizedBox(height: 12),
         const Text(
-          'Choose internet time via a saved 2.4 GHz Wi-Fi network, or use this app’s clock as an explicitly labelled fallback. The bottle uses a fixed UTC offset; update it when daylight saving changes.',
+          'Use your phone clock for a quick sync or save 2.4 GHz Wi-Fi for automatic internet time. Update the fixed offset when daylight saving changes.',
         ),
         const SizedBox(height: 16),
         DropdownButtonFormField<int>(

@@ -84,6 +84,7 @@ class BottleBleController extends ChangeNotifier {
     _subscriptions.add(
       _transport.discoveries.listen(
         (found) {
+          if (!scanning || connecting || isConnected) return;
           devices
             ..clear()
             ..addAll(found);
@@ -132,6 +133,7 @@ class BottleBleController extends ChangeNotifier {
   DateTime? _manualProbeAt;
   String get presenceState {
     if (!isConnected || snapshot == null) return 'unknown';
+    if (stale) return 'unknown';
     if (_presenceOverride == 'present' &&
         _manualProbeAt != null &&
         DateTime.now().difference(_manualProbeAt!) >=
@@ -139,7 +141,6 @@ class BottleBleController extends ChangeNotifier {
       return 'unknown';
     }
     if (_presenceOverride != null) return _presenceOverride!;
-    if (stale) return 'unknown';
     // Never interpret legacy BLE peer/link status as Classic presence.
     if (snapshot!.text('presence_method') != 'classic_remote_name') {
       return 'unknown';
@@ -180,6 +181,7 @@ class BottleBleController extends ChangeNotifier {
   BottleStatus? snapshot;
   ScannedBottle? connected;
   ScannedBottle? remembered;
+  int _scanEpoch = 0;
   bool scanning = false;
   bool connecting = false;
   bool nvsLoading = false;
@@ -269,32 +271,43 @@ class BottleBleController extends ChangeNotifier {
 
   Future<void> startScan() async {
     if (scanning || connecting || isConnected || _disposed) return;
+    final scan = ++_scanEpoch;
     scanning = true;
+    notice = null;
     devices.clear();
     clearBanner();
     _notify();
     try {
       await _transport.scan();
-      if (devices.isEmpty && !_disposed) {
+      if (scan == _scanEpoch &&
+          devices.isEmpty &&
+          !_disposed &&
+          bannerError == null) {
         notice =
             'No bottles found. Power your bottle, move closer, and try again.';
       }
     } catch (_) {
+      if (scan != _scanEpoch) return;
       reportError(
         'Could not scan. Turn Bluetooth on and allow Bluetooth access, then retry.',
       );
     } finally {
-      scanning = false;
-      _notify();
+      if (scan == _scanEpoch) {
+        scanning = false;
+        _notify();
+      }
     }
   }
 
   Future<void> stopScan() async {
+    final scan = ++_scanEpoch;
     try {
       await _transport.stopScan();
     } catch (_) {}
-    scanning = false;
-    _notify();
+    if (scan == _scanEpoch) {
+      scanning = false;
+      _notify();
+    }
   }
 
   Future<void> setRememberConnection(bool value) async {
@@ -791,7 +804,9 @@ class BottleBleController extends ChangeNotifier {
   Future<void> selectPhoneManually(String rawAddress) async {
     final address = rawAddress.trim().replaceAll('-', ':').toUpperCase();
     if (!isClassicAddress(address) || busy || !isConnected || wifiTimeBusy) {
-      return _reject('Enter a valid Classic Bluetooth address (AA:BB:CC:DD:EE:FF), connect and wait for other operations.');
+      return _reject(
+        'Enter a valid Classic Bluetooth address (AA:BB:CC:DD:EE:FF), connect and wait for other operations.',
+      );
     }
     final generation = _generation;
     _presenceOverride = 'checking';
@@ -803,10 +818,14 @@ class BottleBleController extends ChangeNotifier {
         'name': 'My phone',
         'discovery_source': 'manual',
       });
-      if (_disposed || generation != _generation || !isConnected ||
+      if (_disposed ||
+          generation != _generation ||
+          !isConnected ||
           snapshot?.text('phone_mac') != address ||
           snapshot?.text('presence_method') != 'classic_remote_name') {
-        throw const BottleCommandException('Save unconfirmed. Reconnect and check the selected phone.');
+        throw const BottleCommandException(
+          'Save unconfirmed. Reconnect and check the selected phone.',
+        );
       }
       _presenceOverride = null;
       notice = 'The bottle verified your phone and saved its address.';
@@ -895,9 +914,29 @@ class BottleBleController extends ChangeNotifier {
   ]) async {
     notice = null;
     bannerError = null;
+    final session = _generation;
     await sendCommand(command, fields);
+    if (session != _generation || !isConnected) {
+      throw const BottleCommandException(
+        'Connection changed before verification.',
+      );
+    }
     // ACK means handled, not NTP success. Read actual values before announcing.
     await refreshStatus();
+    if (session != _generation || !isConnected) {
+      throw const BottleCommandException(
+        'Connection changed during verification.',
+      );
+    }
+    if (command == 'settings') {
+      final actual = snapshot?.settings;
+      if (actual == null ||
+          fields.entries.any((e) => actual[e.key] != e.value)) {
+        return _reject(
+          'The bottle reported different settings. Your changes are unconfirmed. Review and retry.',
+        );
+      }
+    }
     notice = command.startsWith('wifi.')
         ? 'Request accepted. Internet time is confirmed only when Wi-Fi shows synced.'
         : 'Bottle acknowledged. Showing current device values.';

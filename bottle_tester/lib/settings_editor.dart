@@ -13,10 +13,10 @@ class SettingsEditor extends StatefulWidget {
   final BottleBleController controller;
   final bool scheduleOnly;
   @override
-  State<SettingsEditor> createState() => _SettingsEditorState();
+  State<SettingsEditor> createState() => SettingsEditorState();
 }
 
-class _SettingsEditorState extends State<SettingsEditor> {
+class SettingsEditorState extends State<SettingsEditor> {
   final _form = GlobalKey<FormState>();
   final Map<String, TextEditingController> _fields = {};
   final Set<String> _dirty = {};
@@ -24,24 +24,41 @@ class _SettingsEditorState extends State<SettingsEditor> {
   bool? _dnd;
   int? _beep;
   bool _saving = false;
+  bool get hasDraft => _dirty.isNotEmpty && !_saving;
+
+  Future<void> _pickTime(String key) async {
+    final value = _parse(key);
+    final time = await showTimePicker(
+      context: context,
+      initialTime: value == null
+          ? TimeOfDay.now()
+          : TimeOfDay(hour: value ~/ 60, minute: value % 60),
+      helpText: key == 'start_min' ? 'Start reminders' : 'End reminders',
+    );
+    if (!mounted || time == null) return;
+    _fields[key]!.text =
+        '${time.hour.toString().padLeft(2, '0')}:${time.minute.toString().padLeft(2, '0')}';
+    _changed(key);
+  }
+
   static const _labels = {
-    'start_min': 'Active from (HH:mm)',
-    'end_min': 'Active until (HH:mm)',
-    'interval_min': 'Reminder interval (minutes)',
-    'missing_sec': 'Bottle-away timeout (seconds)',
+    'start_min': 'Active from',
+    'end_min': 'Active until',
+    'interval_min': 'Reminder interval',
+    'missing_sec': 'Bottle away',
     'beep_delay_sec': 'Beep delay (seconds)',
-    'drink_grams': 'Minimum sip (grams ≈ ml)',
-    'settle_ms': 'Scale settling time (milliseconds)',
+    'drink_grams': 'Minimum sip',
+    'settle_ms': 'Settling time',
     'reminder_color': 'Sip reminder color (#RRGGBB)',
     'missing_color': 'Missing bottle color (#RRGGBB)',
   };
   static const _helpers = {
     'start_min': '24-hour local time',
-    'end_min': 'May cross midnight; equal times disable alerts',
+    'end_min': 'May cross midnight',
     'interval_min': '1–240 minutes',
     'missing_sec': '10–3600 seconds away before alert',
     'beep_delay_sec': '0–30 seconds after the light',
-    'drink_grams': '5–500 grams; smaller changes are ignored',
+    'drink_grams': '5–500 grams. Small sips accumulate.',
     'settle_ms': '500–5000 ms; wait for a stable measurement',
     'reminder_color': '000000 turns the reminder light off',
     'missing_color': 'Independent of the sip reminder light',
@@ -131,10 +148,30 @@ class _SettingsEditorState extends State<SettingsEditor> {
     return BottleProtocol.validateSettings({key: value});
   }
 
-  void _changed(String key) => setState(() => _dirty.add(key));
+  void _changed(String key) => setState(() {
+    final value = key == 'dnd'
+        ? _dnd
+        : key == 'beep_type'
+        ? _beep
+        : _parse(key);
+    if (value != null && value == widget.controller.snapshot?.settings[key]) {
+      _dirty.remove(key);
+      if (_dirty.isEmpty &&
+          !mapEquals(_source, widget.controller.snapshot?.settings)) {
+        _load();
+      }
+    } else {
+      _dirty.add(key);
+    }
+  });
 
   Future<void> _save() async {
-    if (!_form.currentState!.validate()) return;
+    FocusScope.of(context).unfocus();
+    final invalid = _form.currentState!.validateGranularly();
+    if (invalid.isNotEmpty) {
+      Scrollable.ensureVisible(invalid.first.context, alignment: .25);
+      return;
+    }
     final fields = <String, dynamic>{};
     for (final key in _dirty) {
       fields[key] = key == 'dnd'
@@ -147,6 +184,13 @@ class _SettingsEditorState extends State<SettingsEditor> {
     try {
       await widget.controller.saveSettings(fields);
       if (!mounted) return;
+      if (!widget.scheduleOnly) {
+        ScaffoldMessenger.of(context)
+          ..hideCurrentSnackBar()
+          ..showSnackBar(
+            const SnackBar(content: Text('Saved and verified on your bottle.')),
+          );
+      }
       setState(() {
         _dirty.clear();
         _load();
@@ -165,6 +209,34 @@ class _SettingsEditorState extends State<SettingsEditor> {
     final keys = widget.scheduleOnly
         ? ['start_min', 'end_min', 'interval_min']
         : _labels.keys.toList();
+    final start = _parse('start_min');
+    final end = _parse('end_min');
+    final actions = Wrap(
+      spacing: 10,
+      runSpacing: 10,
+      children: [
+        FilledButton(
+          onPressed: enabled && _dirty.isNotEmpty ? _save : null,
+          child: Text(
+            _saving
+                ? 'Saving…'
+                : widget.scheduleOnly
+                ? 'Save reminder rhythm'
+                : 'Save settings',
+          ),
+        ),
+        if (_dirty.isNotEmpty)
+          TextButton(
+            onPressed: !enabled
+                ? null
+                : () => setState(() {
+                    _dirty.clear();
+                    _load();
+                  }),
+            child: const Text('Discard edits'),
+          ),
+      ],
+    );
     final content = Form(
       key: _form,
       child: Column(
@@ -181,22 +253,49 @@ class _SettingsEditorState extends State<SettingsEditor> {
               fontWeight: FontWeight.w600,
             ),
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: 18),
+          if (!widget.scheduleOnly)
+            Text('Schedule', style: Theme.of(context).textTheme.titleMedium),
+          if (start != null && end != null && start >= end)
+            Text(
+              start == end
+                  ? 'Same times disable reminders.'
+                  : 'Reminders continue after midnight.',
+              style: TextStyle(color: Theme.of(context).colorScheme.primary),
+            ),
+          const SizedBox(height: 14),
           LayoutBuilder(
             builder: (context, constraints) {
-              final width = constraints.maxWidth >= 600
-                  ? (constraints.maxWidth - 18) / 2
-                  : constraints.maxWidth;
+              final double width = constraints.maxWidth;
+              final split =
+                  width >= 308 &&
+                  MediaQuery.textScalerOf(context).scale(14) <= 16;
               return Wrap(
                 spacing: 18,
                 runSpacing: 20,
                 children: [
                   for (final key in keys)
                     SizedBox(
-                      width: width,
+                      width: split && (key == 'start_min' || key == 'end_min')
+                          ? (width - 18) / 2
+                          : width,
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
+                          if (key == 'missing_sec' ||
+                              key == 'drink_grams' ||
+                              key == 'reminder_color')
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 16),
+                              child: Text(
+                                switch (key) {
+                                  'missing_sec' => 'Alert timing',
+                                  'drink_grams' => 'Weighing',
+                                  _ => 'Light colours',
+                                },
+                                style: Theme.of(context).textTheme.titleMedium,
+                              ),
+                            ),
                           TextFormField(
                             key: ValueKey('setting-$key'),
                             controller: _fields[key],
@@ -209,6 +308,17 @@ class _SettingsEditorState extends State<SettingsEditor> {
                                 : TextInputType.number,
                             decoration: InputDecoration(
                               labelText: _labels[key],
+                              suffixIcon: key == 'start_min' || key == 'end_min'
+                                  ? IconButton(
+                                      tooltip: key == 'start_min'
+                                          ? 'Pick start time'
+                                          : 'Pick end time',
+                                      onPressed: enabled
+                                          ? () => _pickTime(key)
+                                          : null,
+                                      icon: const Icon(Icons.schedule_rounded),
+                                    )
+                                  : null,
                               helperText: _source[key] == null
                                   ? 'Not reported by device; no value assumed'
                                   : _helpers[key],
@@ -218,6 +328,31 @@ class _SettingsEditorState extends State<SettingsEditor> {
                             onChanged: (_) => _changed(key),
                             validator: (_) => _validate(key),
                           ),
+                          if (key == 'interval_min')
+                            Wrap(
+                              spacing: 6,
+                              children: [
+                                for (final minutes in [15, 30, 45, 60])
+                                  ChoiceChip(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 3,
+                                    ),
+                                    labelPadding: const EdgeInsets.symmetric(
+                                      horizontal: 5,
+                                    ),
+                                    label: Text('$minutes min'),
+                                    showCheckmark: false,
+                                    selected: _parse(key) == minutes,
+                                    onSelected: !enabled
+                                        ? null
+                                        : (_) {
+                                            _fields[key]!.text = minutes
+                                                .toString();
+                                            _changed(key);
+                                          },
+                                  ),
+                              ],
+                            ),
                           if (key.endsWith('_color')) ...[
                             const SizedBox(height: 10),
                             Wrap(
@@ -294,44 +429,55 @@ class _SettingsEditorState extends State<SettingsEditor> {
                     },
             ),
             const SizedBox(height: 8),
-            const Text(
-              'Always-on presence information and timezone are in Setup. The legacy “color” NVS field is shown in Advanced; reminder and missing-bottle colors are independently controlled here.',
-            ),
+            const Text('Change your time zone or select a phone in Setup.'),
           ],
-          const SizedBox(height: 20),
-          Wrap(
-            spacing: 10,
-            runSpacing: 10,
-            children: [
-              FilledButton(
-                onPressed: enabled && _dirty.isNotEmpty ? _save : null,
-                child: Text(
-                  _saving
-                      ? 'Saving…'
-                      : widget.scheduleOnly
-                      ? 'Save reminder rhythm'
-                      : 'Save settings',
-                ),
-              ),
-              if (_dirty.isNotEmpty)
-                TextButton(
-                  onPressed: !enabled
-                      ? null
-                      : () => setState(() {
-                          _dirty.clear();
-                          _load();
-                        }),
-                  child: const Text('Discard edits'),
-                ),
-            ],
-          ),
+          if (widget.scheduleOnly) ...[const SizedBox(height: 16), actions],
         ],
       ),
     );
     if (widget.scheduleOnly) return content;
-    return Card(
-      margin: const EdgeInsets.only(bottom: 16),
-      child: Padding(padding: const EdgeInsets.all(22), child: content),
+    final theme = Theme.of(context);
+    return Column(
+      children: [
+        Expanded(
+          child: SingleChildScrollView(
+            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+            padding: const EdgeInsets.all(16),
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 700),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Text('Settings', style: theme.textTheme.headlineLarge),
+                    const SizedBox(height: 16),
+                    Card(
+                      child: Padding(
+                        padding: const EdgeInsets.all(18),
+                        child: content,
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+        if (_dirty.isNotEmpty)
+          ConstrainedBox(
+            constraints: BoxConstraints(
+              maxHeight: MediaQuery.sizeOf(context).height * .21,
+            ),
+            child: SingleChildScrollView(
+              primary: false,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+                child: actions,
+              ),
+            ),
+          ),
+      ],
     );
   }
 }

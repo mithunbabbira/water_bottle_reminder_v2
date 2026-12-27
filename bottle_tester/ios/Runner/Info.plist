@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Bottle Tester</string>
+	<string>Bottle</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -15,7 +15,7 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>bottle_tester</string>
+	<string>Bottle</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -48,9 +48,9 @@
 		</dict>
 	</dict>
 	<key>NSBluetoothAlwaysUsageDescription</key>
-	<string>Bottle Tester connects over Bluetooth to configure and observe the smart water bottle.</string>
+	<string>Bottle connects over Bluetooth to configure and observe the smart water bottle.</string>
 	<key>NSBluetoothPeripheralUsageDescription</key>
-	<string>Bottle Tester uses Bluetooth to talk to the smart water bottle.</string>
+	<string>Bottle uses Bluetooth to talk to the smart water bottle.</string>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
 	<key>UILaunchStoryboardName</key>
