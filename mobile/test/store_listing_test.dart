@@ -41,7 +41,8 @@ void main() {
     controller
       ..connected = device
       ..connectionLabel = 'Connected'
-      ..snapshot = snapshot;
+      ..snapshot = snapshot
+      ..lastStatusAt = DateTime.now();
     final store = MemoryStore();
     final prefs = AppPrefs(store)..load();
     await prefs.setGoal(goal);
@@ -102,11 +103,11 @@ void main() {
       matching: find.byType(Scrollable),
     );
     await tester.scrollUntilVisible(
-      find.text('Set empty bottle'),
+      find.text('Zero empty base'),
       400,
-      scrollable: settingsScroll,
+      scrollable: settingsScroll.first,
     );
-    expect(find.text('Set empty bottle'), findsOneWidget);
+    expect(find.text('Zero empty base'), findsOneWidget);
     expect(find.text('500 g'), findsWidgets);
     expect(find.text('Save this weight'), findsOneWidget);
     await _save(tester, 'phone_4.png');
@@ -116,9 +117,9 @@ void main() {
 Future<void> _save(WidgetTester tester, String name) async {
   final dir = Platform.environment['STORE_LISTING_DIR'];
   if (dir == null || dir.isEmpty) return;
-  final boundary =
-      tester.renderObject(find.byKey(const Key('store-frame')))
-          as RenderRepaintBoundary;
+  final boundary = tester.renderObject(
+    find.byKey(const Key('store-frame')),
+  ) as RenderRepaintBoundary;
   final image = await tester.runAsync(() => boundary.toImage(pixelRatio: 3));
   final bytes = await tester.runAsync(
     () => image!.toByteData(format: ui.ImageByteFormat.png),

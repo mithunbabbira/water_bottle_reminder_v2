@@ -46,9 +46,11 @@ Future<AppModel> connectedListingModel(DateTime now) async {
     (6, 14, 50, 450),
   ];
   for (final sip in sips) {
-    final day = DateTime(now.year, now.month, now.day).subtract(
-      Duration(days: sip.$1),
-    );
+    final day = DateTime(
+      now.year,
+      now.month,
+      now.day,
+    ).subtract(Duration(days: sip.$1));
     await log.add(
       DrinkRecord(
         at: DateTime(day.year, day.month, day.day, sip.$2, sip.$3),
@@ -129,6 +131,7 @@ class ScriptedListingTransport implements BottleTransport {
         'active': true,
         'state': 'idle',
         'scale_state': 'ready',
+        'weight_g': 834.5,
         'today_ml': 1480,
         'last_drink_ml': 300,
         'next_check_sec': 1200,

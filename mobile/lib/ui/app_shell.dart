@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 
 import '../app_model.dart';
-import '../theme/hydrate_theme.dart';
 import 'connect_sheet.dart';
 import 'history_page.dart';
 import 'home_page.dart';
@@ -61,7 +60,9 @@ class _AppShellState extends State<AppShell> {
               children: [
                 if (model.bottle.bannerError != null)
                   MaterialBanner(
-                    backgroundColor: const Color(0xFFFFF1F2),
+                    backgroundColor: Theme.of(context)
+                        .colorScheme
+                        .errorContainer,
                     content: Text(model.bottle.bannerError!),
                     actions: [
                       TextButton(
@@ -72,7 +73,9 @@ class _AppShellState extends State<AppShell> {
                   ),
                 if (model.bottle.notice != null)
                   MaterialBanner(
-                    backgroundColor: const Color(0xFFECFDF5),
+                    backgroundColor: Theme.of(context)
+                        .colorScheme
+                        .secondaryContainer,
                     content: Text(model.bottle.notice!),
                     actions: [
                       TextButton(
@@ -82,20 +85,25 @@ class _AppShellState extends State<AppShell> {
                     ],
                   ),
                 if (model.bottle.busy)
-                  const LinearProgressIndicator(minHeight: 3, color: HydrateColors.primary),
+                  const LinearProgressIndicator(minHeight: 3),
                 Expanded(
-                  child: IndexedStack(
-                    index: _page,
-                    children: [
-                      HomePage(
-                        model: model,
-                        now: now,
-                        onFind: () => showConnectSheet(context, model),
-                        onSetup: () => setState(() => _page = 2),
+                  child: Center(
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 760),
+                      child: IndexedStack(
+                        index: _page,
+                        children: [
+                          HomePage(
+                            model: model,
+                            now: now,
+                            onFind: () => showConnectSheet(context, model),
+                            onSetup: () => setState(() => _page = 2),
+                          ),
+                          HistoryPage(model: model, now: now),
+                          SettingsPage(model: model, now: now),
+                        ],
                       ),
-                      HistoryPage(model: model, now: now),
-                      SettingsPage(model: model, now: now),
-                    ],
+                    ),
                   ),
                 ),
               ],
@@ -103,7 +111,10 @@ class _AppShellState extends State<AppShell> {
           ),
           bottomNavigationBar: NavigationBar(
             selectedIndex: _page,
-            onDestinationSelected: (value) => setState(() => _page = value),
+            onDestinationSelected: (value) {
+              FocusManager.instance.primaryFocus?.unfocus();
+              setState(() => _page = value);
+            },
             destinations: const [
               NavigationDestination(
                 icon: Icon(Icons.water_drop_outlined),

@@ -1,27 +1,20 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../logic/hydration.dart';
-import '../theme/hydrate_theme.dart';
-
 class SoftCard extends StatelessWidget {
-  const SoftCard({super.key, required this.child, this.padding = const EdgeInsets.all(18)});
+  const SoftCard({
+    super.key,
+    required this.child,
+    this.padding = const EdgeInsets.all(18),
+  });
 
   final Widget child;
   final EdgeInsets padding;
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: HydrateColors.surface,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(24),
-        side: const BorderSide(color: HydrateColors.border),
-      ),
+    return Card(
       clipBehavior: Clip.antiAlias,
-      child: Padding(
-        padding: padding,
-        child: child,
-      ),
+      child: Padding(padding: padding, child: child),
     );
   }
 }
@@ -61,7 +54,7 @@ class InfoHint extends StatelessWidget {
       visualDensity: VisualDensity.compact,
       padding: EdgeInsets.zero,
       constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
-      icon: const Icon(Icons.info_outline, size: 20, color: HydrateColors.textFaint),
+      icon: const Icon(Icons.info_outline, size: 20),
       onPressed: () {
         showDialog<void>(
           context: context,
@@ -79,110 +72,6 @@ class InfoHint extends StatelessWidget {
       },
     );
   }
-}
-
-class IntakeRing extends StatelessWidget {
-  const IntakeRing({super.key, required this.progress});
-
-  final DayProgress progress;
-
-  @override
-  Widget build(BuildContext context) {
-    final amount = progress.todayMl.isNaN ? '—' : _grouped(progress.todayMl.round());
-    return Semantics(
-      label:
-          'Today ${progress.todayMl.round()} millilitres of ${progress.goalMl}. ${progress.percent} percent.',
-      child: SizedBox(
-        width: 230,
-        height: 230,
-        child: CustomPaint(
-          painter: _RingPainter(progress.fraction),
-          child: Center(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  "TODAY'S WATER",
-                  style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                    color: HydrateColors.textFaint,
-                    letterSpacing: 1.1,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  amount,
-                  style: Theme.of(context).textTheme.headlineLarge?.copyWith(fontSize: 40),
-                ),
-                Text(
-                  'ml',
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: HydrateColors.textMuted,
-                  ),
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  'Goal ${_grouped(progress.goalMl)} ml · ${progress.percent}%',
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: HydrateColors.textMuted,
-                  ),
-                ),
-                Text(
-                  '${_grouped(progress.remainingMl)} ml to go',
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: HydrateColors.textFaint,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _RingPainter extends CustomPainter {
-  _RingPainter(this.fraction);
-  final double fraction;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final center = Offset(size.width / 2, size.height / 2);
-    final radius = size.width / 2 - 12;
-    final track = Paint()
-      ..color = HydrateColors.muted
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 14
-      ..strokeCap = StrokeCap.round;
-    final value = Paint()
-      ..color = HydrateColors.primary
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 14
-      ..strokeCap = StrokeCap.round;
-    canvas.drawCircle(center, radius, track);
-    final sweep = 6.28318530718 * fraction.clamp(0.0, 1.0);
-    canvas.drawArc(
-      Rect.fromCircle(center: center, radius: radius),
-      -1.57079632679,
-      sweep,
-      false,
-      value,
-    );
-  }
-
-  @override
-  bool shouldRepaint(_RingPainter oldDelegate) => oldDelegate.fraction != fraction;
-}
-
-String _grouped(int value) {
-  final text = value.abs().toString();
-  final buffer = StringBuffer();
-  for (var i = 0; i < text.length; i++) {
-    if (i > 0 && (text.length - i) % 3 == 0) buffer.write(',');
-    buffer.write(text[i]);
-  }
-  return value < 0 ? '-$buffer' : buffer.toString();
 }
 
 Future<bool> confirmAction(

@@ -32,6 +32,7 @@ class HydrateApp extends StatelessWidget {
       title: 'Smart Bottle',
       debugShowCheckedModeBanner: false,
       theme: hydrateTheme(),
+      darkTheme: hydrateTheme(Brightness.dark),
       home: AppShell(model: model),
     );
   }

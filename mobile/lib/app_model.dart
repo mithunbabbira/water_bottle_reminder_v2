@@ -29,6 +29,8 @@ class AppModel extends ChangeNotifier {
   final DateTime Function() _clock;
   final IntakeTracker tracker = IntakeTracker();
 
+  bool _remindersReady = false;
+  Future<void> _reminderQueue = Future.value();
   int? _appliedStart;
   int? _appliedEnd;
   int? _appliedInterval;
@@ -39,6 +41,7 @@ class AppModel extends ChangeNotifier {
     log.load();
     try {
       await reminders.init();
+      _remindersReady = true;
       await _syncReminders();
     } catch (_) {
       bottle.reportError('Drink reminders on this phone could not be set up.');
@@ -56,7 +59,9 @@ class AppModel extends ChangeNotifier {
       ].request();
       final allowed = statuses.values.every((status) => status.isGranted);
       if (!allowed) {
-        bottle.reportError('Allow Bluetooth so Smart Bottle can find your bottle.');
+        bottle.reportError(
+          'Allow Bluetooth so Smart Bottle can find your bottle.',
+        );
       }
       return allowed;
     } catch (_) {
@@ -67,13 +72,16 @@ class AppModel extends ChangeNotifier {
   Future<bool> prepareRadio() => _allowBluetooth();
 
   void _onPrefs() {
-    unawaited(_syncReminders());
+    if (_remindersReady) unawaited(_syncReminders());
     notifyListeners();
   }
 
   void _onBottle() {
     final settings = bottle.snapshot?.settings;
-    if (settings != null) {
+    if (settings != null &&
+        bottle.snapshot?.number('protocol') == 2 &&
+        bottle.snapshot?.data['ready'] != false &&
+        bottle.snapshot?.data['storage_fault'] != true) {
       final start = settings['start_min'];
       final end = settings['end_min'];
       final interval = settings['interval_min'];
@@ -87,7 +95,9 @@ class AppModel extends ChangeNotifier {
         }
       }
     }
-    final today = bottle.snapshot?.number('today_ml');
+    final today = bottle.snapshot?.number('protocol') == 2
+        ? bottle.snapshot?.number('today_ml')
+        : null;
     if (today != null) {
       final extra = tracker.deltaFromStatus(today.toDouble(), _clock());
       if (extra != null && extra > 0) {
@@ -112,7 +122,19 @@ class AppModel extends ChangeNotifier {
     }
   }
 
-  Future<void> _syncReminders() async {
+  // Loading preferences also fires _onPrefs. Wait until the platform service
+  // is ready, then serialize updates so a late schedule cannot undo a mute.
+  Future<void> _syncReminders() {
+    _reminderQueue = _reminderQueue.then((_) => _applyReminders()).catchError((
+      Object _,
+    ) {
+      _appliedNotify = null;
+      bottle.reportError('Drink reminders on this phone could not be updated.');
+    });
+    return _reminderQueue;
+  }
+
+  Future<void> _applyReminders() async {
     if (_appliedStart == prefs.startMin &&
         _appliedEnd == prefs.endMin &&
         _appliedInterval == prefs.intervalMin &&

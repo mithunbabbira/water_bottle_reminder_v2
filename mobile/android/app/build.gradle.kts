@@ -1,3 +1,5 @@
+import java.security.KeyStore
+import java.security.MessageDigest
 import java.util.Properties
 
 plugins {
@@ -6,14 +8,35 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
-// android/key.properties is gitignored. When it is missing, release builds
-// fall back to the debug key so a fresh checkout can still configure Gradle.
+// Use an external properties file or the existing, ignored android/key.properties.
+val keystorePropertiesFile = providers.gradleProperty("smartBottleSigningProperties")
+    .orNull?.let { rootProject.file(it) } ?: rootProject.file("key.properties")
 val keystoreProperties = Properties()
-val keystorePropertiesFile = rootProject.file("key.properties")
-val hasReleaseKeystore = keystorePropertiesFile.exists()
-if (hasReleaseKeystore) {
+if (keystorePropertiesFile.isFile) {
     keystorePropertiesFile.inputStream().use { keystoreProperties.load(it) }
 }
+val uploadStore = keystoreProperties.getProperty("storeFile")?.let { file(it) }
+val signingReady = uploadStore?.isFile == true &&
+    listOf("keyAlias", "keyPassword", "storePassword").all {
+        !keystoreProperties.getProperty(it).isNullOrBlank()
+    }
+
+// Fail before compiling a release if credentials are missing or belong to
+// another app. This is the public upload certificate, not the Play signing key.
+val verifyUploadKey = tasks.register("verifyUploadKey") {
+    doLast {
+        check(signingReady) { "Smart Bottle release requires the existing upload signing configuration." }
+        val valid = runCatching {
+            val store = KeyStore.getInstance(uploadStore!!, keystoreProperties.getProperty("storePassword").toCharArray())
+            val alias = keystoreProperties.getProperty("keyAlias")
+            val digest = MessageDigest.getInstance("SHA-256").digest(store.getCertificate(alias).encoded)
+            store.isKeyEntry(alias) && digest.joinToString("") { "%02X".format(it) } ==
+                "0625D315AB2AC1599DE90AD4816AECDAE6A8F42C42F7FE7208275B8CD7C42953"
+        }.getOrDefault(false)
+        check(valid) { "Could not verify the Smart Bottle upload certificate." }
+    }
+}
+tasks.matching { it.name == "preReleaseBuild" }.configureEach { dependsOn(verifyUploadKey) }
 
 android {
     namespace = "com.mithunbabbira.smartbottle"
@@ -36,26 +59,17 @@ android {
     }
 
     signingConfigs {
-        if (hasReleaseKeystore) {
-            create("release") {
-                keyAlias = keystoreProperties.getProperty("keyAlias")
-                keyPassword = keystoreProperties.getProperty("keyPassword")
-                storePassword = keystoreProperties.getProperty("storePassword")
-                val storePath = keystoreProperties.getProperty("storeFile")
-                if (storePath != null) {
-                    storeFile = file(storePath)
-                }
-            }
+        create("release") {
+            storeFile = uploadStore
+            keyAlias = keystoreProperties.getProperty("keyAlias")
+            keyPassword = keystoreProperties.getProperty("keyPassword")
+            storePassword = keystoreProperties.getProperty("storePassword")
         }
     }
 
     buildTypes {
         release {
-            signingConfig = if (hasReleaseKeystore) {
-                signingConfigs.getByName("release")
-            } else {
-                signingConfigs.getByName("debug")
-            }
+            signingConfig = signingConfigs.getByName("release")
         }
     }
 }

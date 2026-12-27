@@ -4,7 +4,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../app_model.dart';
 import '../logic/hydration.dart';
-import '../theme/hydrate_theme.dart';
 import 'widgets.dart';
 
 class AdvancedPage extends StatelessWidget {
@@ -51,22 +50,27 @@ class AdvancedPage extends StatelessWidget {
                     _row('Presence', status?.text('presence_state') ?? '—'),
                     _row(
                       'Updates',
-                      bottle.stale ? 'Delayed' : bottle.isConnected ? 'Live' : '—',
+                      bottle.stale
+                          ? 'Delayed'
+                          : bottle.isConnected
+                          ? 'Live'
+                          : '—',
                     ),
                   ],
                 ),
               ),
               const SizedBox(height: 12),
               const Text(
-                'Closing or leaving this app can pause the bottle’s own light and beep. Phone notifications are separate and still need to be allowed.',
-                style: TextStyle(color: HydrateColors.textMuted),
+                'The bottle checks for the selected phone over Bluetooth before a reminder. Phone notifications have a separate schedule and permission.',
               ),
               const SizedBox(height: 16),
               OutlinedButton(
                 onPressed: bottle.isConnected && !bottle.busy
                     ? () => unawaited(bottle.refreshNvs())
                     : null,
-                child: Text(bottle.nvsLoading ? 'Reading…' : 'Read saved setup'),
+                child: Text(
+                  bottle.nvsLoading ? 'Reading…' : 'Read saved setup',
+                ),
               ),
               const SizedBox(height: 12),
               if (bottle.nvsEntries.isNotEmpty)
@@ -77,7 +81,9 @@ class AdvancedPage extends StatelessWidget {
                       for (final entry in bottle.nvsEntries.values)
                         Padding(
                           padding: const EdgeInsets.symmetric(vertical: 4),
-                          child: Text('${entry.key}: ${entry.displayValue} · ${entry.classification}'),
+                          child: Text(
+                            '${entry.key}: ${entry.displayValue} · ${entry.classification}',
+                          ),
                         ),
                     ],
                   ),
@@ -94,7 +100,7 @@ class AdvancedPage extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 5),
       child: Row(
         children: [
-          Expanded(child: Text(label, style: const TextStyle(color: HydrateColors.textMuted))),
+          Expanded(child: Text(label)),
           Flexible(child: Text(value, textAlign: TextAlign.end)),
         ],
       ),

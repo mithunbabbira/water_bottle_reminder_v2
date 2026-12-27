@@ -30,7 +30,8 @@ class _Request {
 
   void maybeComplete() {
     if (done.isCompleted) return;
-    final ready = acknowledged &&
+    final ready =
+        acknowledged &&
         (command != 'status' || receivedStatus) &&
         (command != 'nvs' || nvsEnded) &&
         (command != 'wifi.scan' || wifiScanReceived) &&
@@ -118,6 +119,7 @@ class BottleController extends ChangeNotifier {
   bool _suppressDisconnect = false;
   bool rememberConnection = true;
   int _generation = 0;
+  int _scanGeneration = 0;
   int _nextId = 1;
   int _pending = 0;
   int _reconnects = 0;
@@ -127,13 +129,15 @@ class BottleController extends ChangeNotifier {
   bool get stale =>
       isConnected &&
       (lastStatusAt == null ||
-          DateTime.now().difference(lastStatusAt!) > const Duration(seconds: 6));
+          DateTime.now().difference(lastStatusAt!) >
+              const Duration(seconds: 6));
 
   Future<void> initialize() async {
     if (_initialized || _disposed) return;
     _initialized = true;
     _decoder.reset();
     _discoveries = _transport.discoveries.listen((found) {
+      if (_disposed || !scanning) return;
       devices
         ..clear()
         ..addAll(found);
@@ -185,6 +189,7 @@ class BottleController extends ChangeNotifier {
 
   Future<void> startScan() async {
     if (scanning || connecting || isConnected || _disposed) return;
+    final scan = ++_scanGeneration;
     scanning = true;
     devices.clear();
     bannerError = null;
@@ -192,23 +197,28 @@ class BottleController extends ChangeNotifier {
     notifyListeners();
     try {
       await _transport.scan();
-      if (devices.isEmpty && !_disposed) {
+      if (devices.isEmpty && !_disposed && scan == _scanGeneration) {
         notice = 'No bottle found. Power it on, move closer, and try again.';
       }
     } catch (_) {
+      if (_disposed || scan != _scanGeneration) return;
       reportError(
         'Could not look for a bottle. Turn Bluetooth on and allow access, then try again.',
       );
     } finally {
-      scanning = false;
-      notifyListeners();
+      if (!_disposed && scan == _scanGeneration) {
+        scanning = false;
+        notifyListeners();
+      }
     }
   }
 
   Future<void> stopScan() async {
+    final scan = ++_scanGeneration;
     try {
       await _transport.stopScan();
     } catch (_) {}
+    if (_disposed || scan != _scanGeneration) return;
     scanning = false;
     notifyListeners();
   }
@@ -252,7 +262,9 @@ class BottleController extends ChangeNotifier {
         try {
           await _store.save(device);
         } catch (_) {
-          reportError('Connected, but this phone could not remember the bottle.');
+          reportError(
+            'Connected, but this phone could not remember the bottle.',
+          );
         }
       }
       _startPoll();
@@ -261,9 +273,7 @@ class BottleController extends ChangeNotifier {
         await _cleanup();
         connectionLabel = 'Connection failed';
         reportError(
-          error is BottleCommandException
-              ? error.message
-              : 'Could not connect. Check that the bottle is on and Bluetooth is allowed.',
+          error is BottleCommandException ? error.message : 'Could not connect. Check that the bottle is on and Bluetooth is allowed.',
         );
         if (reconnect && !_manualDisconnect) _scheduleReconnect(device);
       }
@@ -334,7 +344,9 @@ class BottleController extends ChangeNotifier {
     connecting = false;
     await _cleanup();
     connectionLabel = 'Not connected';
-    reportError('Connection lost. Live numbers will return when the bottle is back.');
+    reportError(
+      'Connection lost. Live numbers will return when the bottle is back.',
+    );
     if (last != null && rememberConnection && remembered?.id == last.id) {
       notice = 'Trying your saved bottle again.';
       _scheduleReconnect(last);
@@ -344,7 +356,8 @@ class BottleController extends ChangeNotifier {
 
   void _scheduleReconnect(ScannedBottle device) {
     if (_reconnects >= maxReconnects || _manualDisconnect || _disposed) {
-      notice = 'Could not reconnect. Tap Find my bottle when you are close to it.';
+      notice =
+          'Could not reconnect. Tap Find my bottle when you are close to it.';
       notifyListeners();
       return;
     }
@@ -392,15 +405,24 @@ class BottleController extends ChangeNotifier {
         ),
       );
       unawaited(completion.catchError((Object _) {}));
-      _log('→ ${jsonEncode(BottleProtocol.sanitized({'cmd': command, ...data}))}');
+      _log(
+        '→ ${jsonEncode(BottleProtocol.sanitized({'cmd': command, ...data}))}',
+      );
       try {
         final size = math.max(1, math.min(20, _transport.mtu - 3));
         for (var offset = 0; offset < payload.length; offset += size) {
           if (generation != _generation || _disposed || !isConnected) {
-            throw const BottleCommandException('Connection closed while sending.');
+            throw const BottleCommandException(
+              'Connection closed while sending.',
+            );
           }
           await _transport
-              .write(payload.sublist(offset, math.min(offset + size, payload.length)))
+              .write(
+                payload.sublist(
+                  offset,
+                  math.min(offset + size, payload.length),
+                ),
+              )
               .timeout(ackTimeout);
         }
         await completion;
@@ -518,7 +540,8 @@ class BottleController extends ChangeNotifier {
     await _mutate('wifi.add', {'ssid': ssid, 'password': password});
   }
 
-  Future<void> removeWifi(String ssid) => _mutate('wifi.remove', {'ssid': ssid});
+  Future<void> removeWifi(String ssid) =>
+      _mutate('wifi.remove', {'ssid': ssid});
 
   Future<void> syncWifi() => _mutate('wifi.sync');
 
@@ -569,8 +592,32 @@ class BottleController extends ChangeNotifier {
   ]) async {
     notice = null;
     bannerError = null;
+    final session = _generation;
+    void requireSession() {
+      if (_disposed || session != _generation || !isConnected) {
+        throw const BottleCommandException(
+          'Connection changed before verification.',
+        );
+      }
+    }
+
     await sendCommand(command, fields);
+    requireSession();
     await refreshStatus();
+    requireSession();
+    final status = snapshot;
+    if (status == null ||
+        status.data['ready'] == false ||
+        status.flag('storage_fault') ||
+        (command == 'settings' &&
+            fields.entries.any(
+              (field) => status.settings[field.key] != field.value,
+            ))) {
+      const message =
+          'Could not confirm the saved values. Check the bottle and try again.';
+      reportError(message);
+      throw const BottleCommandException(message);
+    }
     notice = 'Saved on the bottle.';
     notifyListeners();
   }
@@ -585,7 +632,9 @@ class BottleController extends ChangeNotifier {
         request.acknowledged = true;
         request.maybeComplete();
       } else {
-        request.fail(_safe(message['error']?.toString() ?? 'The bottle said no.'));
+        request.fail(
+          _safe(message['error']?.toString() ?? 'The bottle said no.'),
+        );
       }
     } else if (type == 'status') {
       if (message['protocol'] is! num || message['settings'] is! Map) {
@@ -636,7 +685,8 @@ class BottleController extends ChangeNotifier {
         try {
           request.wifiScan = WifiScanResult.fromMessage(message);
         } on FormatException {
-          request.failure = 'Wi-Fi search returned an unusable result. Try again.';
+          request.failure =
+              'Wi-Fi search returned an unusable result. Try again.';
         }
       }
       request.maybeComplete();
@@ -655,7 +705,8 @@ class BottleController extends ChangeNotifier {
         try {
           request.phoneScan = PhoneScanResult.fromMessage(message);
         } on FormatException {
-          request.failure = 'Phone search returned an unusable result. Try again.';
+          request.failure =
+              'Phone search returned an unusable result. Try again.';
         }
       }
       request.maybeComplete();

@@ -1,5 +1,4 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:hydrate/theme/hydrate_theme.dart';
 import 'package:hydrate/ui/app_shell.dart';
 import 'package:hydrate/ui/settings_page.dart';
@@ -15,7 +14,6 @@ void main() {
   final now = DateTime(2026, 12, 6, 15, 42);
 
   testWidgets('store listing screenshots', (tester) async {
-    GoogleFonts.config.allowRuntimeFetching = true;
     final model = await tester.runAsync(() => connectedListingModel(now));
     expect(model, isNotNull);
 
@@ -24,14 +22,6 @@ void main() {
     tester.view.padding = const FakeViewPadding(top: 141, bottom: 72);
     tester.view.viewPadding = const FakeViewPadding(top: 141, bottom: 72);
 
-    Future<void> settleFonts() async {
-      await tester.pump();
-      await tester.runAsync(
-        () => GoogleFonts.pendingFonts().timeout(const Duration(seconds: 20)),
-      );
-      await tester.pump();
-    }
-
     await tester.pumpWidget(
       MaterialApp(
         debugShowCheckedModeBanner: false,
@@ -39,19 +29,19 @@ void main() {
         home: AppShell(model: model!, clock: () => now),
       ),
     );
-    await settleFonts();
+    await tester.pumpAndSettle();
     expect(find.text('Smart Bottle'), findsOneWidget);
     await binding.takeScreenshot('phone_1');
 
     await tester.tap(find.text('History'));
     await tester.pump();
-    await settleFonts();
+    await tester.pumpAndSettle();
     expect(find.text('Last 7 days'), findsOneWidget);
     await binding.takeScreenshot('phone_2');
 
     await tester.tap(find.text('Settings'));
     await tester.pump();
-    await settleFonts();
+    await tester.pumpAndSettle();
     expect(find.text('Remind me on this phone'), findsOneWidget);
     await binding.takeScreenshot('phone_3');
 
@@ -60,12 +50,12 @@ void main() {
       matching: find.byType(Scrollable),
     );
     await tester.scrollUntilVisible(
-      find.text('Set empty bottle'),
+      find.text('Zero empty base'),
       400,
-      scrollable: settingsScroll,
+      scrollable: settingsScroll.first,
     );
     await tester.pump();
-    expect(find.text('Set empty bottle'), findsOneWidget);
+    expect(find.text('Zero empty base'), findsOneWidget);
     await binding.takeScreenshot('phone_4');
   });
 }

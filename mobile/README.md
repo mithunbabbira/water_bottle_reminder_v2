@@ -1,4 +1,14 @@
-# Hydrate
+# Smart Bottle
+
+## Play update 1.1.0+3
+
+This project retains the Android identity `com.mithunbabbira.smartbottle` and the Dart package `hydrate`. The original shared preferences, bottle pairing and drink history are used in place. No reset or migration is required.
+
+Home supports system light and dark themes, an editable goal and a seven-day chart of logged drinks. Settings includes shortcuts, a passive five-reading reference check, and detailed controls for timing, lights and sip detection. Changing the reference during an accuracy check does not recalibrate the scale. A settings save requires a matching status response.
+
+Android release signing reads the existing ignored `android/key.properties` or an external file selected by the Gradle property `smartBottleSigningProperties`. The release build checks the public upload certificate and fails if the configuration is missing or mismatched. Keep all credentials outside source control.
+
+The upgrade test uses synthetic preferences captured by the version 2 writers at `6068c78`. It covers reconnect, a new sip, restart and CSV export. Hardware and Play-delivered upgrades still require device testing.
 
 Phone app for the smart water bottle. One Flutter codebase for Android and iOS, using the same Bluetooth protocol as the Mac app in `bottle_tester`.
 
@@ -16,7 +26,7 @@ Flutter is the right fit here: the Mac app is already Flutter with `flutter_blue
 - Set the clock from the phone, or from a 2.4 GHz Wi-Fi network.
 - Choose the phone the bottle looks for before it beeps.
 - Keep a simple history of sips counted while the app is connected, see the last 7 days, and export 30 days as CSV.
-- Get drink reminders from the phone during the quiet-hours window. The bottle’s own light and beep still need the app nearby.
+- Get phone reminders during active hours. The bottle checks for the selected phone over Classic Bluetooth before an alert.
 
 Everyday screens hide raw scale numbers, signal strength in dBm, and saved setup keys. Those sit under Settings → Advanced.
 
@@ -61,7 +71,7 @@ Android (`android/app/src/main/AndroidManifest.xml`): Bluetooth scan and connect
 
 iOS (`ios/Runner/Info.plist`): `NSBluetoothAlwaysUsageDescription`, `NSBluetoothPeripheralUsageDescription`, and the `bluetooth-central` background mode.
 
-Background Bluetooth on phones is limited. The bottle pauses its own reminders when the app link is gone (there is a short grace period in firmware). The phone notifications are a separate reminder. That background behaviour still needs a check on a real Android phone and iPhone.
+Background Bluetooth on phones is limited. The bottle checks the selected phone independently of the BLE app connection. Phone notifications are separate. That background behaviour still needs a check on a real Android phone and iPhone.
 
 ## Protocol mapping
 
